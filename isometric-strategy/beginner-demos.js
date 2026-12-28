@@ -7,19 +7,6 @@
 // missing.
 // =============================================================================
 
-(function setupScrollToTop() {
-    // Reused on every page in the project — same behavior as beginner-demos.js
-    // in the project root, just kept local so this file stands alone.
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Shared palette so all demos look cohesive with the existing project theme.
 // ---------------------------------------------------------------------------
@@ -558,10 +545,10 @@ const ISO_COLORS = {
         }
     }
 
-    canvas.addEventListener('mousemove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left;
-        const my = e.clientY - r.top;
+    canvas.addEventListener('pointermove', (e) => {
+        const pointer = canvasPoint(canvas, e);
+        const mx = pointer.x;
+        const my = pointer.y;
         const t = pickTileFromMouse(mx, my, originX, originY, tileW, tileH, mapW, mapH);
         if (t) {
             hover = t;
@@ -572,7 +559,7 @@ const ISO_COLORS = {
         }
         render();
     });
-    canvas.addEventListener('mouseleave', () => {
+    canvas.addEventListener('pointerleave', () => {
         hover = null;
         info.textContent = 'Move the mouse onto the grid to pick a tile.';
         render();
@@ -609,24 +596,23 @@ const ISO_COLORS = {
     }
 
     function getMouseLocal(e) {
-        const r = canvas.getBoundingClientRect();
-        return { x: e.clientX - r.left, y: e.clientY - r.top };
+        return canvasPoint(canvas, e);
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         isPainting = true;
         const m = getMouseLocal(e);
         paintAt(m.x, m.y);
         render();
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!isPainting) return;
         const m = getMouseLocal(e);
         paintAt(m.x, m.y);
         render();
     });
-    canvas.addEventListener('mouseup',   () => { isPainting = false; });
-    canvas.addEventListener('mouseleave', () => { isPainting = false; });
+    canvas.addEventListener('pointerup',   () => { isPainting = false; });
+    canvas.addEventListener('pointerleave', () => { isPainting = false; });
 
     function render() {
         clearCanvas(ctx, canvas.width, canvas.height);

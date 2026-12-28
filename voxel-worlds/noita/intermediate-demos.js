@@ -9,17 +9,6 @@
 // tier — a top-level `const lerp` colliding with utils.js's `function lerp`).
 // =============================================================================
 
-(function noiSetupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // --- Materials --------------------------------------------------------------
 const AIR = 0, STONE = 1, SAND = 2, WATER = 3, OIL = 4,
       LAVA = 5, WOOD = 6, FIRE = 7, SMOKE = 8, STEAM = 9;
@@ -260,9 +249,9 @@ function noiRunDemo(opts) {
 
     if (opts.init) opts.init(g, aux, W, H);
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
-    canvas.addEventListener('mousemove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
+    canvas.addEventListener('pointermove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
+    window.addEventListener('pointerup', () => { drawing = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     noiWirePalette(opts.palette, (m) => { tool = m; });
@@ -279,9 +268,9 @@ function noiRunDemo(opts) {
         for (let s = 0; s < sub; s++) noiStep(g, aux, moved, W, H, frame++);
         render(g, frame);
         if (opts.onFrame) opts.onFrame(g, W, H);
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 }
 
 // =============================================================================

@@ -201,8 +201,8 @@ function makeShaderToy(canvas, fragSrc, opts) {
     const onLeave = () => { mouse.x = canvas.width / 2; mouse.y = canvas.height / 2; };
     const onLost = (e) => e.preventDefault();
     const onRestored = () => { spriteTex = null; build(fragSrc); };
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('mouseleave', onLeave);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerleave', onLeave);
     canvas.addEventListener('webglcontextlost', onLost, false);
     canvas.addEventListener('webglcontextrestored', onRestored, false);
 
@@ -238,8 +238,8 @@ function makeShaderToy(canvas, fragSrc, opts) {
         // then lose the context).
         destroy() {
             cancelAnimationFrame(raf);
-            canvas.removeEventListener('mousemove', onMove);
-            canvas.removeEventListener('mouseleave', onLeave);
+            canvas.removeEventListener('pointermove', onMove);
+            canvas.removeEventListener('pointerleave', onLeave);
             canvas.removeEventListener('webglcontextlost', onLost, false);
             canvas.removeEventListener('webglcontextrestored', onRestored, false);
             try {

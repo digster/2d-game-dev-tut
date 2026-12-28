@@ -17,18 +17,18 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌊 Simulations — Soft Bodies, Ragdolls &amp; Fluids</h1>
         <p class="subtitle">The finale. The engineering to run hundreds of bodies (spatial hashing, sleeping), then the squishy and wet physics it unlocks (pressure soft-bodies, ragdolls, particle fluid with buoyancy) — and the grand capstone, "Rube", where every system fires in one world.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Scaling up — and the payoff physics it buys</a></li>
@@ -39,7 +39,7 @@
                 <li><a href="#fluid">Fluid &amp; buoyancy — water is many particles</a></li>
                 <li><a href="#mini-project">Grand Capstone: "Rube"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -88,12 +88,12 @@
                 only tests it against bodies in the same and neighbouring cells. Toggle the grid and watch the
                 pair-test count collapse as you add balls.
             </p>
-            <div class="diagram"><canvas id="pzBroadCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzBroadCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Spatial hash — O(n²) → ~O(n)"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">balls
+                <label class="pz-slider">balls
                     <input type="range" id="pzBroadN" min="20" max="260" step="10" value="140">
                     <span class="val" id="pzBroadNVal">140</span>
-                </span>
+                </label>
                 <label class="pz-slider"><input type="checkbox" id="pzBroadGrid" checked> use spatial hash</label>
                 <button id="pzBroadReset">↻ Reset</button>
             </div>
@@ -137,7 +137,7 @@
                 integrating and dims. A moving body that touches a sleeper <em>wakes</em> it (and, through
                 contacts, its whole island). Click to drop a ball into the pile and watch it ripple awake.
             </p>
-            <div class="diagram"><canvas id="pzSleepCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzSleepCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Sleeping bodies &amp; islands"></canvas></div>
             <div class="controls"><button id="pzSleepReset">↻ Reset</button></div>
             <div id="pzSleepHud" class="info-display" style="font-family:monospace;">click to drop a ball…</div>
             <div class="key-point">
@@ -159,12 +159,12 @@
                 blob holds its round shape, squishes when you press it into a wall, and springs back. Drag it;
                 drop the pressure and it deflates like a sad balloon.
             </p>
-            <div class="diagram"><canvas id="pzSoftCanvas" class="pz-canvas" width="640" height="320"></canvas></div>
+            <div class="diagram"><canvas id="pzSoftCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: Soft bodies — a closed Verlet mesh + pressure"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">pressure
+                <label class="pz-slider">pressure
                     <input type="range" id="pzSoftPressure" min="0" max="3" step="0.1" value="1.4">
                     <span class="val" id="pzSoftPressureVal">1.4</span>
-                </span>
+                </label>
                 <button id="pzSoftReset">↻ Reset</button>
             </div>
             <div id="pzSoftHud" class="info-display" style="font-family:monospace;">drag the blob…</div>
@@ -203,7 +203,7 @@ for (const [a, b] of edges) {
                 jointed arms and legs (10 bodies, 9 joints). Every joint just keeps two parts pinned at a shared
                 point, so the whole thing flops under gravity. Drag a hand or a foot to puppet it.
             </p>
-            <div class="diagram"><canvas id="pzRagdollCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzRagdollCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Ragdolls — jointed rigid bodies"></canvas></div>
             <div class="controls"><button id="pzRagdollReset">↻ Reset</button></div>
             <div id="pzRagdollHud" class="info-display" style="font-family:monospace;">drag a limb…</div>
 
@@ -248,12 +248,12 @@ pzStepWorld(bodies, joints, 0, GRAVITY, dt);    // the engine does the rest</cod
                 in and it <strong>floats</strong>: the dense fluid beneath nets an upward shove. Drag the duck
                 under the surface and let go.
             </p>
-            <div class="diagram"><canvas id="pzFluidCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzFluidCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Fluid &amp; buoyancy — water is many particles"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">particles
+                <label class="pz-slider">particles
                     <input type="range" id="pzFluidN" min="80" max="380" step="20" value="220">
                     <span class="val" id="pzFluidNVal">220</span>
-                </span>
+                </label>
                 <button id="pzFluidReset">↻ Reset</button>
             </div>
             <div id="pzFluidHud" class="info-display" style="font-family:monospace;">drag the duck under…</div>
@@ -273,12 +273,12 @@ pzStepWorld(bodies, joints, 0, GRAVITY, dt);    // the engine does the rest</cod
             <p>
                 The whole track in one world. <strong>Slingshot</strong> a rigid ball and land it in the
                 <strong>water tank</strong> on the right — where a duck bobs on the <strong>buoyancy</strong> —
-                smashing through the <span style="color:#b8743b;">brittle</span> tower (it
+                smashing through the <span style="color:#d58d50;">brittle</span> tower (it
                 <strong>shatters</strong>, Voronoi) on the way. Two physics families — impulse-based rigid
                 bodies and position-based fluid — coexisting in one scene: the rigid side delivers the ball,
                 the fluid side receives it. You get six shots.
             </p>
-            <div class="diagram"><canvas id="pzRubeCanvas" class="pz-canvas" width="640" height="360"></canvas></div>
+            <div class="diagram"><canvas id="pzRubeCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: Grand Capstone: &quot;Rube&quot;"></canvas></div>
             <div class="controls"><button id="pzRubeReset">↻ Reset</button></div>
             <div id="pzRubeHud" class="info-display" style="font-family:monospace;">drag from the peg to launch…</div>
         </div>
@@ -303,9 +303,12 @@ pzStepWorld(bodies, joints, 0, GRAVITY, dt);    // the engine does the rest</cod
                 Go build a puzzle game.
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then BOTH physics families (rigid + Verlet constraints), then
          this tier's demos. The broadphase/sleeping/soft-body/fluid code is inline

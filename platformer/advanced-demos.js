@@ -30,16 +30,6 @@
 // shared/utils.js and the engine globals.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // pfResolveWorld — the extended collision resolver.
 // Same per-axis shape as engine/physics.js's moveAndCollide, but it also handles
@@ -256,7 +246,7 @@ function pfDropInput(input) {
             ? `${body.wallSliding ? 'WALL-SLIDING ' : ''}${body.wallJumped ? '· WALL-JUMP! ' : ''}— press into a wall to cling, jump to leap away. Climb to the top-right ledge.`
             : `wall abilities OFF — you just slide down. Turn them on and climb the shaft.`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -313,7 +303,7 @@ function pfDropInput(input) {
             ? `${body.dashLeft > 0 ? 'DASHING ' : ''}— tap X/K/L to dash (aim with arrows). One dash per ground/wall touch.`
             : `dash OFF — turn it on and fling across the gaps.`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -366,7 +356,7 @@ function pfDropInput(input) {
             ? `${body.dropThrough ? 'DROPPING THROUGH ' : ''}— jump up through the platforms, land on top, hold ↓ + jump to drop down.`
             : `one-way OFF — the platforms aren't solid at all. Turn it on to land on them.`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -417,7 +407,7 @@ function pfDropInput(input) {
         pfFocusHint(ctx, W, H, input.focused);
         hud.textContent = `walk ←/→ over the hill · ${body.onGround ? 'grounded' : 'airborne'} · jump works off the ramp too`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -473,7 +463,7 @@ function pfDropInput(input) {
         pfFocusHint(ctx, W, H, input.focused);
         hud.textContent = `ride the orange platform across, the green lift up, the blue belt drags you — reach the right ledge. ${body.onGround ? '' : '(airborne)'}`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -552,5 +542,5 @@ function pfDropInput(input) {
         hud.textContent = won ? 'cleared! every ability + geometry type in one climb 🏁'
             : `state: ${body.state} · ↑/Space jump (into walls to wall-jump), X dash, ↓+jump drop, ride the slope to the flag`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();

@@ -26,16 +26,6 @@
 // impulse a body received last step) to drive both breaking and the stress colour.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // INLINE DESTRUCTION TOOLKIT (this tier's lesson)
 // =============================================================================
@@ -214,7 +204,7 @@ function pzLoadColor(t) {
         if (pointer.isDown && pointer.start) { ctx.strokeStyle = PZ.aim; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(pointer.start.x, pointer.start.y); ctx.lineTo(pointer.pos.x, pointer.pos.y); ctx.stroke(); }
         hud.textContent = `threshold ${(+tEl.value)} · hardest hit this frame ${maxImpact.toFixed(0)} · ${broken} block(s) shattered · drag to fling a ball`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -272,7 +262,7 @@ function pzLoadColor(t) {
             hud.textContent = `shattered into ${frags.length} convex fragments · Reset to rebuild`;
         }
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -313,7 +303,7 @@ function pzLoadColor(t) {
         for (const f of debris) pzDrawPoly(ctx, f, PZ.target, '#8a6a1a');
         hud.textContent = `debris ${debris.length}/${+capEl.value} active · ${retired} retired to the pool · click to shatter a block`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -367,7 +357,7 @@ function pzLoadColor(t) {
         }
         hud.textContent = `colour = support load (green→red) · click a red, load-bearing block to knock it out`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -438,7 +428,7 @@ function pzLoadColor(t) {
         ctx.restore();
         hud.textContent = `drag to fling a ball · dust ${dustCb.checked ? 'on' : 'off'} · shake ${shakeCb.checked ? 'on' : 'off'} · hitstop ${stopCb.checked ? 'on' : 'off'}`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -535,5 +525,5 @@ function pzLoadColor(t) {
         else if (shots === 0) hud.innerHTML = `<span style="color:${PZ.bad}">Out of shots</span> — ${above} piece(s) still standing. Reset to retry.`;
         else hud.textContent = `${above} piece(s) above the line · ${shots} wrecking ball(s) left · drag from the peg to launch`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();

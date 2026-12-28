@@ -37,7 +37,7 @@
         .rl-log .mob  { color: #ef5350; }
         .rl-log .good { color: #66bb6a; }
         .rl-log .warn { color: #ffa726; }
-        .rl-log .dim  { color: #6b7488; }
+        .rl-log .dim  { color: #8b94a8; }
 
         /* Side-by-side "playable column" layout for the combat-log demo. */
         .rl-play-row {
@@ -47,24 +47,24 @@
             align-items: flex-start;
             justify-content: center;
         }
-        .rl-play-row > .rl-col { flex: 1; min-width: 300px; }
+        .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🗡️ Beginner — The Grid &amp; The Turn</h1>
         <p class="subtitle">Two ideas hold up every roguelike ever made: the world is a grid of tiles, and time moves one turn at a time. Build both, then fight a rat.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What makes a roguelike a <em>roguelike</em></a></li>
@@ -74,7 +74,7 @@
                 <li><a href="#log">The message log + seeded combat</a></li>
                 <li><a href="#mini-project">Mini-Project: "One Room, One Rat"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -141,7 +141,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="rlGridCanvas" class="rl-canvas" width="494" height="286" tabindex="0"></canvas>
+                <canvas id="rlGridCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="494" height="286" tabindex="0" role="application" aria-label="Demo: The grid &amp; ASCII glyphs — your first dungeon"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -221,7 +221,7 @@ const standable: boolean = level.isWalkable(player.x, player.y);</code></pre>
             </ul>
 
             <div class="diagram">
-                <canvas id="rlTurnCanvas" class="rl-canvas" width="540" height="288" tabindex="0"></canvas>
+                <canvas id="rlTurnCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="540" height="288" tabindex="0" role="application" aria-label="Demo: The turn loop — turn-based vs real-time"></canvas>
             </div>
             <div class="controls">
                 <button id="rlTurnReset">↻ Reset</button>
@@ -312,7 +312,7 @@ canvas.addEventListener('keydown', (e: KeyboardEvent) =&gt; {
             </p>
 
             <div class="diagram">
-                <canvas id="rlBumpCanvas" class="rl-canvas" width="442" height="234" tabindex="0"></canvas>
+                <canvas id="rlBumpCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="442" height="234" tabindex="0" role="application" aria-label="Demo: Bump-to-attack — move or hit from one keypress"></canvas>
             </div>
             <div class="controls">
                 <button id="rlBumpReset">↻ Reset dummies</button>
@@ -400,7 +400,7 @@ function tryMove(actor: Actor, step: Step): MoveResult {
             <div class="rl-play-row">
                 <div class="rl-col">
                     <div class="diagram" style="padding:10px;">
-                        <canvas id="rlLogCanvas" class="rl-canvas" width="338" height="234" tabindex="0"></canvas>
+                        <canvas id="rlLogCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="338" height="234" tabindex="0" role="application" aria-label="Demo: The message log + seeded combat"></canvas>
                     </div>
                     <div class="controls" style="margin-top:10px;">
                         <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -447,9 +447,9 @@ function tryMove(actor: Actor, step: Step): MoveResult {
             </p>
 
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:420px;">
+                <div class="rl-col" style="min-width:min(420px, 100%);">
                     <div class="diagram">
-                        <canvas id="rlCapCanvas" class="rl-canvas" width="504" height="312" tabindex="0"></canvas>
+                        <canvas id="rlCapCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="504" height="312" tabindex="0" role="application" aria-label="Demo: — &quot;One Room, One Rat&quot;"></canvas>
                     </div>
                     <div class="controls" style="margin-top:10px;">
                         <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -564,10 +564,14 @@ function takeRatTurn(rat: Rat, player: Actor): void {
             </a>
             <p style="margin-top: 20px;"><em>Intermediate isn't written yet — coming in the next phase. Track progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils first (Vector2D, lerp, clamp, ...), then the
          roguelike engine helpers (RogueRng; Level/Tile/RL/drawGlyphGrid; the

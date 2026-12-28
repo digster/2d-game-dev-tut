@@ -12,19 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌊 Simulation Systems</h1>
         <p class="subtitle">Advanced simulation techniques - Fluids, cloth, and realistic effects</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="index.html" class="nav-button">← Home</a>
             <a href="expert.html" class="nav-button">Expert</a>
-            <a href="simulation.html" class="nav-button active">Simulation</a>
-        </div>
+            <a href="simulation.html" class="nav-button active" aria-current="page">Simulation</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Guide</div>
             <ul>
                 <li><a href="#fluid-dynamics">Fluid Dynamics Simulation (Grid-Based)</a></li>
@@ -40,7 +40,7 @@
                 <li><a href="#destructible-terrain">Destructible Terrain</a></li>
                 <li><a href="#thermal-simulation">Thermal Simulation</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- FLUID DYNAMICS -->
         <div id="fluid-dynamics" class="section">
@@ -362,7 +362,7 @@ project(vx: Grid, vy: Grid, p: Grid, div: Grid): void {
                 </div>
             </details>
 
-            <details data-demo-id="fluid" data-deps="clearCanvas">
+            <details data-demo-id="fluid">
                 <summary>📝 Click to see: Complete Simulation Step</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -634,11 +634,11 @@ class FluidGrid {
 // Initialize and run
 const fluid = new FluidGrid(canvas.width, canvas.height, 8);
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (!isDrawing) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    const x = at.x;
+    const y = at.y;
     const dx = e.movementX;
     const dy = e.movementY;
 
@@ -660,7 +660,7 @@ animate();</code></pre>
                 <strong>🖱️ How to Use:</strong> Click and drag on the canvas below to add fluid and watch it flow! Try different presets and features below.
             </div>
             <div class="diagram">
-                <canvas id="fluidDemo" width="800" height="600" style="border: 1px solid #444;"></canvas>
+                <canvas id="fluidDemo" data-drag width="800" height="600" style="border: 1px solid #444;" role="img" aria-label="Demo: Fluid Simulation"></canvas>
             </div>
 
             <div class="controls" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
@@ -801,7 +801,7 @@ animate();</code></pre>
                 <h3>1. 🌊 Water Buoyancy & Floating Objects</h3>
                 <p>Objects float or sink based on their density. This is used in games for boats, swimming mechanics, and physics puzzles.</p>
 
-                <details data-demo-id="buoyancy" data-deps="vector2d,clearCanvas,randomFloat">
+                <details data-demo-id="buoyancy">
                     <summary>📝 Click to see: Buoyancy Force Calculation</summary>
                     <div class="code-container" data-code-tabs>
                         <div class="code-tabs" role="tablist">
@@ -879,7 +879,7 @@ function applyBuoyancy(object: BuoyantObject, waterLevel: number): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="buoyancyDemo" width="800" height="500"></canvas>
+                    <canvas id="buoyancyDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Buoyancy"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnAddBox">Add Box (Floats)</button>
@@ -899,7 +899,7 @@ function applyBuoyancy(object: BuoyantObject, waterLevel: number): void {
                 <h3>2. ⏫ Rising Water Challenge</h3>
                 <p>Classic escape mechanic - water rises and the player must climb to safety! Used in platformers and puzzle games.</p>
 
-                <details data-demo-id="risingWater" data-deps="vector2d,clearCanvas">
+                <details data-demo-id="risingWater">
                     <summary>📝 Click to see: Rising Water & Player Movement Code</summary>
                     <div class="code-container" data-code-tabs>
                         <div class="code-tabs" role="tablist">
@@ -999,7 +999,7 @@ function updatePlayer(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="risingWaterDemo" width="800" height="500"></canvas>
+                    <canvas id="risingWaterDemo" data-keys="ArrowUp ArrowLeft ArrowRight" width="800" height="500" role="application" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Rising Water Mechanics"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnStartRising">Start Water Rising</button>
@@ -1017,7 +1017,7 @@ function updatePlayer(): void {
                 <h3>3. 💧 Particle-Based Water (SPH)</h3>
                 <p>Smoothed Particle Hydrodynamics - each water particle interacts with neighbors. Great for splash effects and destructible water.</p>
 
-                <details data-demo-id="sph" data-deps="vector2d,clearCanvas,randomFloat">
+                <details data-demo-id="sph">
                     <summary>📝 Click to see: SPH Particle Interaction Code</summary>
                     <div class="code-container" data-code-tabs>
                         <div class="code-tabs" role="tablist">
@@ -1132,7 +1132,7 @@ function updateSPHParticles(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="sphDemo" width="800" height="500"></canvas>
+                    <canvas id="sphDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding SPH"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnAddWater">Add Water Particles</button>
@@ -1154,7 +1154,7 @@ function updateSPHParticles(): void {
                 <h3>4. 🧩 Flow Direction Mechanic (Simplified)</h3>
                 <p>Water flows downward but can be redirected. This demo shows the concept behind puzzle games like "Where's My Water?" - simplified for clarity.</p>
 
-                <details data-demo-id="flowPuzzle" data-deps="vector2d,clearCanvas,randomFloat">
+                <details data-demo-id="flowPuzzle">
                     <summary>📝 Click to see: Particle Flow & Obstacle Detection</summary>
                     <div class="code-container" data-code-tabs>
                         <div class="code-tabs" role="tablist">
@@ -1254,7 +1254,7 @@ function updateFlowParticles(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="flowPuzzleDemo" width="800" height="500"></canvas>
+                    <canvas id="flowPuzzleDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Flow Puzzles"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnRelease">Release Water</button>
@@ -1312,7 +1312,7 @@ function updateFlowParticles(): void {
                 </ul>
             </div>
 
-            <details data-demo-id="wind" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="wind">
                 <summary>📝 Click to see: Wind Field Setup</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1628,13 +1628,13 @@ function updateWindParticles(): void {
                 <p>Watch particles flow through a dynamic wind field! Click to create wind gusts.</p>
 
                 <div class="diagram">
-                    <canvas id="windCanvas" width="800" height="500"></canvas>
+                    <canvas id="windCanvas" width="800" height="500" role="img" aria-label="Demo: Wind Field Visualization"></canvas>
                 </div>
                 <div class="controls">
                     <label>Wind Strength: <span id="windStrengthDisplay">1.0</span></label>
-                    <input type="range" id="windStrengthSlider" min="0" max="3" step="0.1" value="1.0">
+                    <input type="range" id="windStrengthSlider" aria-label="Wind strength" min="0" max="3" step="0.1" value="1.0">
                     <label>Turbulence: <span id="turbulenceDisplay">0.5</span></label>
-                    <input type="range" id="turbulenceSlider" min="0" max="2" step="0.1" value="0.5">
+                    <input type="range" id="turbulenceSlider" aria-label="Turbulence" min="0" max="2" step="0.1" value="0.5">
                     <button id="toggleWindVectors">Toggle Wind Vectors</button>
                     <button id="resetWindDemo">Reset</button>
                 </div>
@@ -1787,7 +1787,7 @@ function initTerrain(): void {
                 </div>
             </details>
 
-            <details data-demo-id="terrain" data-deps="clearCanvas,randomFloat">
+            <details data-demo-id="terrain">
                 <summary>📝 Click to see: Terrain Destruction</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1949,11 +1949,11 @@ function updateBalls(): void {
                 <p>Click and drag to destroy terrain! Drop balls to see physics interact with the destroyed areas.</p>
 
                 <div class="diagram">
-                    <canvas id="terrainCanvas" width="800" height="500"></canvas>
+                    <canvas id="terrainCanvas" data-drag data-raw-pixels width="800" height="500" role="img" aria-label="Demo: Pixel-Based Destructible Terrain"></canvas>
                 </div>
                 <div class="controls">
                     <label>Explosion Size: <span id="explosionSizeDisplay">30</span></label>
-                    <input type="range" id="explosionSizeSlider" min="10" max="80" step="5" value="30">
+                    <input type="range" id="explosionSizeSlider" aria-label="Explosion size" min="10" max="80" step="5" value="30">
                     <button id="addBall">Drop Ball</button>
                     <button id="resetTerrain">Reset Terrain</button>
                 </div>
@@ -2018,7 +2018,7 @@ function updateBalls(): void {
                 <p>Place materials and ignite fires! Watch realistic fire propagation with particle effects.</p>
 
                 <div class="diagram">
-                    <canvas id="thermalCanvas" width="800" height="500"></canvas>
+                    <canvas id="thermalCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Fire Spread &amp; Burning"></canvas>
                 </div>
                 <div class="controls">
                     <button id="placeMaterial" class="material-wood">Place Wood</button>
@@ -2119,7 +2119,7 @@ const MATERIALS = {
                 </div>
             </details>
 
-            <details data-demo-id="thermal" data-deps="clearCanvas,randomFloat">
+            <details data-demo-id="thermal">
                 <summary>📝 Click to see: Fire Spread Algorithm</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2223,867 +2223,813 @@ spreadFire(i: number, j: number): void {
         </div>
 
         <!-- Scroll to Top Button -->
-        <div class="scroll-to-top" id="scrollToTop">↑</div>
-    </div>
+        <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
+    <script src="shared/touch-keys.js"></script>
+    </main>
 
     <!-- Export Demo Feature -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <!-- canvasPoint() and nextFrame() -->
+    <script src="shared/utils.js"></script>
+    <script src="bundles-simulation.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 
     <script>
-        // Scroll to top functionality
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.style.opacity = '1';
-            } else {
-                scrollToTopBtn.style.opacity = '0';
-            }
-        });
-
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-
         // ===================================
         // FLUID SIMULATION DEMO
         // ===================================
+        (function () {
 
-        // Ensure DOM is loaded
-        const canvas = document.getElementById('fluidDemo');
-        const ctx = canvas.getContext('2d');
+            // Ensure DOM is loaded
+            const canvas = document.getElementById('fluidDemo');
+            const ctx = canvas.getContext('2d');
 
-        if (!canvas || !ctx) {
-            console.error('Canvas not found!');
-        } else {
+            if (!canvas || !ctx) {
+                console.error('Canvas not found!');
+            } else {
 
-        class FluidGrid {
-            constructor(width, height, scale) {
-                this.cols = Math.floor(width / scale);
-                this.rows = Math.floor(height / scale);
-                this.scale = scale;
+            class FluidGrid {
+                constructor(width, height, scale) {
+                    this.cols = Math.floor(width / scale);
+                    this.rows = Math.floor(height / scale);
+                    this.scale = scale;
 
-                this.vx = this.createGrid();
-                this.vy = this.createGrid();
-                this.vx0 = this.createGrid();
-                this.vy0 = this.createGrid();
+                    this.vx = this.createGrid();
+                    this.vy = this.createGrid();
+                    this.vx0 = this.createGrid();
+                    this.vy0 = this.createGrid();
 
-                this.density = this.createGrid();
-                this.density0 = this.createGrid();
+                    this.density = this.createGrid();
+                    this.density0 = this.createGrid();
 
-                // For projection
-                this.p = this.createGrid();
-                this.div = this.createGrid();
+                    // For projection
+                    this.p = this.createGrid();
+                    this.div = this.createGrid();
 
-                // Obstacles (1 = blocked, 0 = free)
-                this.obstacles = this.createGrid();
+                    // Obstacles (1 = blocked, 0 = free)
+                    this.obstacles = this.createGrid();
 
-                // Settings
-                this.visc = 0.0001;
-                this.diff = 0.0001;
-                this.fadeRate = 0.99;
+                    // Settings
+                    this.visc = 0.0001;
+                    this.diff = 0.0001;
+                    this.fadeRate = 0.99;
 
-                // Visual settings
-                this.colorMode = 'default';
-                this.showVelocity = false;
-                this.material = 'water'; // water, smoke, ink, honey, gas
+                    // Visual settings
+                    this.colorMode = 'default';
+                    this.showVelocity = false;
+                    this.material = 'water'; // water, smoke, ink, honey, gas
 
-                // Wind/gravity
-                this.windX = 0;
-                this.windY = 0;
-            }
-
-            createGrid() {
-                const grid = [];
-                for (let i = 0; i < this.rows; i++) {
-                    grid[i] = new Array(this.cols).fill(0);
+                    // Wind/gravity
+                    this.windX = 0;
+                    this.windY = 0;
                 }
-                return grid;
-            }
 
-            diffuse(x, x0, diffusion, dt) {
-                const a = dt * diffusion * this.cols * this.rows;
+                createGrid() {
+                    const grid = [];
+                    for (let i = 0; i < this.rows; i++) {
+                        grid[i] = new Array(this.cols).fill(0);
+                    }
+                    return grid;
+                }
 
-                for (let iter = 0; iter < 20; iter++) {
+                diffuse(x, x0, diffusion, dt) {
+                    const a = dt * diffusion * this.cols * this.rows;
+
+                    for (let iter = 0; iter < 20; iter++) {
+                        for (let i = 1; i < this.rows - 1; i++) {
+                            for (let j = 1; j < this.cols - 1; j++) {
+                                if (this.obstacles[i][j] === 1) continue;
+
+                                x[i][j] = (x0[i][j] + a * (
+                                    x[i - 1][j] + x[i + 1][j] +
+                                    x[i][j - 1] + x[i][j + 1]
+                                )) / (1 + 4 * a);
+                            }
+                        }
+                        this.setBoundary(0, x);
+                    }
+                }
+
+                advect(d, d0, vx, vy, dt) {
+                    const dt0 = dt * this.cols;
+
                     for (let i = 1; i < this.rows - 1; i++) {
                         for (let j = 1; j < this.cols - 1; j++) {
-                            if (this.obstacles[i][j] === 1) continue;
+                            if (this.obstacles[i][j] === 1) {
+                                d[i][j] = 0;
+                                continue;
+                            }
 
-                            x[i][j] = (x0[i][j] + a * (
-                                x[i - 1][j] + x[i + 1][j] +
-                                x[i][j - 1] + x[i][j + 1]
-                            )) / (1 + 4 * a);
+                            let x = j - dt0 * vx[i][j];
+                            let y = i - dt0 * vy[i][j];
+
+                            x = Math.max(0.5, Math.min(this.cols - 1.5, x));
+                            y = Math.max(0.5, Math.min(this.rows - 1.5, y));
+
+                            const i0 = Math.floor(y);
+                            const i1 = i0 + 1;
+                            const j0 = Math.floor(x);
+                            const j1 = j0 + 1;
+
+                            const s1 = x - j0;
+                            const s0 = 1 - s1;
+                            const t1 = y - i0;
+                            const t0 = 1 - t1;
+
+                            d[i][j] = s0 * (t0 * d0[i0][j0] + t1 * d0[i1][j0]) +
+                                      s1 * (t0 * d0[i0][j1] + t1 * d0[i1][j1]);
                         }
                     }
-                    this.setBoundary(0, x);
+                    this.setBoundary(0, d);
                 }
-            }
 
-            advect(d, d0, vx, vy, dt) {
-                const dt0 = dt * this.cols;
-
-                for (let i = 1; i < this.rows - 1; i++) {
-                    for (let j = 1; j < this.cols - 1; j++) {
-                        if (this.obstacles[i][j] === 1) {
-                            d[i][j] = 0;
-                            continue;
-                        }
-
-                        let x = j - dt0 * vx[i][j];
-                        let y = i - dt0 * vy[i][j];
-
-                        x = Math.max(0.5, Math.min(this.cols - 1.5, x));
-                        y = Math.max(0.5, Math.min(this.rows - 1.5, y));
-
-                        const i0 = Math.floor(y);
-                        const i1 = i0 + 1;
-                        const j0 = Math.floor(x);
-                        const j1 = j0 + 1;
-
-                        const s1 = x - j0;
-                        const s0 = 1 - s1;
-                        const t1 = y - i0;
-                        const t0 = 1 - t1;
-
-                        d[i][j] = s0 * (t0 * d0[i0][j0] + t1 * d0[i1][j0]) +
-                                  s1 * (t0 * d0[i0][j1] + t1 * d0[i1][j1]);
-                    }
-                }
-                this.setBoundary(0, d);
-            }
-
-            project(vx, vy, p, div) {
-                for (let i = 1; i < this.rows - 1; i++) {
-                    for (let j = 1; j < this.cols - 1; j++) {
-                        div[i][j] = -0.5 * (
-                            vx[i][j + 1] - vx[i][j - 1] +
-                            vy[i + 1][j] - vy[i - 1][j]
-                        ) / this.cols;
-                        p[i][j] = 0;
-                    }
-                }
-                this.setBoundary(0, div);
-                this.setBoundary(0, p);
-
-                for (let iter = 0; iter < 20; iter++) {
+                project(vx, vy, p, div) {
                     for (let i = 1; i < this.rows - 1; i++) {
                         for (let j = 1; j < this.cols - 1; j++) {
-                            p[i][j] = (div[i][j] +
-                                p[i - 1][j] + p[i + 1][j] +
-                                p[i][j - 1] + p[i][j + 1]
-                            ) / 4;
+                            div[i][j] = -0.5 * (
+                                vx[i][j + 1] - vx[i][j - 1] +
+                                vy[i + 1][j] - vy[i - 1][j]
+                            ) / this.cols;
+                            p[i][j] = 0;
                         }
                     }
+                    this.setBoundary(0, div);
                     this.setBoundary(0, p);
-                }
 
-                for (let i = 1; i < this.rows - 1; i++) {
-                    for (let j = 1; j < this.cols - 1; j++) {
-                        vx[i][j] -= 0.5 * this.cols * (p[i][j + 1] - p[i][j - 1]);
-                        vy[i][j] -= 0.5 * this.cols * (p[i + 1][j] - p[i - 1][j]);
+                    for (let iter = 0; iter < 20; iter++) {
+                        for (let i = 1; i < this.rows - 1; i++) {
+                            for (let j = 1; j < this.cols - 1; j++) {
+                                p[i][j] = (div[i][j] +
+                                    p[i - 1][j] + p[i + 1][j] +
+                                    p[i][j - 1] + p[i][j + 1]
+                                ) / 4;
+                            }
+                        }
+                        this.setBoundary(0, p);
                     }
-                }
-                this.setBoundary(1, vx);
-                this.setBoundary(2, vy);
-            }
 
-            setBoundary(b, x) {
-                for (let i = 1; i < this.rows - 1; i++) {
-                    x[i][0] = b === 1 ? -x[i][1] : x[i][1];
-                    x[i][this.cols - 1] = b === 1 ? -x[i][this.cols - 2] : x[i][this.cols - 2];
-                }
-                for (let j = 1; j < this.cols - 1; j++) {
-                    x[0][j] = b === 2 ? -x[1][j] : x[1][j];
-                    x[this.rows - 1][j] = b === 2 ? -x[this.rows - 2][j] : x[this.rows - 2][j];
+                    for (let i = 1; i < this.rows - 1; i++) {
+                        for (let j = 1; j < this.cols - 1; j++) {
+                            vx[i][j] -= 0.5 * this.cols * (p[i][j + 1] - p[i][j - 1]);
+                            vy[i][j] -= 0.5 * this.cols * (p[i + 1][j] - p[i - 1][j]);
+                        }
+                    }
+                    this.setBoundary(1, vx);
+                    this.setBoundary(2, vy);
                 }
 
-                x[0][0] = 0.5 * (x[1][0] + x[0][1]);
-                x[0][this.cols - 1] = 0.5 * (x[1][this.cols - 1] + x[0][this.cols - 2]);
-                x[this.rows - 1][0] = 0.5 * (x[this.rows - 2][0] + x[this.rows - 1][1]);
-                x[this.rows - 1][this.cols - 1] = 0.5 * (x[this.rows - 2][this.cols - 1] + x[this.rows - 1][this.cols - 2]);
-            }
+                setBoundary(b, x) {
+                    for (let i = 1; i < this.rows - 1; i++) {
+                        x[i][0] = b === 1 ? -x[i][1] : x[i][1];
+                        x[i][this.cols - 1] = b === 1 ? -x[i][this.cols - 2] : x[i][this.cols - 2];
+                    }
+                    for (let j = 1; j < this.cols - 1; j++) {
+                        x[0][j] = b === 2 ? -x[1][j] : x[1][j];
+                        x[this.rows - 1][j] = b === 2 ? -x[this.rows - 2][j] : x[this.rows - 2][j];
+                    }
 
-            step(dt = 0.016) {
-                // Apply wind/gravity
-                if (this.windX !== 0 || this.windY !== 0) {
+                    x[0][0] = 0.5 * (x[1][0] + x[0][1]);
+                    x[0][this.cols - 1] = 0.5 * (x[1][this.cols - 1] + x[0][this.cols - 2]);
+                    x[this.rows - 1][0] = 0.5 * (x[this.rows - 2][0] + x[this.rows - 1][1]);
+                    x[this.rows - 1][this.cols - 1] = 0.5 * (x[this.rows - 2][this.cols - 1] + x[this.rows - 1][this.cols - 2]);
+                }
+
+                step(dt = 0.016) {
+                    // Apply wind/gravity
+                    if (this.windX !== 0 || this.windY !== 0) {
+                        for (let i = 0; i < this.rows; i++) {
+                            for (let j = 0; j < this.cols; j++) {
+                                this.vx[i][j] += this.windX * dt * 10;
+                                this.vy[i][j] += this.windY * dt * 10;
+                            }
+                        }
+                    }
+
+                    // Swap arrays
+                    [this.vx0, this.vx] = [this.vx, this.vx0];
+                    [this.vy0, this.vy] = [this.vy, this.vy0];
+
+                    this.diffuse(this.vx, this.vx0, this.visc, dt);
+                    this.diffuse(this.vy, this.vy0, this.visc, dt);
+
+                    this.project(this.vx, this.vy, this.vx0, this.vy0);
+
+                    [this.vx0, this.vx] = [this.vx, this.vx0];
+                    [this.vy0, this.vy] = [this.vy, this.vy0];
+
+                    this.advect(this.vx, this.vx0, this.vx0, this.vy0, dt);
+                    this.advect(this.vy, this.vy0, this.vx0, this.vy0, dt);
+
+                    this.project(this.vx, this.vy, this.vx0, this.vy0);
+
+                    [this.density0, this.density] = [this.density, this.density0];
+
+                    this.diffuse(this.density, this.density0, this.diff, dt);
+
+                    [this.density0, this.density] = [this.density, this.density0];
+
+                    this.advect(this.density, this.density0, this.vx, this.vy, dt);
+
+                    this.fadeDensity(this.fadeRate);
+                }
+
+                fadeDensity(fadeRate) {
                     for (let i = 0; i < this.rows; i++) {
                         for (let j = 0; j < this.cols; j++) {
-                            this.vx[i][j] += this.windX * dt * 10;
-                            this.vy[i][j] += this.windY * dt * 10;
+                            this.density[i][j] *= fadeRate;
                         }
                     }
                 }
 
-                // Swap arrays
-                [this.vx0, this.vx] = [this.vx, this.vx0];
-                [this.vy0, this.vy] = [this.vy, this.vy0];
-
-                this.diffuse(this.vx, this.vx0, this.visc, dt);
-                this.diffuse(this.vy, this.vy0, this.visc, dt);
-
-                this.project(this.vx, this.vy, this.vx0, this.vy0);
-
-                [this.vx0, this.vx] = [this.vx, this.vx0];
-                [this.vy0, this.vy] = [this.vy, this.vy0];
-
-                this.advect(this.vx, this.vx0, this.vx0, this.vy0, dt);
-                this.advect(this.vy, this.vy0, this.vx0, this.vy0, dt);
-
-                this.project(this.vx, this.vy, this.vx0, this.vy0);
-
-                [this.density0, this.density] = [this.density, this.density0];
-
-                this.diffuse(this.density, this.density0, this.diff, dt);
-
-                [this.density0, this.density] = [this.density, this.density0];
-
-                this.advect(this.density, this.density0, this.vx, this.vy, dt);
-
-                this.fadeDensity(this.fadeRate);
-            }
-
-            fadeDensity(fadeRate) {
-                for (let i = 0; i < this.rows; i++) {
-                    for (let j = 0; j < this.cols; j++) {
-                        this.density[i][j] *= fadeRate;
+                addDensity(x, y, amount) {
+                    const i = Math.floor(y / this.scale);
+                    const j = Math.floor(x / this.scale);
+                    if (i >= 0 && i < this.rows && j >= 0 && j < this.cols) {
+                        this.density[i][j] += amount;
                     }
                 }
-            }
 
-            addDensity(x, y, amount) {
-                const i = Math.floor(y / this.scale);
-                const j = Math.floor(x / this.scale);
-                if (i >= 0 && i < this.rows && j >= 0 && j < this.cols) {
-                    this.density[i][j] += amount;
+                addVelocity(x, y, vx, vy) {
+                    const i = Math.floor(y / this.scale);
+                    const j = Math.floor(x / this.scale);
+                    if (i >= 0 && i < this.rows && j >= 0 && j < this.cols) {
+                        this.vx[i][j] += vx;
+                        this.vy[i][j] += vy;
+                    }
                 }
-            }
 
-            addVelocity(x, y, vx, vy) {
-                const i = Math.floor(y / this.scale);
-                const j = Math.floor(x / this.scale);
-                if (i >= 0 && i < this.rows && j >= 0 && j < this.cols) {
-                    this.vx[i][j] += vx;
-                    this.vy[i][j] += vy;
+                addObstacle(x, y, radius = 3) {
+                    const i = Math.floor(y / this.scale);
+                    const j = Math.floor(x / this.scale);
+
+                    for (let di = -radius; di <= radius; di++) {
+                        for (let dj = -radius; dj <= radius; dj++) {
+                            const ni = i + di;
+                            const nj = j + dj;
+                            if (ni >= 0 && ni < this.rows && nj >= 0 && nj < this.cols) {
+                                if (di * di + dj * dj <= radius * radius) {
+                                    this.obstacles[ni][nj] = 1;
+                                }
+                            }
+                        }
+                    }
                 }
-            }
 
-            addObstacle(x, y, radius = 3) {
-                const i = Math.floor(y / this.scale);
-                const j = Math.floor(x / this.scale);
+                clearObstacles() {
+                    this.obstacles = this.createGrid();
+                }
 
-                for (let di = -radius; di <= radius; di++) {
-                    for (let dj = -radius; dj <= radius; dj++) {
-                        const ni = i + di;
-                        const nj = j + dj;
-                        if (ni >= 0 && ni < this.rows && nj >= 0 && nj < this.cols) {
-                            if (di * di + dj * dj <= radius * radius) {
-                                this.obstacles[ni][nj] = 1;
+                getColor(density) {
+                    const d = Math.min(255, Math.floor(density));
+                    const alpha = Math.min(1, d / 255);
+
+                    // Material-specific colors with very distinct appearances
+                    switch(this.material) {
+                        case 'water':
+                            // Clear blue water with cyan highlights
+                            const waterBlue = Math.floor(150 + (d / 255) * 105);
+                            const waterGreen = Math.floor(100 + (d / 255) * 100);
+                            return `rgba(30, ${waterGreen}, ${waterBlue}, ${alpha * 0.7})`;
+
+                        case 'smoke':
+                            // Gray smoke with slight transparency
+                            const smokeGray = Math.floor(100 + (d / 255) * 155);
+                            return `rgba(${smokeGray}, ${smokeGray}, ${smokeGray + 20}, ${alpha * 0.5})`;
+
+                        case 'ink':
+                            // Vibrant rainbow colors based on density
+                            const inkHue = (d / 255) * 360;
+                            return `hsla(${inkHue}, 100%, 60%, ${alpha * 0.9})`;
+
+                        case 'honey':
+                            // Golden/amber honey color
+                            const honeyR = Math.floor(200 + (d / 255) * 55);
+                            const honeyG = Math.floor(140 + (d / 255) * 50);
+                            const honeyB = Math.floor(20 + (d / 255) * 20);
+                            return `rgba(${honeyR}, ${honeyG}, ${honeyB}, ${alpha * 0.85})`;
+
+                        case 'gas':
+                            // Light green/yellow gas
+                            const gasR = Math.floor(150 + (d / 255) * 80);
+                            const gasG = Math.floor(200 + (d / 255) * 55);
+                            const gasB = Math.floor(100 + (d / 255) * 60);
+                            return `rgba(${gasR}, ${gasG}, ${gasB}, ${alpha * 0.4})`;
+
+                        default:
+                            return `rgba(${d}, ${d * 0.5}, ${255 - d}, ${d / 255})`;
+                    }
+                }
+
+                render(ctx) {
+                    // Background color based on material
+                    switch(this.material) {
+                        case 'water':
+                            ctx.fillStyle = '#001020'; // Deep blue-black
+                            break;
+                        case 'smoke':
+                            ctx.fillStyle = '#0a0a0a'; // Dark gray
+                            break;
+                        case 'honey':
+                            ctx.fillStyle = '#1a0f00'; // Dark brown
+                            break;
+                        case 'gas':
+                            ctx.fillStyle = '#0a1008'; // Dark greenish
+                            break;
+                        default:
+                            ctx.fillStyle = '#000';
+                    }
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Draw fluid density with glow effect for some materials
+                    const needsGlow = (this.material === 'gas' || this.material === 'smoke');
+
+                    for (let i = 0; i < this.rows; i++) {
+                        for (let j = 0; j < this.cols; j++) {
+                            const d = this.density[i][j];
+                            if (d > 0) {
+                                ctx.fillStyle = this.getColor(d);
+
+                                // Add glow effect for smoke and gas
+                                if (needsGlow && d > 50) {
+                                    ctx.shadowBlur = 10;
+                                    ctx.shadowColor = this.getColor(d);
+                                } else {
+                                    ctx.shadowBlur = 0;
+                                }
+
+                                ctx.fillRect(j * this.scale, i * this.scale, this.scale, this.scale);
+                            }
+                        }
+                    }
+
+                    ctx.shadowBlur = 0;
+
+                    // Draw obstacles
+                    ctx.fillStyle = '#666';
+                    for (let i = 0; i < this.rows; i++) {
+                        for (let j = 0; j < this.cols; j++) {
+                            if (this.obstacles[i][j] === 1) {
+                                ctx.fillRect(j * this.scale, i * this.scale, this.scale, this.scale);
+                            }
+                        }
+                    }
+
+                    // Draw velocity field
+                    if (this.showVelocity) {
+                        ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
+                        ctx.lineWidth = 1;
+
+                        const step = 4; // Show every 4th cell
+                        for (let i = 0; i < this.rows; i += step) {
+                            for (let j = 0; j < this.cols; j += step) {
+                                const vx = this.vx[i][j];
+                                const vy = this.vy[i][j];
+                                const mag = Math.sqrt(vx * vx + vy * vy);
+
+                                if (mag > 0.1) {
+                                    const x = j * this.scale + this.scale / 2;
+                                    const y = i * this.scale + this.scale / 2;
+                                    const scale = 5;
+
+                                    ctx.beginPath();
+                                    ctx.moveTo(x, y);
+                                    ctx.lineTo(x + vx * scale, y + vy * scale);
+                                    ctx.stroke();
+                                }
                             }
                         }
                     }
                 }
             }
 
-            clearObstacles() {
-                this.obstacles = this.createGrid();
-            }
+            const fluid = new FluidGrid(canvas.width, canvas.height, 8);
 
-            getColor(density) {
-                const d = Math.min(255, Math.floor(density));
-                const alpha = Math.min(1, d / 255);
+            // Initialize canvas with black background
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Material-specific colors with very distinct appearances
-                switch(this.material) {
-                    case 'water':
-                        // Clear blue water with cyan highlights
-                        const waterBlue = Math.floor(150 + (d / 255) * 105);
-                        const waterGreen = Math.floor(100 + (d / 255) * 100);
-                        return `rgba(30, ${waterGreen}, ${waterBlue}, ${alpha * 0.7})`;
+            let isMouseDown = false;
+            let prevMouseX = 0;
+            let prevMouseY = 0;
+            let addingObstacles = false;
+            let continuousSource = false;
+            let sourceX = canvas.width / 2;
+            let sourceY = 50;
 
-                    case 'smoke':
-                        // Gray smoke with slight transparency
-                        const smokeGray = Math.floor(100 + (d / 255) * 155);
-                        return `rgba(${smokeGray}, ${smokeGray}, ${smokeGray + 20}, ${alpha * 0.5})`;
-
-                    case 'ink':
-                        // Vibrant rainbow colors based on density
-                        const inkHue = (d / 255) * 360;
-                        return `hsla(${inkHue}, 100%, 60%, ${alpha * 0.9})`;
-
-                    case 'honey':
-                        // Golden/amber honey color
-                        const honeyR = Math.floor(200 + (d / 255) * 55);
-                        const honeyG = Math.floor(140 + (d / 255) * 50);
-                        const honeyB = Math.floor(20 + (d / 255) * 20);
-                        return `rgba(${honeyR}, ${honeyG}, ${honeyB}, ${alpha * 0.85})`;
-
-                    case 'gas':
-                        // Light green/yellow gas
-                        const gasR = Math.floor(150 + (d / 255) * 80);
-                        const gasG = Math.floor(200 + (d / 255) * 55);
-                        const gasB = Math.floor(100 + (d / 255) * 60);
-                        return `rgba(${gasR}, ${gasG}, ${gasB}, ${alpha * 0.4})`;
-
-                    default:
-                        return `rgba(${d}, ${d * 0.5}, ${255 - d}, ${d / 255})`;
-                }
-            }
-
-            render(ctx) {
-                // Background color based on material
-                switch(this.material) {
-                    case 'water':
-                        ctx.fillStyle = '#001020'; // Deep blue-black
-                        break;
-                    case 'smoke':
-                        ctx.fillStyle = '#0a0a0a'; // Dark gray
-                        break;
-                    case 'honey':
-                        ctx.fillStyle = '#1a0f00'; // Dark brown
-                        break;
-                    case 'gas':
-                        ctx.fillStyle = '#0a1008'; // Dark greenish
-                        break;
-                    default:
-                        ctx.fillStyle = '#000';
-                }
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                // Draw fluid density with glow effect for some materials
-                const needsGlow = (this.material === 'gas' || this.material === 'smoke');
-
-                for (let i = 0; i < this.rows; i++) {
-                    for (let j = 0; j < this.cols; j++) {
-                        const d = this.density[i][j];
-                        if (d > 0) {
-                            ctx.fillStyle = this.getColor(d);
-
-                            // Add glow effect for smoke and gas
-                            if (needsGlow && d > 50) {
-                                ctx.shadowBlur = 10;
-                                ctx.shadowColor = this.getColor(d);
-                            } else {
-                                ctx.shadowBlur = 0;
-                            }
-
-                            ctx.fillRect(j * this.scale, i * this.scale, this.scale, this.scale);
-                        }
-                    }
-                }
-
-                ctx.shadowBlur = 0;
-
-                // Draw obstacles
-                ctx.fillStyle = '#666';
-                for (let i = 0; i < this.rows; i++) {
-                    for (let j = 0; j < this.cols; j++) {
-                        if (this.obstacles[i][j] === 1) {
-                            ctx.fillRect(j * this.scale, i * this.scale, this.scale, this.scale);
-                        }
-                    }
-                }
-
-                // Draw velocity field
-                if (this.showVelocity) {
-                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)';
-                    ctx.lineWidth = 1;
-
-                    const step = 4; // Show every 4th cell
-                    for (let i = 0; i < this.rows; i += step) {
-                        for (let j = 0; j < this.cols; j += step) {
-                            const vx = this.vx[i][j];
-                            const vy = this.vy[i][j];
-                            const mag = Math.sqrt(vx * vx + vy * vy);
-
-                            if (mag > 0.1) {
-                                const x = j * this.scale + this.scale / 2;
-                                const y = i * this.scale + this.scale / 2;
-                                const scale = 5;
-
-                                ctx.beginPath();
-                                ctx.moveTo(x, y);
-                                ctx.lineTo(x + vx * scale, y + vy * scale);
-                                ctx.stroke();
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        const fluid = new FluidGrid(canvas.width, canvas.height, 8);
-
-        // Initialize canvas with black background
-        ctx.fillStyle = '#000';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        let isMouseDown = false;
-        let prevMouseX = 0;
-        let prevMouseY = 0;
-        let addingObstacles = false;
-        let continuousSource = false;
-        let sourceX = canvas.width / 2;
-        let sourceY = 50;
-
-        canvas.addEventListener('mousedown', (e) => {
-            isMouseDown = true;
-            const rect = canvas.getBoundingClientRect();
-            prevMouseX = e.clientX - rect.left;
-            prevMouseY = e.clientY - rect.top;
-
-            if (addingObstacles) {
-                fluid.addObstacle(prevMouseX, prevMouseY);
-            }
-        });
-
-        canvas.addEventListener('mousemove', (e) => {
-            if (isMouseDown) {
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+            canvas.addEventListener('pointerdown', (e) => {
+                isMouseDown = true;
+                const at = canvasPoint(canvas, e);
+                prevMouseX = at.x;
+                prevMouseY = at.y;
 
                 if (addingObstacles) {
-                    fluid.addObstacle(x, y);
-                } else {
-                    const vx = (x - prevMouseX) * 10;
-                    const vy = (y - prevMouseY) * 10;
+                    fluid.addObstacle(prevMouseX, prevMouseY);
+                }
+            });
 
-                    fluid.addDensity(x, y, 200);
-                    fluid.addVelocity(x, y, vx, vy);
+            canvas.addEventListener('pointermove', (e) => {
+                if (isMouseDown) {
+                    const at = canvasPoint(canvas, e);
+                    const x = at.x;
+                    const y = at.y;
+
+                    if (addingObstacles) {
+                        fluid.addObstacle(x, y);
+                    } else {
+                        const vx = (x - prevMouseX) * 10;
+                        const vy = (y - prevMouseY) * 10;
+
+                        fluid.addDensity(x, y, 200);
+                        fluid.addVelocity(x, y, vx, vy);
+                    }
+
+                    prevMouseX = x;
+                    prevMouseY = y;
+                }
+            });
+
+            canvas.addEventListener('pointerup', () => {
+                isMouseDown = false;
+            });
+
+            canvas.addEventListener('pointerleave', () => {
+                isMouseDown = false;
+            });
+
+            // ===================================
+            // PRESET BUTTONS
+            // ===================================
+
+            document.getElementById('btnWater').addEventListener('click', () => {
+                fluid.visc = 0.0001;
+                fluid.diff = 0.0001;
+                fluid.fadeRate = 0.99;
+                fluid.material = 'water';
+                fluid.windY = 0;
+                updateSliders();
+                updateInfo('💧 Water - Clear blue liquid, low viscosity');
+            });
+
+            document.getElementById('btnSmoke').addEventListener('click', () => {
+                fluid.visc = 0.00001;
+                fluid.diff = 0.0005;
+                fluid.fadeRate = 0.97;
+                fluid.material = 'smoke';
+                fluid.windY = -0.8; // Strong upward buoyancy
+                updateSliders();
+                updateInfo('💨 Smoke - Gray wisps that rise upward with buoyancy');
+            });
+
+            document.getElementById('btnInk').addEventListener('click', () => {
+                fluid.visc = 0.0002;
+                fluid.diff = 0.0003;
+                fluid.fadeRate = 0.995;
+                fluid.material = 'ink';
+                fluid.windY = 0;
+                updateSliders();
+                updateInfo('🖋️ Ink - Vibrant rainbow colors, medium viscosity');
+            });
+
+            document.getElementById('btnHoney').addEventListener('click', () => {
+                fluid.visc = 0.0015;
+                fluid.diff = 0.00003;
+                fluid.fadeRate = 0.999;
+                fluid.material = 'honey';
+                fluid.windY = 0;
+                updateSliders();
+                updateInfo('🍯 Honey - Golden amber, very thick and viscous');
+            });
+
+            document.getElementById('btnGas').addEventListener('click', () => {
+                fluid.visc = 0.00001;
+                fluid.diff = 0.001;
+                fluid.fadeRate = 0.94;
+                fluid.material = 'gas';
+                fluid.windY = -0.3;
+                updateSliders();
+                updateInfo('☁️ Gas - Light green/yellow, disperses quickly');
+            });
+
+            // ===================================
+            // FEATURE BUTTONS
+            // ===================================
+
+            document.getElementById('btnVelocity').addEventListener('click', () => {
+                fluid.showVelocity = !fluid.showVelocity;
+                updateInfo(fluid.showVelocity ? 'Velocity field shown' : 'Velocity field hidden');
+            });
+
+            document.getElementById('btnAddObstacle').addEventListener('click', () => {
+                addingObstacles = !addingObstacles;
+                updateInfo(addingObstacles ? 'Click canvas to add obstacles' : 'Obstacle mode disabled');
+            });
+
+            document.getElementById('btnClearObstacles').addEventListener('click', () => {
+                fluid.clearObstacles();
+                updateInfo('Obstacles cleared');
+            });
+
+            document.getElementById('btnContinuousSource').addEventListener('click', () => {
+                continuousSource = !continuousSource;
+                updateInfo(continuousSource ? 'Continuous source enabled at top center' : 'Continuous source disabled');
+            });
+
+            document.getElementById('btnWind').addEventListener('click', () => {
+                if (fluid.windY === 0) {
+                    fluid.windY = -0.5;
+                    updateInfo('Wind enabled - Upward force');
+                } else {
+                    fluid.windY = 0;
+                    updateInfo('Wind disabled');
+                }
+            });
+
+            // ===================================
+            // COLOR MODE BUTTONS
+            // ===================================
+
+            document.getElementById('btnColorDefault').addEventListener('click', () => {
+                fluid.material = 'water';
+                updateInfo('Material changed to Water (blue)');
+            });
+
+            document.getElementById('btnColorRainbow').addEventListener('click', () => {
+                fluid.material = 'ink';
+                updateInfo('Material changed to Ink (rainbow)');
+            });
+
+            document.getElementById('btnColorFire').addEventListener('click', () => {
+                fluid.material = 'honey';
+                updateInfo('Material changed to Honey (golden/amber)');
+            });
+
+            document.getElementById('btnColorBlue').addEventListener('click', () => {
+                fluid.material = 'gas';
+                updateInfo('Material changed to Gas (green/yellow)');
+            });
+
+            document.getElementById('btnClearFluid').addEventListener('click', () => {
+                fluid.density = fluid.createGrid();
+                fluid.vx = fluid.createGrid();
+                fluid.vy = fluid.createGrid();
+                fluid.windX = 0;
+                fluid.windY = 0;
+                continuousSource = false;
+                updateInfo('Fluid cleared');
+            });
+
+            // ===================================
+            // SLIDERS
+            // ===================================
+
+            const viscSlider = document.getElementById('viscSlider');
+            const viscValue = document.getElementById('viscValue');
+            const diffSlider = document.getElementById('diffSlider');
+            const diffValue = document.getElementById('diffValue');
+            const fadeSlider = document.getElementById('fadeSlider');
+            const fadeValue = document.getElementById('fadeValue');
+
+            viscSlider.addEventListener('input', (e) => {
+                fluid.visc = parseFloat(e.target.value);
+                viscValue.textContent = fluid.visc.toFixed(4);
+            });
+
+            diffSlider.addEventListener('input', (e) => {
+                fluid.diff = parseFloat(e.target.value);
+                diffValue.textContent = fluid.diff.toFixed(4);
+            });
+
+            fadeSlider.addEventListener('input', (e) => {
+                fluid.fadeRate = parseFloat(e.target.value);
+                fadeValue.textContent = fluid.fadeRate.toFixed(2);
+            });
+
+            function updateSliders() {
+                viscSlider.value = fluid.visc;
+                viscValue.textContent = fluid.visc.toFixed(4);
+                diffSlider.value = fluid.diff;
+                diffValue.textContent = fluid.diff.toFixed(4);
+                fadeSlider.value = fluid.fadeRate;
+                fadeValue.textContent = fluid.fadeRate.toFixed(2);
+            }
+
+            function updateInfo(message) {
+                document.getElementById('fluidInfo').textContent = message;
+            }
+
+            function animate() {
+                // Add continuous source if enabled
+                if (continuousSource) {
+                    fluid.addDensity(sourceX, sourceY, 100);
+                    fluid.addVelocity(sourceX, sourceY, 0, 2);
                 }
 
-                prevMouseX = x;
-                prevMouseY = y;
-            }
-        });
-
-        canvas.addEventListener('mouseup', () => {
-            isMouseDown = false;
-        });
-
-        canvas.addEventListener('mouseleave', () => {
-            isMouseDown = false;
-        });
-
-        // ===================================
-        // PRESET BUTTONS
-        // ===================================
-
-        document.getElementById('btnWater').addEventListener('click', () => {
-            fluid.visc = 0.0001;
-            fluid.diff = 0.0001;
-            fluid.fadeRate = 0.99;
-            fluid.material = 'water';
-            fluid.windY = 0;
-            updateSliders();
-            updateInfo('💧 Water - Clear blue liquid, low viscosity');
-        });
-
-        document.getElementById('btnSmoke').addEventListener('click', () => {
-            fluid.visc = 0.00001;
-            fluid.diff = 0.0005;
-            fluid.fadeRate = 0.97;
-            fluid.material = 'smoke';
-            fluid.windY = -0.8; // Strong upward buoyancy
-            updateSliders();
-            updateInfo('💨 Smoke - Gray wisps that rise upward with buoyancy');
-        });
-
-        document.getElementById('btnInk').addEventListener('click', () => {
-            fluid.visc = 0.0002;
-            fluid.diff = 0.0003;
-            fluid.fadeRate = 0.995;
-            fluid.material = 'ink';
-            fluid.windY = 0;
-            updateSliders();
-            updateInfo('🖋️ Ink - Vibrant rainbow colors, medium viscosity');
-        });
-
-        document.getElementById('btnHoney').addEventListener('click', () => {
-            fluid.visc = 0.0015;
-            fluid.diff = 0.00003;
-            fluid.fadeRate = 0.999;
-            fluid.material = 'honey';
-            fluid.windY = 0;
-            updateSliders();
-            updateInfo('🍯 Honey - Golden amber, very thick and viscous');
-        });
-
-        document.getElementById('btnGas').addEventListener('click', () => {
-            fluid.visc = 0.00001;
-            fluid.diff = 0.001;
-            fluid.fadeRate = 0.94;
-            fluid.material = 'gas';
-            fluid.windY = -0.3;
-            updateSliders();
-            updateInfo('☁️ Gas - Light green/yellow, disperses quickly');
-        });
-
-        // ===================================
-        // FEATURE BUTTONS
-        // ===================================
-
-        document.getElementById('btnVelocity').addEventListener('click', () => {
-            fluid.showVelocity = !fluid.showVelocity;
-            updateInfo(fluid.showVelocity ? 'Velocity field shown' : 'Velocity field hidden');
-        });
-
-        document.getElementById('btnAddObstacle').addEventListener('click', () => {
-            addingObstacles = !addingObstacles;
-            updateInfo(addingObstacles ? 'Click canvas to add obstacles' : 'Obstacle mode disabled');
-        });
-
-        document.getElementById('btnClearObstacles').addEventListener('click', () => {
-            fluid.clearObstacles();
-            updateInfo('Obstacles cleared');
-        });
-
-        document.getElementById('btnContinuousSource').addEventListener('click', () => {
-            continuousSource = !continuousSource;
-            updateInfo(continuousSource ? 'Continuous source enabled at top center' : 'Continuous source disabled');
-        });
-
-        document.getElementById('btnWind').addEventListener('click', () => {
-            if (fluid.windY === 0) {
-                fluid.windY = -0.5;
-                updateInfo('Wind enabled - Upward force');
-            } else {
-                fluid.windY = 0;
-                updateInfo('Wind disabled');
-            }
-        });
-
-        // ===================================
-        // COLOR MODE BUTTONS
-        // ===================================
-
-        document.getElementById('btnColorDefault').addEventListener('click', () => {
-            fluid.material = 'water';
-            updateInfo('Material changed to Water (blue)');
-        });
-
-        document.getElementById('btnColorRainbow').addEventListener('click', () => {
-            fluid.material = 'ink';
-            updateInfo('Material changed to Ink (rainbow)');
-        });
-
-        document.getElementById('btnColorFire').addEventListener('click', () => {
-            fluid.material = 'honey';
-            updateInfo('Material changed to Honey (golden/amber)');
-        });
-
-        document.getElementById('btnColorBlue').addEventListener('click', () => {
-            fluid.material = 'gas';
-            updateInfo('Material changed to Gas (green/yellow)');
-        });
-
-        document.getElementById('btnClearFluid').addEventListener('click', () => {
-            fluid.density = fluid.createGrid();
-            fluid.vx = fluid.createGrid();
-            fluid.vy = fluid.createGrid();
-            fluid.windX = 0;
-            fluid.windY = 0;
-            continuousSource = false;
-            updateInfo('Fluid cleared');
-        });
-
-        // ===================================
-        // SLIDERS
-        // ===================================
-
-        const viscSlider = document.getElementById('viscSlider');
-        const viscValue = document.getElementById('viscValue');
-        const diffSlider = document.getElementById('diffSlider');
-        const diffValue = document.getElementById('diffValue');
-        const fadeSlider = document.getElementById('fadeSlider');
-        const fadeValue = document.getElementById('fadeValue');
-
-        viscSlider.addEventListener('input', (e) => {
-            fluid.visc = parseFloat(e.target.value);
-            viscValue.textContent = fluid.visc.toFixed(4);
-        });
-
-        diffSlider.addEventListener('input', (e) => {
-            fluid.diff = parseFloat(e.target.value);
-            diffValue.textContent = fluid.diff.toFixed(4);
-        });
-
-        fadeSlider.addEventListener('input', (e) => {
-            fluid.fadeRate = parseFloat(e.target.value);
-            fadeValue.textContent = fluid.fadeRate.toFixed(2);
-        });
-
-        function updateSliders() {
-            viscSlider.value = fluid.visc;
-            viscValue.textContent = fluid.visc.toFixed(4);
-            diffSlider.value = fluid.diff;
-            diffValue.textContent = fluid.diff.toFixed(4);
-            fadeSlider.value = fluid.fadeRate;
-            fadeValue.textContent = fluid.fadeRate.toFixed(2);
-        }
-
-        function updateInfo(message) {
-            document.getElementById('fluidInfo').textContent = message;
-        }
-
-        function animate() {
-            // Add continuous source if enabled
-            if (continuousSource) {
-                fluid.addDensity(sourceX, sourceY, 100);
-                fluid.addVelocity(sourceX, sourceY, 0, 2);
+                fluid.step();
+                fluid.render(ctx);
+                nextFrame(canvas, animate, 60);
             }
 
-            fluid.step();
-            fluid.render(ctx);
-            requestAnimationFrame(animate);
-        }
-
-        animate();
-        } // End canvas check
+            animate();
+            } // End canvas check
+        })();
 
         // ===================================
         // DEMO 1: BUOYANCY SIMULATION
         // ===================================
+        (function () {
 
-        const buoyancyCanvas = document.getElementById('buoyancyDemo');
-        const buoyancyCtx = buoyancyCanvas.getContext('2d');
+            const buoyancyCanvas = document.getElementById('buoyancyDemo');
+            const buoyancyCtx = buoyancyCanvas.getContext('2d');
 
-        let waterLevel = 350;
-        const targetWaterLevel = 350;
-        let objects = [];
+            let waterLevel = 350;
+            const targetWaterLevel = 350;
+            let objects = [];
 
-        class PhysicsObject {
-            constructor(x, y, width, height, density, color, type) {
-                this.x = x;
-                this.y = y;
-                this.width = width;
-                this.height = height;
-                this.density = density; // kg/m³
-                this.color = color;
-                this.type = type;
-                this.vx = 0;
-                this.vy = 0;
-                this.mass = width * height * density / 1000;
-                this.onGround = false;
-            }
-
-            update(dt) {
-                const gravity = 800; // pixels/s²
-                const waterDensity = 1.0;
-                const airResistance = 0.02;
-                const waterResistance = 0.1;
-
-                // Check if submerged
-                const bottomY = this.y + this.height;
-                const topY = this.y;
-
-                let submergedHeight = 0;
-                if (bottomY > waterLevel && topY < waterLevel) {
-                    submergedHeight = bottomY - waterLevel;
-                } else if (topY >= waterLevel) {
-                    submergedHeight = this.height;
-                }
-
-                const submergedFraction = submergedHeight / this.height;
-
-                // Buoyancy force (Archimedes' principle)
-                const buoyancyForce = submergedFraction * this.width * this.height * waterDensity * gravity / 1000;
-
-                // Net force
-                const gravityForce = this.mass * gravity;
-                let netForce = gravityForce - buoyancyForce;
-
-                // Apply force
-                this.vy += (netForce / this.mass) * dt;
-
-                // Resistance
-                if (submergedFraction > 0) {
-                    this.vx *= (1 - waterResistance);
-                    this.vy *= (1 - waterResistance);
-                } else {
-                    this.vx *= (1 - airResistance);
-                    this.vy *= (1 - airResistance);
-                }
-
-                // Update position
-                this.x += this.vx * dt;
-                this.y += this.vy * dt;
-
-                // Boundaries
-                if (this.x < 0) {
-                    this.x = 0;
-                    this.vx = -this.vx * 0.5;
-                }
-                if (this.x + this.width > buoyancyCanvas.width) {
-                    this.x = buoyancyCanvas.width - this.width;
-                    this.vx = -this.vx * 0.5;
-                }
-
-                // Floor
-                if (this.y + this.height > buoyancyCanvas.height) {
-                    this.y = buoyancyCanvas.height - this.height;
-                    this.vy = -this.vy * 0.3;
-                    this.onGround = true;
-                } else {
+            class PhysicsObject {
+                constructor(x, y, width, height, density, color, type) {
+                    this.x = x;
+                    this.y = y;
+                    this.width = width;
+                    this.height = height;
+                    this.density = density; // kg/m³
+                    this.color = color;
+                    this.type = type;
+                    this.vx = 0;
+                    this.vy = 0;
+                    this.mass = width * height * density / 1000;
                     this.onGround = false;
                 }
+
+                update(dt) {
+                    const gravity = 800; // pixels/s²
+                    const waterDensity = 1.0;
+                    const airResistance = 0.02;
+                    const waterResistance = 0.1;
+
+                    // Check if submerged
+                    const bottomY = this.y + this.height;
+                    const topY = this.y;
+
+                    let submergedHeight = 0;
+                    if (bottomY > waterLevel && topY < waterLevel) {
+                        submergedHeight = bottomY - waterLevel;
+                    } else if (topY >= waterLevel) {
+                        submergedHeight = this.height;
+                    }
+
+                    const submergedFraction = submergedHeight / this.height;
+
+                    // Buoyancy force (Archimedes' principle)
+                    const buoyancyForce = submergedFraction * this.width * this.height * waterDensity * gravity / 1000;
+
+                    // Net force
+                    const gravityForce = this.mass * gravity;
+                    let netForce = gravityForce - buoyancyForce;
+
+                    // Apply force
+                    this.vy += (netForce / this.mass) * dt;
+
+                    // Resistance
+                    if (submergedFraction > 0) {
+                        this.vx *= (1 - waterResistance);
+                        this.vy *= (1 - waterResistance);
+                    } else {
+                        this.vx *= (1 - airResistance);
+                        this.vy *= (1 - airResistance);
+                    }
+
+                    // Update position
+                    this.x += this.vx * dt;
+                    this.y += this.vy * dt;
+
+                    // Boundaries
+                    if (this.x < 0) {
+                        this.x = 0;
+                        this.vx = -this.vx * 0.5;
+                    }
+                    if (this.x + this.width > buoyancyCanvas.width) {
+                        this.x = buoyancyCanvas.width - this.width;
+                        this.vx = -this.vx * 0.5;
+                    }
+
+                    // Floor
+                    if (this.y + this.height > buoyancyCanvas.height) {
+                        this.y = buoyancyCanvas.height - this.height;
+                        this.vy = -this.vy * 0.3;
+                        this.onGround = true;
+                    } else {
+                        this.onGround = false;
+                    }
+                }
+
+                draw(ctx) {
+                    ctx.fillStyle = this.color;
+                    ctx.fillRect(this.x, this.y, this.width, this.height);
+                    ctx.strokeStyle = '#fff';
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(this.x, this.y, this.width, this.height);
+
+                    // Draw type label
+                    ctx.fillStyle = '#fff';
+                    ctx.font = '12px Arial';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(this.type, this.x + this.width / 2, this.y + this.height / 2 + 4);
+                }
             }
 
-            draw(ctx) {
-                ctx.fillStyle = this.color;
-                ctx.fillRect(this.x, this.y, this.width, this.height);
-                ctx.strokeStyle = '#fff';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(this.x, this.y, this.width, this.height);
+            buoyancyCanvas.addEventListener('click', (e) => {
+                const at = canvasPoint(buoyancyCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
-                // Draw type label
-                ctx.fillStyle = '#fff';
-                ctx.font = '12px Arial';
-                ctx.textAlign = 'center';
-                ctx.fillText(this.type, this.x + this.width / 2, this.y + this.height / 2 + 4);
-            }
-        }
+                // Add a random object at click position
+                const types = ['box', 'stone', 'ball'];
+                const type = types[Math.floor(Math.random() * types.length)];
 
-        buoyancyCanvas.addEventListener('click', (e) => {
-            const rect = buoyancyCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            // Add a random object at click position
-            const types = ['box', 'stone', 'ball'];
-            const type = types[Math.floor(Math.random() * types.length)];
-
-            if (type === 'box') {
-                objects.push(new PhysicsObject(x - 20, y - 20, 40, 40, 0.5, '#8B4513', 'BOX'));
-            } else if (type === 'stone') {
-                objects.push(new PhysicsObject(x - 15, y - 15, 30, 30, 2.5, '#555', 'STONE'));
-            } else {
-                objects.push(new PhysicsObject(x - 15, y - 15, 30, 30, 0.3, '#FF6B6B', 'BALL'));
-            }
-        });
-
-        document.getElementById('btnAddBox').addEventListener('click', () => {
-            objects.push(new PhysicsObject(Math.random() * 700 + 50, 50, 40, 40, 0.5, '#8B4513', 'BOX'));
-        });
-
-        document.getElementById('btnAddStone').addEventListener('click', () => {
-            objects.push(new PhysicsObject(Math.random() * 700 + 50, 50, 30, 30, 2.5, '#555', 'STONE'));
-        });
-
-        document.getElementById('btnAddBall').addEventListener('click', () => {
-            objects.push(new PhysicsObject(Math.random() * 700 + 50, 50, 30, 30, 0.3, '#FF6B6B', 'BALL'));
-        });
-
-        document.getElementById('btnDrain').addEventListener('click', () => {
-            waterLevel = Math.min(waterLevel + 100, 500);
-        });
-
-        document.getElementById('btnFill').addEventListener('click', () => {
-            waterLevel = Math.max(waterLevel - 100, 200);
-        });
-
-        document.getElementById('btnResetBuoyancy').addEventListener('click', () => {
-            objects = [];
-            waterLevel = 350;
-        });
-
-        function animateBuoyancy() {
-            // Clear
-            buoyancyCtx.fillStyle = '#1a1a2e';
-            buoyancyCtx.fillRect(0, 0, buoyancyCanvas.width, buoyancyCanvas.height);
-
-            // Draw water
-            buoyancyCtx.fillStyle = 'rgba(30, 144, 255, 0.6)';
-            buoyancyCtx.fillRect(0, waterLevel, buoyancyCanvas.width, buoyancyCanvas.height - waterLevel);
-
-            // Draw water surface
-            buoyancyCtx.strokeStyle = 'rgba(100, 200, 255, 0.8)';
-            buoyancyCtx.lineWidth = 3;
-            buoyancyCtx.beginPath();
-            buoyancyCtx.moveTo(0, waterLevel);
-            buoyancyCtx.lineTo(buoyancyCanvas.width, waterLevel);
-            buoyancyCtx.stroke();
-
-            // Update and draw objects
-            objects.forEach(obj => {
-                obj.update(0.016);
-                obj.draw(buoyancyCtx);
+                if (type === 'box') {
+                    objects.push(new PhysicsObject(x - 20, y - 20, 40, 40, 0.5, '#8B4513', 'BOX'));
+                } else if (type === 'stone') {
+                    objects.push(new PhysicsObject(x - 15, y - 15, 30, 30, 2.5, '#555', 'STONE'));
+                } else {
+                    objects.push(new PhysicsObject(x - 15, y - 15, 30, 30, 0.3, '#FF6B6B', 'BALL'));
+                }
             });
 
-            // Draw info
-            buoyancyCtx.fillStyle = '#fff';
-            buoyancyCtx.font = '14px Arial';
-            buoyancyCtx.textAlign = 'left';
-            buoyancyCtx.fillText(`Water Level: ${Math.floor(waterLevel)}px`, 10, 20);
-            buoyancyCtx.fillText(`Objects: ${objects.length}`, 10, 40);
+            document.getElementById('btnAddBox').addEventListener('click', () => {
+                objects.push(new PhysicsObject(Math.random() * 700 + 50, 50, 40, 40, 0.5, '#8B4513', 'BOX'));
+            });
 
-            requestAnimationFrame(animateBuoyancy);
-        }
+            document.getElementById('btnAddStone').addEventListener('click', () => {
+                objects.push(new PhysicsObject(Math.random() * 700 + 50, 50, 30, 30, 2.5, '#555', 'STONE'));
+            });
 
-        animateBuoyancy();
+            document.getElementById('btnAddBall').addEventListener('click', () => {
+                objects.push(new PhysicsObject(Math.random() * 700 + 50, 50, 30, 30, 0.3, '#FF6B6B', 'BALL'));
+            });
+
+            document.getElementById('btnDrain').addEventListener('click', () => {
+                waterLevel = Math.min(waterLevel + 100, 500);
+            });
+
+            document.getElementById('btnFill').addEventListener('click', () => {
+                waterLevel = Math.max(waterLevel - 100, 200);
+            });
+
+            document.getElementById('btnResetBuoyancy').addEventListener('click', () => {
+                objects = [];
+                waterLevel = 350;
+            });
+
+            function animateBuoyancy() {
+                // Clear
+                buoyancyCtx.fillStyle = '#1a1a2e';
+                buoyancyCtx.fillRect(0, 0, buoyancyCanvas.width, buoyancyCanvas.height);
+
+                // Draw water
+                buoyancyCtx.fillStyle = 'rgba(30, 144, 255, 0.6)';
+                buoyancyCtx.fillRect(0, waterLevel, buoyancyCanvas.width, buoyancyCanvas.height - waterLevel);
+
+                // Draw water surface
+                buoyancyCtx.strokeStyle = 'rgba(100, 200, 255, 0.8)';
+                buoyancyCtx.lineWidth = 3;
+                buoyancyCtx.beginPath();
+                buoyancyCtx.moveTo(0, waterLevel);
+                buoyancyCtx.lineTo(buoyancyCanvas.width, waterLevel);
+                buoyancyCtx.stroke();
+
+                // Update and draw objects
+                objects.forEach(obj => {
+                    obj.update(0.016);
+                    obj.draw(buoyancyCtx);
+                });
+
+                // Draw info
+                buoyancyCtx.fillStyle = '#fff';
+                buoyancyCtx.font = '14px Arial';
+                buoyancyCtx.textAlign = 'left';
+                buoyancyCtx.fillText(`Water Level: ${Math.floor(waterLevel)}px`, 10, 20);
+                buoyancyCtx.fillText(`Objects: ${objects.length}`, 10, 40);
+
+                nextFrame(buoyancyCanvas, animateBuoyancy, 60);
+            }
+
+            animateBuoyancy();
+        })();
 
         // ===================================
         // DEMO 2: RISING WATER CHALLENGE
         // ===================================
+        (function () {
 
-        const risingCanvas = document.getElementById('risingWaterDemo');
-        const risingCtx = risingCanvas.getContext('2d');
+            const risingCanvas = document.getElementById('risingWaterDemo');
+            const risingCtx = risingCanvas.getContext('2d');
 
-        let risingWaterLevel = 500;
-        let isRising = false;
-        let player = {
-            x: 100,
-            y: 400,
-            width: 30,
-            height: 40,
-            vx: 0,
-            vy: 0,
-            onGround: false,
-            inWater: false,
-            alive: true
-        };
-
-        const platforms = [
-            { x: 50, y: 450, width: 150, height: 20 },
-            { x: 250, y: 380, width: 120, height: 20 },
-            { x: 420, y: 310, width: 140, height: 20 },
-            { x: 600, y: 240, width: 150, height: 20 },
-            { x: 200, y: 170, width: 200, height: 20 },
-            { x: 450, y: 100, width: 300, height: 20 },
-        ];
-
-        const keys = {};
-
-        window.addEventListener('keydown', (e) => {
-            keys[e.key] = true;
-        });
-
-        window.addEventListener('keyup', (e) => {
-            keys[e.key] = false;
-        });
-
-        document.getElementById('btnStartRising').addEventListener('click', () => {
-            isRising = true;
-        });
-
-        document.getElementById('btnStopRising').addEventListener('click', () => {
-            isRising = false;
-        });
-
-        document.getElementById('btnResetRising').addEventListener('click', () => {
-            risingWaterLevel = 500;
-            isRising = false;
-            player = {
+            let risingWaterLevel = 500;
+            let isRising = false;
+            let player = {
                 x: 100,
                 y: 400,
                 width: 30,
@@ -3094,629 +3040,676 @@ spreadFire(i: number, j: number): void {
                 inWater: false,
                 alive: true
             };
-        });
 
-        function updateRisingWater() {
-            if (!player.alive) return;
+            const platforms = [
+                { x: 50, y: 450, width: 150, height: 20 },
+                { x: 250, y: 380, width: 120, height: 20 },
+                { x: 420, y: 310, width: 140, height: 20 },
+                { x: 600, y: 240, width: 150, height: 20 },
+                { x: 200, y: 170, width: 200, height: 20 },
+                { x: 450, y: 100, width: 300, height: 20 },
+            ];
 
-            const speed = player.inWater ? 3 : 5;
-            const jumpPower = player.inWater ? -8 : -12;
+            const keys = {};
 
-            // Movement
-            if (keys['ArrowLeft']) player.vx = -speed;
-            else if (keys['ArrowRight']) player.vx = speed;
-            else player.vx *= 0.8;
+            window.addEventListener('keydown', (e) => {
+                keys[e.key] = true;
+            });
 
-            // Jump
-            if (keys['ArrowUp'] && player.onGround) {
-                player.vy = jumpPower;
-            }
+            window.addEventListener('keyup', (e) => {
+                keys[e.key] = false;
+            });
 
-            // Gravity
-            const gravity = player.inWater ? 0.3 : 0.5;
-            player.vy += gravity;
+            document.getElementById('btnStartRising').addEventListener('click', () => {
+                isRising = true;
+            });
 
-            // Update position
-            player.x += player.vx;
-            player.y += player.vy;
+            document.getElementById('btnStopRising').addEventListener('click', () => {
+                isRising = false;
+            });
 
-            // Check water
-            player.inWater = (player.y + player.height) > risingWaterLevel;
+            document.getElementById('btnResetRising').addEventListener('click', () => {
+                risingWaterLevel = 500;
+                isRising = false;
+                player = {
+                    x: 100,
+                    y: 400,
+                    width: 30,
+                    height: 40,
+                    vx: 0,
+                    vy: 0,
+                    onGround: false,
+                    inWater: false,
+                    alive: true
+                };
+            });
 
-            // Collisions with platforms
-            player.onGround = false;
-            platforms.forEach(platform => {
-                // Check if player is horizontally aligned with platform
-                if (player.x + player.width > platform.x &&
-                    player.x < platform.x + platform.width) {
-                    // Check if player's feet are landing on platform top (within tolerance)
-                    const feetY = player.y + player.height;
-                    const platformTop = platform.y;
-                    if (feetY >= platformTop && feetY <= platformTop + 15 && player.vy >= 0) {
-                        player.y = platform.y - player.height;
-                        player.vy = 0;
-                        player.onGround = true;
-                    }
+            function updateRisingWater() {
+                if (!player.alive) return;
+
+                const speed = player.inWater ? 3 : 5;
+                const jumpPower = player.inWater ? -8 : -12;
+
+                // Movement
+                if (keys['ArrowLeft']) player.vx = -speed;
+                else if (keys['ArrowRight']) player.vx = speed;
+                else player.vx *= 0.8;
+
+                // Jump
+                if (keys['ArrowUp'] && player.onGround) {
+                    player.vy = jumpPower;
                 }
-            });
 
-            // Boundaries
-            if (player.x < 0) player.x = 0;
-            if (player.x + player.width > risingCanvas.width) player.x = risingCanvas.width - player.width;
+                // Gravity
+                const gravity = player.inWater ? 0.3 : 0.5;
+                player.vy += gravity;
 
-            // Check if drowned
-            if (player.y > risingWaterLevel) {
-                player.alive = false;
+                // Update position
+                player.x += player.vx;
+                player.y += player.vy;
+
+                // Check water
+                player.inWater = (player.y + player.height) > risingWaterLevel;
+
+                // Collisions with platforms
+                player.onGround = false;
+                platforms.forEach(platform => {
+                    // Check if player is horizontally aligned with platform
+                    if (player.x + player.width > platform.x &&
+                        player.x < platform.x + platform.width) {
+                        // Check if player's feet are landing on platform top (within tolerance)
+                        const feetY = player.y + player.height;
+                        const platformTop = platform.y;
+                        if (feetY >= platformTop && feetY <= platformTop + 15 && player.vy >= 0) {
+                            player.y = platform.y - player.height;
+                            player.vy = 0;
+                            player.onGround = true;
+                        }
+                    }
+                });
+
+                // Boundaries
+                if (player.x < 0) player.x = 0;
+                if (player.x + player.width > risingCanvas.width) player.x = risingCanvas.width - player.width;
+
+                // Check if drowned
+                if (player.y > risingWaterLevel) {
+                    player.alive = false;
+                }
+
+                // Check if safe
+                if (player.y < 50 && risingWaterLevel < 100) {
+                    document.getElementById('risingWaterInfo').textContent = '🎉 You escaped! You win!';
+                }
+
+                // Rise water
+                if (isRising && risingWaterLevel > 0) {
+                    risingWaterLevel -= 0.5;
+                }
             }
 
-            // Check if safe
-            if (player.y < 50 && risingWaterLevel < 100) {
-                document.getElementById('risingWaterInfo').textContent = '🎉 You escaped! You win!';
-            }
+            function renderRisingWater() {
+                // Background
+                risingCtx.fillStyle = '#16213e';
+                risingCtx.fillRect(0, 0, risingCanvas.width, risingCanvas.height);
 
-            // Rise water
-            if (isRising && risingWaterLevel > 0) {
-                risingWaterLevel -= 0.5;
-            }
-        }
+                // Platforms
+                risingCtx.fillStyle = '#4a5568';
+                platforms.forEach(platform => {
+                    risingCtx.fillRect(platform.x, platform.y, platform.width, platform.height);
+                    risingCtx.strokeStyle = '#718096';
+                    risingCtx.lineWidth = 2;
+                    risingCtx.strokeRect(platform.x, platform.y, platform.width, platform.height);
+                });
 
-        function renderRisingWater() {
-            // Background
-            risingCtx.fillStyle = '#16213e';
-            risingCtx.fillRect(0, 0, risingCanvas.width, risingCanvas.height);
+                // Water
+                risingCtx.fillStyle = 'rgba(30, 100, 200, 0.7)';
+                risingCtx.fillRect(0, risingWaterLevel, risingCanvas.width, risingCanvas.height - risingWaterLevel);
 
-            // Platforms
-            risingCtx.fillStyle = '#4a5568';
-            platforms.forEach(platform => {
-                risingCtx.fillRect(platform.x, platform.y, platform.width, platform.height);
-                risingCtx.strokeStyle = '#718096';
-                risingCtx.lineWidth = 2;
-                risingCtx.strokeRect(platform.x, platform.y, platform.width, platform.height);
-            });
+                // Water surface animation
+                risingCtx.strokeStyle = 'rgba(100, 180, 255, 0.9)';
+                risingCtx.lineWidth = 3;
+                risingCtx.beginPath();
+                const time = Date.now() / 200;
+                for (let x = 0; x < risingCanvas.width; x += 5) {
+                    const wave = Math.sin(x / 30 + time) * 3;
+                    risingCtx.lineTo(x, risingWaterLevel + wave);
+                }
+                risingCtx.stroke();
 
-            // Water
-            risingCtx.fillStyle = 'rgba(30, 100, 200, 0.7)';
-            risingCtx.fillRect(0, risingWaterLevel, risingCanvas.width, risingCanvas.height - risingWaterLevel);
+                // Player
+                if (player.alive) {
+                    risingCtx.fillStyle = player.inWater ? '#FF6B6B' : '#4ECDC4';
+                    risingCtx.fillRect(player.x, player.y, player.width, player.height);
+                    risingCtx.strokeStyle = '#fff';
+                    risingCtx.lineWidth = 2;
+                    risingCtx.strokeRect(player.x, player.y, player.width, player.height);
 
-            // Water surface animation
-            risingCtx.strokeStyle = 'rgba(100, 180, 255, 0.9)';
-            risingCtx.lineWidth = 3;
-            risingCtx.beginPath();
-            const time = Date.now() / 200;
-            for (let x = 0; x < risingCanvas.width; x += 5) {
-                const wave = Math.sin(x / 30 + time) * 3;
-                risingCtx.lineTo(x, risingWaterLevel + wave);
-            }
-            risingCtx.stroke();
+                    // Eyes
+                    risingCtx.fillStyle = '#fff';
+                    risingCtx.fillRect(player.x + 8, player.y + 10, 5, 5);
+                    risingCtx.fillRect(player.x + 17, player.y + 10, 5, 5);
+                } else {
+                    risingCtx.fillStyle = '#FF0000';
+                    risingCtx.font = '30px Arial';
+                    risingCtx.textAlign = 'center';
+                    risingCtx.fillText('DROWNED!', risingCanvas.width / 2, risingCanvas.height / 2);
+                    risingCtx.font = '16px Arial';
+                    risingCtx.fillText('Click Reset to try again', risingCanvas.width / 2, risingCanvas.height / 2 + 30);
+                }
 
-            // Player
-            if (player.alive) {
-                risingCtx.fillStyle = player.inWater ? '#FF6B6B' : '#4ECDC4';
-                risingCtx.fillRect(player.x, player.y, player.width, player.height);
-                risingCtx.strokeStyle = '#fff';
-                risingCtx.lineWidth = 2;
-                risingCtx.strokeRect(player.x, player.y, player.width, player.height);
-
-                // Eyes
+                // Info
                 risingCtx.fillStyle = '#fff';
-                risingCtx.fillRect(player.x + 8, player.y + 10, 5, 5);
-                risingCtx.fillRect(player.x + 17, player.y + 10, 5, 5);
-            } else {
-                risingCtx.fillStyle = '#FF0000';
-                risingCtx.font = '30px Arial';
-                risingCtx.textAlign = 'center';
-                risingCtx.fillText('DROWNED!', risingCanvas.width / 2, risingCanvas.height / 2);
-                risingCtx.font = '16px Arial';
-                risingCtx.fillText('Click Reset to try again', risingCanvas.width / 2, risingCanvas.height / 2 + 30);
+                risingCtx.font = '14px Arial';
+                risingCtx.textAlign = 'left';
+                risingCtx.fillText(`Water Level: ${Math.floor(risingWaterLevel)}`, 10, 20);
+                risingCtx.fillText(`Player Status: ${player.alive ? (player.inWater ? 'In Water!' : 'Safe') : 'Drowned'}`, 10, 40);
+
+                updateRisingWater();
+                nextFrame(risingCanvas, renderRisingWater, 60);
             }
 
-            // Info
-            risingCtx.fillStyle = '#fff';
-            risingCtx.font = '14px Arial';
-            risingCtx.textAlign = 'left';
-            risingCtx.fillText(`Water Level: ${Math.floor(risingWaterLevel)}`, 10, 20);
-            risingCtx.fillText(`Player Status: ${player.alive ? (player.inWater ? 'In Water!' : 'Safe') : 'Drowned'}`, 10, 40);
-
-            updateRisingWater();
-            requestAnimationFrame(renderRisingWater);
-        }
-
-        renderRisingWater();
+            renderRisingWater();
+        })();
 
         // ===================================
         // DEMO 3: SPH PARTICLE-BASED WATER
         // ===================================
+        (function () {
 
-        const sphCanvas = document.getElementById('sphDemo');
-        const sphCtx = sphCanvas.getContext('2d');
+            const sphCanvas = document.getElementById('sphDemo');
+            const sphCtx = sphCanvas.getContext('2d');
 
-        const MAX_SPH_PARTICLES = 300;
-        let sphParticles = [];
-        let sphBarriers = [];
-        let sphGravity = true;
-        let sphViscosity = 0.5;
-        let addingBarrier = false;
+            const MAX_SPH_PARTICLES = 300;
+            let sphParticles = [];
+            let sphBarriers = [];
+            let sphGravity = true;
+            let sphViscosity = 0.5;
+            let addingBarrier = false;
 
-        class WaterParticle {
-            constructor(x, y) {
-                this.x = x;
-                this.y = y;
-                this.vx = (Math.random() - 0.5) * 2;
-                this.vy = (Math.random() - 0.5) * 2;
-                this.density = 0;
-                this.pressure = 0;
-                this.fx = 0;
-                this.fy = 0;
-                this.radius = 4;
-            }
-
-            update(particles, dt) {
-                const h = 20; // Smoothing radius
-                const k = 0.1; // Pressure constant
-                const restDensity = 1.0;
-
-                // Calculate density
-                this.density = 0;
-                particles.forEach(other => {
-                    const dx = other.x - this.x;
-                    const dy = other.y - this.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < h) {
-                        const q = dist / h;
-                        const kernel = (1 - q) * (1 - q);
-                        this.density += kernel;
-                    }
-                });
-
-                // Calculate pressure
-                this.pressure = k * (this.density - restDensity);
-
-                // Reset forces
-                this.fx = 0;
-                this.fy = 0;
-
-                // Pressure force
-                particles.forEach(other => {
-                    if (other === this) return;
-
-                    const dx = other.x - this.x;
-                    const dy = other.y - this.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-
-                    if (dist < h && dist > 0.01 && this.density > 0.001) {
-                        const q = dist / h;
-                        const kernel = (1 - q);
-                        const pressureForce = -kernel * (this.pressure + other.pressure) / (2 * this.density);
-
-                        this.fx += pressureForce * (dx / dist);
-                        this.fy += pressureForce * (dy / dist);
-                    }
-                });
-
-                // Gravity
-                if (sphGravity) {
-                    this.fy += 10;
+            class WaterParticle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.vx = (Math.random() - 0.5) * 2;
+                    this.vy = (Math.random() - 0.5) * 2;
+                    this.density = 0;
+                    this.pressure = 0;
+                    this.fx = 0;
+                    this.fy = 0;
+                    this.radius = 4;
                 }
 
-                // Apply forces
-                this.vx += this.fx * dt;
-                this.vy += this.fy * dt;
+                update(particles, dt) {
+                    const h = 20; // Smoothing radius
+                    const k = 0.1; // Pressure constant
+                    const restDensity = 1.0;
 
-                // Viscosity
-                this.vx *= (1 - sphViscosity * 0.05);
-                this.vy *= (1 - sphViscosity * 0.05);
-
-                // Update position
-                this.x += this.vx * dt;
-                this.y += this.vy * dt;
-
-                // Boundaries
-                if (this.x < this.radius) {
-                    this.x = this.radius;
-                    this.vx = -this.vx * 0.5;
-                }
-                if (this.x > sphCanvas.width - this.radius) {
-                    this.x = sphCanvas.width - this.radius;
-                    this.vx = -this.vx * 0.5;
-                }
-                if (this.y < this.radius) {
-                    this.y = this.radius;
-                    this.vy = -this.vy * 0.5;
-                }
-                if (this.y > sphCanvas.height - this.radius) {
-                    this.y = sphCanvas.height - this.radius;
-                    this.vy = -this.vy * 0.5;
-                }
-
-                // Barrier collisions
-                sphBarriers.forEach(barrier => {
-                    if (this.x > barrier.x && this.x < barrier.x + barrier.width &&
-                        this.y > barrier.y && this.y < barrier.y + barrier.height) {
-                        // Simple ejection
-                        const dx = this.x - (barrier.x + barrier.width / 2);
-                        const dy = this.y - (barrier.y + barrier.height / 2);
+                    // Calculate density
+                    this.density = 0;
+                    particles.forEach(other => {
+                        const dx = other.x - this.x;
+                        const dy = other.y - this.y;
                         const dist = Math.sqrt(dx * dx + dy * dy);
-                        if (dist > 0) {
-                            this.x += (dx / dist) * 5;
-                            this.y += (dy / dist) * 5;
+
+                        if (dist < h) {
+                            const q = dist / h;
+                            const kernel = (1 - q) * (1 - q);
+                            this.density += kernel;
                         }
-                        this.vx *= 0.3;
-                        this.vy *= 0.3;
+                    });
+
+                    // Calculate pressure
+                    this.pressure = k * (this.density - restDensity);
+
+                    // Reset forces
+                    this.fx = 0;
+                    this.fy = 0;
+
+                    // Pressure force
+                    particles.forEach(other => {
+                        if (other === this) return;
+
+                        const dx = other.x - this.x;
+                        const dy = other.y - this.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < h && dist > 0.01 && this.density > 0.001) {
+                            const q = dist / h;
+                            const kernel = (1 - q);
+                            const pressureForce = -kernel * (this.pressure + other.pressure) / (2 * this.density);
+
+                            this.fx += pressureForce * (dx / dist);
+                            this.fy += pressureForce * (dy / dist);
+                        }
+                    });
+
+                    // Gravity
+                    if (sphGravity) {
+                        this.fy += 10;
                     }
-                });
-            }
 
-            draw(ctx) {
-                const colorIntensity = Math.min(255, this.density * 100);
-                ctx.fillStyle = `rgba(30, ${100 + colorIntensity}, ${200 + colorIntensity / 2}, 0.9)`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+                    // Apply forces
+                    this.vx += this.fx * dt;
+                    this.vy += this.fy * dt;
 
-        sphCanvas.addEventListener('click', (e) => {
-            const rect = sphCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
+                    // Viscosity
+                    this.vx *= (1 - sphViscosity * 0.05);
+                    this.vy *= (1 - sphViscosity * 0.05);
 
-            if (addingBarrier) {
-                sphBarriers.push({ x: x - 30, y: y - 10, width: 60, height: 20 });
-            } else if (sphParticles.length < MAX_SPH_PARTICLES) {
-                // Add cluster of particles (limited to prevent performance issues)
-                const particlesToAdd = Math.min(20, MAX_SPH_PARTICLES - sphParticles.length);
-                for (let i = 0; i < particlesToAdd; i++) {
-                    const angle = Math.random() * Math.PI * 2;
-                    const radius = Math.random() * 20;
-                    sphParticles.push(new WaterParticle(
-                        x + Math.cos(angle) * radius,
-                        y + Math.sin(angle) * radius
-                    ));
+                    // Update position
+                    this.x += this.vx * dt;
+                    this.y += this.vy * dt;
+
+                    // Boundaries
+                    if (this.x < this.radius) {
+                        this.x = this.radius;
+                        this.vx = -this.vx * 0.5;
+                    }
+                    if (this.x > sphCanvas.width - this.radius) {
+                        this.x = sphCanvas.width - this.radius;
+                        this.vx = -this.vx * 0.5;
+                    }
+                    if (this.y < this.radius) {
+                        this.y = this.radius;
+                        this.vy = -this.vy * 0.5;
+                    }
+                    if (this.y > sphCanvas.height - this.radius) {
+                        this.y = sphCanvas.height - this.radius;
+                        this.vy = -this.vy * 0.5;
+                    }
+
+                    // Barrier collisions
+                    sphBarriers.forEach(barrier => {
+                        if (this.x > barrier.x && this.x < barrier.x + barrier.width &&
+                            this.y > barrier.y && this.y < barrier.y + barrier.height) {
+                            // Simple ejection
+                            const dx = this.x - (barrier.x + barrier.width / 2);
+                            const dy = this.y - (barrier.y + barrier.height / 2);
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist > 0) {
+                                this.x += (dx / dist) * 5;
+                                this.y += (dy / dist) * 5;
+                            }
+                            this.vx *= 0.3;
+                            this.vy *= 0.3;
+                        }
+                    });
+                }
+
+                draw(ctx) {
+                    const colorIntensity = Math.min(255, this.density * 100);
+                    ctx.fillStyle = `rgba(30, ${100 + colorIntensity}, ${200 + colorIntensity / 2}, 0.9)`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fill();
                 }
             }
-        });
 
-        document.getElementById('btnAddWater').addEventListener('click', () => {
-            const particlesToAdd = Math.min(30, MAX_SPH_PARTICLES - sphParticles.length);
-            for (let i = 0; i < particlesToAdd; i++) {
-                sphParticles.push(new WaterParticle(
-                    Math.random() * 200 + 300,
-                    Math.random() * 100 + 50
-                ));
-            }
-        });
+            sphCanvas.addEventListener('click', (e) => {
+                const at = canvasPoint(sphCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
-        document.getElementById('btnAddBarrier').addEventListener('click', () => {
-            addingBarrier = !addingBarrier;
-        });
-
-        document.getElementById('btnToggleGravity').addEventListener('click', () => {
-            sphGravity = !sphGravity;
-        });
-
-        document.getElementById('btnResetSPH').addEventListener('click', () => {
-            sphParticles = [];
-            sphBarriers = [];
-        });
-
-        document.getElementById('sphViscosity').addEventListener('input', (e) => {
-            sphViscosity = parseFloat(e.target.value);
-            document.getElementById('sphViscValue').textContent = sphViscosity.toFixed(1);
-        });
-
-        function animateSPH() {
-            sphCtx.fillStyle = '#0a0e1a';
-            sphCtx.fillRect(0, 0, sphCanvas.width, sphCanvas.height);
-
-            // Draw barriers
-            sphCtx.fillStyle = '#666';
-            sphBarriers.forEach(barrier => {
-                sphCtx.fillRect(barrier.x, barrier.y, barrier.width, barrier.height);
+                if (addingBarrier) {
+                    sphBarriers.push({ x: x - 30, y: y - 10, width: 60, height: 20 });
+                } else if (sphParticles.length < MAX_SPH_PARTICLES) {
+                    // Add cluster of particles (limited to prevent performance issues)
+                    const particlesToAdd = Math.min(20, MAX_SPH_PARTICLES - sphParticles.length);
+                    for (let i = 0; i < particlesToAdd; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const radius = Math.random() * 20;
+                        sphParticles.push(new WaterParticle(
+                            x + Math.cos(angle) * radius,
+                            y + Math.sin(angle) * radius
+                        ));
+                    }
+                }
             });
 
-            // Update and draw particles
-            const dt = 0.1;
-            sphParticles.forEach(p => p.update(sphParticles, dt));
-            sphParticles.forEach(p => p.draw(sphCtx));
+            document.getElementById('btnAddWater').addEventListener('click', () => {
+                const particlesToAdd = Math.min(30, MAX_SPH_PARTICLES - sphParticles.length);
+                for (let i = 0; i < particlesToAdd; i++) {
+                    sphParticles.push(new WaterParticle(
+                        Math.random() * 200 + 300,
+                        Math.random() * 100 + 50
+                    ));
+                }
+            });
 
-            // Info
-            sphCtx.fillStyle = '#fff';
-            sphCtx.font = '14px Arial';
-            sphCtx.textAlign = 'left';
-            sphCtx.fillText(`Particles: ${sphParticles.length}`, 10, 20);
-            sphCtx.fillText(`Gravity: ${sphGravity ? 'ON' : 'OFF'}`, 10, 40);
+            document.getElementById('btnAddBarrier').addEventListener('click', () => {
+                addingBarrier = !addingBarrier;
+            });
 
-            requestAnimationFrame(animateSPH);
-        }
+            document.getElementById('btnToggleGravity').addEventListener('click', () => {
+                sphGravity = !sphGravity;
+            });
 
-        animateSPH();
+            document.getElementById('btnResetSPH').addEventListener('click', () => {
+                sphParticles = [];
+                sphBarriers = [];
+            });
+
+            document.getElementById('sphViscosity').addEventListener('input', (e) => {
+                sphViscosity = parseFloat(e.target.value);
+                document.getElementById('sphViscValue').textContent = sphViscosity.toFixed(1);
+            });
+
+            function animateSPH() {
+                sphCtx.fillStyle = '#0a0e1a';
+                sphCtx.fillRect(0, 0, sphCanvas.width, sphCanvas.height);
+
+                // Draw barriers
+                sphCtx.fillStyle = '#666';
+                sphBarriers.forEach(barrier => {
+                    sphCtx.fillRect(barrier.x, barrier.y, barrier.width, barrier.height);
+                });
+
+                // Update and draw particles
+                const dt = 0.1;
+                sphParticles.forEach(p => p.update(sphParticles, dt));
+                sphParticles.forEach(p => p.draw(sphCtx));
+
+                // Info
+                sphCtx.fillStyle = '#fff';
+                sphCtx.font = '14px Arial';
+                sphCtx.textAlign = 'left';
+                sphCtx.fillText(`Particles: ${sphParticles.length}`, 10, 20);
+                sphCtx.fillText(`Gravity: ${sphGravity ? 'ON' : 'OFF'}`, 10, 40);
+
+                nextFrame(sphCanvas, animateSPH, 60);
+            }
+
+            animateSPH();
+        })();
 
         // ===================================
         // DEMO 4: SIMPLIFIED FLOW MECHANIC
         // ===================================
+        (function () {
 
-        const puzzleCanvas = document.getElementById('flowPuzzleDemo');
-        const puzzleCtx = puzzleCanvas.getContext('2d');
+            const puzzleCanvas = document.getElementById('flowPuzzleDemo');
+            const puzzleCtx = puzzleCanvas.getContext('2d');
 
-        let waterReleased = false;
-        let addingPlatforms = false;
-        let flowPlatforms = [];
+            let waterReleased = false;
+            let addingPlatforms = false;
+            let flowPlatforms = [];
 
-        const bucket = { x: 650, y: 400, width: 100, height: 80, filled: 0 };
-        const source = { x: 400, y: 50 };
+            const bucket = { x: 650, y: 400, width: 100, height: 80, filled: 0 };
+            const source = { x: 400, y: 50 };
 
-        // Grid-based flow system
-        const cellSize = 10;
-        const cols = Math.floor(puzzleCanvas.width / cellSize);
-        const rows = Math.floor(puzzleCanvas.height / cellSize);
-        let waterGrid = [];
-        let velocityGrid = [];
+            // Grid-based flow system
+            const cellSize = 10;
+            const cols = Math.floor(puzzleCanvas.width / cellSize);
+            const rows = Math.floor(puzzleCanvas.height / cellSize);
+            let waterGrid = [];
+            let velocityGrid = [];
 
-        // Initialize grids
-        for (let i = 0; i < cols; i++) {
-            waterGrid[i] = [];
-            velocityGrid[i] = [];
-            for (let j = 0; j < rows; j++) {
-                waterGrid[i][j] = 0;
-                velocityGrid[i][j] = { vx: 0, vy: 0 };
-            }
-        }
-
-        // Check if cell is blocked by platform
-        function isBlocked(gridX, gridY) {
-            const x = gridX * cellSize;
-            const y = gridY * cellSize;
-
-            for (let platform of flowPlatforms) {
-                if (x + cellSize > platform.x && x < platform.x + platform.width &&
-                    y + cellSize > platform.y && y < platform.y + platform.height) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // Update water flow
-        function updateFlow() {
-            const newWater = [];
+            // Initialize grids
             for (let i = 0; i < cols; i++) {
-                newWater[i] = [];
-                for (let j = 0; j < rows; j++) {
-                    newWater[i][j] = waterGrid[i][j];
-                }
-            }
-
-            // Add water from source
-            if (waterReleased) {
-                const sourceGridX = Math.floor(source.x / cellSize);
-                const sourceGridY = Math.floor(source.y / cellSize);
-                for (let dx = -2; dx <= 2; dx++) {
-                    const gx = sourceGridX + dx;
-                    if (gx >= 0 && gx < cols && sourceGridY >= 0 && sourceGridY < rows) {
-                        newWater[gx][sourceGridY] = Math.min(255, newWater[gx][sourceGridY] + 35);
-                    }
-                }
-            }
-
-            // Flow simulation - water flows down and spreads
-            for (let i = 0; i < cols; i++) {
-                for (let j = 0; j < rows; j++) {
-                    if (waterGrid[i][j] > 5 && !isBlocked(i, j)) {
-                        const amount = waterGrid[i][j];
-
-                        // Try to flow down first
-                        if (j < rows - 1 && !isBlocked(i, j + 1)) {
-                            const flowDown = Math.min(amount * 0.5, 255 - newWater[i][j + 1]);
-                            newWater[i][j] -= flowDown;
-                            newWater[i][j + 1] += flowDown;
-                        }
-
-                        // Then spread sideways if there's water left
-                        if (newWater[i][j] > 10) {
-                            // Flow left
-                            if (i > 0 && !isBlocked(i - 1, j)) {
-                                const diff = (newWater[i][j] - newWater[i - 1][j]) * 0.15;
-                                if (diff > 0) {
-                                    const flow = Math.min(diff, 255 - newWater[i - 1][j]);
-                                    newWater[i][j] -= flow;
-                                    newWater[i - 1][j] += flow;
-                                }
-                            }
-
-                            // Flow right
-                            if (i < cols - 1 && !isBlocked(i + 1, j)) {
-                                const diff = (newWater[i][j] - newWater[i + 1][j]) * 0.15;
-                                if (diff > 0) {
-                                    const flow = Math.min(diff, 255 - newWater[i + 1][j]);
-                                    newWater[i][j] -= flow;
-                                    newWater[i + 1][j] += flow;
-                                }
-                            }
-                        }
-                    }
-
-                    // Check if water reached bucket
-                    const x = i * cellSize;
-                    const y = j * cellSize;
-                    if (x > bucket.x && x < bucket.x + bucket.width &&
-                        y > bucket.y && y < bucket.y + bucket.height) {
-                        if (newWater[i][j] > 0) {
-                            bucket.filled = Math.min(100, bucket.filled + newWater[i][j] * 0.01);
-                            newWater[i][j] = 0;
-                        }
-                    }
-
-                    // Evaporation at bottom
-                    if (j === rows - 1 && newWater[i][j] > 0) {
-                        newWater[i][j] *= 0.95;
-                    }
-                }
-            }
-
-            waterGrid = newWater;
-        }
-
-        // Draw water grid
-        function drawWater(ctx) {
-            for (let i = 0; i < cols; i++) {
-                for (let j = 0; j < rows; j++) {
-                    const amount = waterGrid[i][j];
-                    if (amount > 3) {
-                        // Much more visible water color
-                        const intensity = Math.min(1, amount / 180);
-
-                        // Bright cyan-blue water
-                        const r = Math.floor(30 + intensity * 50);
-                        const g = Math.floor(180 + intensity * 75);
-                        const b = Math.floor(220 + intensity * 35);
-
-                        // Higher base opacity
-                        const alpha = Math.max(0.7, intensity);
-
-                        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
-                        ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize);
-
-                        // Add white highlights to make water more visible
-                        if (amount > 50) {
-                            ctx.fillStyle = `rgba(255, 255, 255, ${intensity * 0.4})`;
-                            ctx.fillRect(i * cellSize + 1, j * cellSize + 1, cellSize - 2, cellSize - 2);
-                        }
-
-                        // Add shimmer effect
-                        if (amount > 80 && Math.random() < 0.15) {
-                            ctx.fillStyle = `rgba(200, 255, 255, 0.6)`;
-                            const shimmerSize = cellSize * 0.6;
-                            ctx.fillRect(
-                                i * cellSize + (cellSize - shimmerSize) / 2,
-                                j * cellSize + (cellSize - shimmerSize) / 2,
-                                shimmerSize,
-                                shimmerSize
-                            );
-                        }
-                    }
-                }
-            }
-        }
-
-        puzzleCanvas.addEventListener('click', (e) => {
-            if (!addingPlatforms) return;
-
-            const rect = puzzleCanvas.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            // Add a platform
-            flowPlatforms.push({
-                x: x - 40,
-                y: y,
-                width: 80,
-                height: 10
-            });
-        });
-
-        document.getElementById('btnRelease').addEventListener('click', () => {
-            waterReleased = !waterReleased;
-            document.getElementById('btnRelease').textContent = waterReleased ? 'Stop Water' : 'Release Water';
-        });
-
-        document.getElementById('btnAddPlatform').addEventListener('click', (e) => {
-            addingPlatforms = !addingPlatforms;
-            e.target.textContent = addingPlatforms ? 'Stop Adding Platforms' : 'Add Platform (Blocks Water)';
-            e.target.style.backgroundColor = addingPlatforms ? '#4CAF50' : '#4a5568';
-        });
-
-        document.getElementById('btnResetPuzzle').addEventListener('click', () => {
-            waterReleased = false;
-            flowPlatforms = [];
-            bucket.filled = 0;
-            // Reset water grid
-            for (let i = 0; i < cols; i++) {
+                waterGrid[i] = [];
+                velocityGrid[i] = [];
                 for (let j = 0; j < rows; j++) {
                     waterGrid[i][j] = 0;
+                    velocityGrid[i][j] = { vx: 0, vy: 0 };
                 }
             }
-            document.getElementById('btnRelease').textContent = 'Release Water';
-        });
 
-        function animatePuzzle() {
-            // Background - darker for better water contrast
-            puzzleCtx.fillStyle = '#0a0e1a';
-            puzzleCtx.fillRect(0, 0, puzzleCanvas.width, puzzleCanvas.height);
+            // Check if cell is blocked by platform
+            function isBlocked(gridX, gridY) {
+                const x = gridX * cellSize;
+                const y = gridY * cellSize;
 
-            // Update and draw water flow
-            updateFlow();
-            drawWater(puzzleCtx);
+                for (let platform of flowPlatforms) {
+                    if (x + cellSize > platform.x && x < platform.x + platform.width &&
+                        y + cellSize > platform.y && y < platform.y + platform.height) {
+                        return true;
+                    }
+                }
+                return false;
+            }
 
-            // Draw source
-            puzzleCtx.fillStyle = '#4FC3F7';
-            puzzleCtx.fillRect(source.x - 25, source.y - 15, 50, 30);
-            puzzleCtx.strokeStyle = '#82CEFF';
-            puzzleCtx.lineWidth = 2;
-            puzzleCtx.strokeRect(source.x - 25, source.y - 15, 50, 30);
-            puzzleCtx.fillStyle = '#fff';
-            puzzleCtx.font = 'bold 12px Arial';
-            puzzleCtx.textAlign = 'center';
-            puzzleCtx.fillText('SOURCE', source.x, source.y + 5);
+            // Update water flow
+            function updateFlow() {
+                const newWater = [];
+                for (let i = 0; i < cols; i++) {
+                    newWater[i] = [];
+                    for (let j = 0; j < rows; j++) {
+                        newWater[i][j] = waterGrid[i][j];
+                    }
+                }
 
-            // Draw platforms
-            puzzleCtx.fillStyle = '#4a5568';
-            flowPlatforms.forEach(platform => {
-                puzzleCtx.fillRect(platform.x, platform.y, platform.width, platform.height);
-                puzzleCtx.strokeStyle = '#718096';
-                puzzleCtx.lineWidth = 2;
-                puzzleCtx.strokeRect(platform.x, platform.y, platform.width, platform.height);
+                // Add water from source
+                if (waterReleased) {
+                    const sourceGridX = Math.floor(source.x / cellSize);
+                    const sourceGridY = Math.floor(source.y / cellSize);
+                    for (let dx = -2; dx <= 2; dx++) {
+                        const gx = sourceGridX + dx;
+                        if (gx >= 0 && gx < cols && sourceGridY >= 0 && sourceGridY < rows) {
+                            newWater[gx][sourceGridY] = Math.min(255, newWater[gx][sourceGridY] + 35);
+                        }
+                    }
+                }
+
+                // Flow simulation - water flows down and spreads
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        if (waterGrid[i][j] > 5 && !isBlocked(i, j)) {
+                            const amount = waterGrid[i][j];
+
+                            // Try to flow down first
+                            if (j < rows - 1 && !isBlocked(i, j + 1)) {
+                                const flowDown = Math.min(amount * 0.5, 255 - newWater[i][j + 1]);
+                                newWater[i][j] -= flowDown;
+                                newWater[i][j + 1] += flowDown;
+                            }
+
+                            // Then spread sideways if there's water left
+                            if (newWater[i][j] > 10) {
+                                // Flow left
+                                if (i > 0 && !isBlocked(i - 1, j)) {
+                                    const diff = (newWater[i][j] - newWater[i - 1][j]) * 0.15;
+                                    if (diff > 0) {
+                                        const flow = Math.min(diff, 255 - newWater[i - 1][j]);
+                                        newWater[i][j] -= flow;
+                                        newWater[i - 1][j] += flow;
+                                    }
+                                }
+
+                                // Flow right
+                                if (i < cols - 1 && !isBlocked(i + 1, j)) {
+                                    const diff = (newWater[i][j] - newWater[i + 1][j]) * 0.15;
+                                    if (diff > 0) {
+                                        const flow = Math.min(diff, 255 - newWater[i + 1][j]);
+                                        newWater[i][j] -= flow;
+                                        newWater[i + 1][j] += flow;
+                                    }
+                                }
+                            }
+                        }
+
+                        // Check if water reached bucket
+                        const x = i * cellSize;
+                        const y = j * cellSize;
+                        if (x > bucket.x && x < bucket.x + bucket.width &&
+                            y > bucket.y && y < bucket.y + bucket.height) {
+                            if (newWater[i][j] > 0) {
+                                bucket.filled = Math.min(100, bucket.filled + newWater[i][j] * 0.01);
+                                newWater[i][j] = 0;
+                            }
+                        }
+
+                        // Evaporation at bottom
+                        if (j === rows - 1 && newWater[i][j] > 0) {
+                            newWater[i][j] *= 0.95;
+                        }
+                    }
+                }
+
+                waterGrid = newWater;
+            }
+
+            // Draw water grid
+            function drawWater(ctx) {
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        const amount = waterGrid[i][j];
+                        if (amount > 3) {
+                            // Much more visible water color
+                            const intensity = Math.min(1, amount / 180);
+
+                            // Bright cyan-blue water
+                            const r = Math.floor(30 + intensity * 50);
+                            const g = Math.floor(180 + intensity * 75);
+                            const b = Math.floor(220 + intensity * 35);
+
+                            // Higher base opacity
+                            const alpha = Math.max(0.7, intensity);
+
+                            ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                            ctx.fillRect(i * cellSize, j * cellSize, cellSize, cellSize);
+
+                            // Add white highlights to make water more visible
+                            if (amount > 50) {
+                                ctx.fillStyle = `rgba(255, 255, 255, ${intensity * 0.4})`;
+                                ctx.fillRect(i * cellSize + 1, j * cellSize + 1, cellSize - 2, cellSize - 2);
+                            }
+
+                            // Add shimmer effect
+                            if (amount > 80 && Math.random() < 0.15) {
+                                ctx.fillStyle = `rgba(200, 255, 255, 0.6)`;
+                                const shimmerSize = cellSize * 0.6;
+                                ctx.fillRect(
+                                    i * cellSize + (cellSize - shimmerSize) / 2,
+                                    j * cellSize + (cellSize - shimmerSize) / 2,
+                                    shimmerSize,
+                                    shimmerSize
+                                );
+                            }
+                        }
+                    }
+                }
+            }
+
+            puzzleCanvas.addEventListener('click', (e) => {
+                if (!addingPlatforms) return;
+
+                const at = canvasPoint(puzzleCanvas, e);
+                const x = at.x;
+                const y = at.y;
+
+                // Add a platform
+                flowPlatforms.push({
+                    x: x - 40,
+                    y: y,
+                    width: 80,
+                    height: 10
+                });
             });
 
-            // Platform mode indicator
-            if (addingPlatforms) {
-                puzzleCtx.fillStyle = 'rgba(76, 175, 80, 0.2)';
-                puzzleCtx.fillRect(0, 0, puzzleCanvas.width, puzzleCanvas.height);
-                puzzleCtx.fillStyle = '#4CAF50';
-                puzzleCtx.font = 'bold 20px Arial';
-                puzzleCtx.textAlign = 'center';
-                puzzleCtx.fillText('Click to add platforms', puzzleCanvas.width / 2, 30);
-            }
+            document.getElementById('btnRelease').addEventListener('click', () => {
+                waterReleased = !waterReleased;
+                document.getElementById('btnRelease').textContent = waterReleased ? 'Stop Water' : 'Release Water';
+            });
 
-            // Draw bucket
-            puzzleCtx.strokeStyle = '#8B4513';
-            puzzleCtx.lineWidth = 4;
-            puzzleCtx.strokeRect(bucket.x, bucket.y, bucket.width, bucket.height);
+            document.getElementById('btnAddPlatform').addEventListener('click', (e) => {
+                addingPlatforms = !addingPlatforms;
+                e.target.textContent = addingPlatforms ? 'Stop Adding Platforms' : 'Add Platform (Blocks Water)';
+                e.target.style.backgroundColor = addingPlatforms ? '#4CAF50' : '#4a5568';
+            });
 
-            // Fill water in bucket
-            puzzleCtx.fillStyle = 'rgba(30, 144, 255, 0.7)';
-            const fillHeight = (bucket.filled / 100) * bucket.height;
-            puzzleCtx.fillRect(bucket.x, bucket.y + bucket.height - fillHeight, bucket.width, fillHeight);
-
-            // Bucket label
-            puzzleCtx.fillStyle = '#FFD700';
-            puzzleCtx.font = 'bold 14px Arial';
-            puzzleCtx.textAlign = 'center';
-            puzzleCtx.fillText('BUCKET', bucket.x + bucket.width / 2, bucket.y - 5);
-            puzzleCtx.fillStyle = '#fff';
-            puzzleCtx.font = '12px Arial';
-            puzzleCtx.fillText(`${Math.floor(bucket.filled)}%`, bucket.x + bucket.width / 2, bucket.y + bucket.height / 2);
-
-            // Calculate total water in system
-            let totalWater = 0;
-            for (let i = 0; i < cols; i++) {
-                for (let j = 0; j < rows; j++) {
-                    if (waterGrid[i][j] > 0) totalWater++;
+            document.getElementById('btnResetPuzzle').addEventListener('click', () => {
+                waterReleased = false;
+                flowPlatforms = [];
+                bucket.filled = 0;
+                // Reset water grid
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        waterGrid[i][j] = 0;
+                    }
                 }
+                document.getElementById('btnRelease').textContent = 'Release Water';
+            });
+
+            function animatePuzzle() {
+                // Background - darker for better water contrast
+                puzzleCtx.fillStyle = '#0a0e1a';
+                puzzleCtx.fillRect(0, 0, puzzleCanvas.width, puzzleCanvas.height);
+
+                // Update and draw water flow
+                updateFlow();
+                drawWater(puzzleCtx);
+
+                // Draw source
+                puzzleCtx.fillStyle = '#4FC3F7';
+                puzzleCtx.fillRect(source.x - 25, source.y - 15, 50, 30);
+                puzzleCtx.strokeStyle = '#82CEFF';
+                puzzleCtx.lineWidth = 2;
+                puzzleCtx.strokeRect(source.x - 25, source.y - 15, 50, 30);
+                puzzleCtx.fillStyle = '#fff';
+                puzzleCtx.font = 'bold 12px Arial';
+                puzzleCtx.textAlign = 'center';
+                puzzleCtx.fillText('SOURCE', source.x, source.y + 5);
+
+                // Draw platforms
+                puzzleCtx.fillStyle = '#4a5568';
+                flowPlatforms.forEach(platform => {
+                    puzzleCtx.fillRect(platform.x, platform.y, platform.width, platform.height);
+                    puzzleCtx.strokeStyle = '#718096';
+                    puzzleCtx.lineWidth = 2;
+                    puzzleCtx.strokeRect(platform.x, platform.y, platform.width, platform.height);
+                });
+
+                // Platform mode indicator
+                if (addingPlatforms) {
+                    puzzleCtx.fillStyle = 'rgba(76, 175, 80, 0.2)';
+                    puzzleCtx.fillRect(0, 0, puzzleCanvas.width, puzzleCanvas.height);
+                    puzzleCtx.fillStyle = '#4CAF50';
+                    puzzleCtx.font = 'bold 20px Arial';
+                    puzzleCtx.textAlign = 'center';
+                    puzzleCtx.fillText('Click to add platforms', puzzleCanvas.width / 2, 30);
+                }
+
+                // Draw bucket
+                puzzleCtx.strokeStyle = '#8B4513';
+                puzzleCtx.lineWidth = 4;
+                puzzleCtx.strokeRect(bucket.x, bucket.y, bucket.width, bucket.height);
+
+                // Fill water in bucket
+                puzzleCtx.fillStyle = 'rgba(30, 144, 255, 0.7)';
+                const fillHeight = (bucket.filled / 100) * bucket.height;
+                puzzleCtx.fillRect(bucket.x, bucket.y + bucket.height - fillHeight, bucket.width, fillHeight);
+
+                // Bucket label
+                puzzleCtx.fillStyle = '#FFD700';
+                puzzleCtx.font = 'bold 14px Arial';
+                puzzleCtx.textAlign = 'center';
+                puzzleCtx.fillText('BUCKET', bucket.x + bucket.width / 2, bucket.y - 5);
+                puzzleCtx.fillStyle = '#fff';
+                puzzleCtx.font = '12px Arial';
+                puzzleCtx.fillText(`${Math.floor(bucket.filled)}%`, bucket.x + bucket.width / 2, bucket.y + bucket.height / 2);
+
+                // Calculate total water in system
+                let totalWater = 0;
+                for (let i = 0; i < cols; i++) {
+                    for (let j = 0; j < rows; j++) {
+                        if (waterGrid[i][j] > 0) totalWater++;
+                    }
+                }
+
+                // Update status
+                const bucketPercent = Math.floor(bucket.filled);
+                if (bucket.filled >= 90) {
+                    document.getElementById('puzzleStatus').textContent = `🎉 Bucket Full! ${bucketPercent}%`;
+                } else {
+                    document.getElementById('puzzleStatus').textContent = `Bucket: ${bucketPercent}% | Platforms: ${flowPlatforms.length} | Water Cells: ${totalWater}`;
+                }
+
+                nextFrame(puzzleCanvas, animatePuzzle, 60);
             }
 
-            // Update status
-            const bucketPercent = Math.floor(bucket.filled);
-            if (bucket.filled >= 90) {
-                document.getElementById('puzzleStatus').textContent = `🎉 Bucket Full! ${bucketPercent}%`;
-            } else {
-                document.getElementById('puzzleStatus').textContent = `Bucket: ${bucketPercent}% | Platforms: ${flowPlatforms.length} | Water Cells: ${totalWater}`;
-            }
-
-            requestAnimationFrame(animatePuzzle);
-        }
-
-        animatePuzzle();
+            animatePuzzle();
+        })();
 
         // ========================================
         // WIND SIMULATION DEMO
@@ -3915,7 +3908,7 @@ spreadFire(i: number, j: number): void {
                 updateWindField(16);
                 updateWindParticles();
                 drawWindDemo();
-                requestAnimationFrame(animateWind);
+                nextFrame(windCanvas, animateWind, 60);
             }
 
             // Controls
@@ -3945,9 +3938,9 @@ spreadFire(i: number, j: number): void {
             });
 
             windCanvas.addEventListener('click', (e) => {
-                const rect = windCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(windCanvas, e);
+                const x = at.x;
+                const y = at.y;
                 windGusts.push({ x, y, strength: 5, radius: 150 });
             });
 
@@ -4076,7 +4069,7 @@ spreadFire(i: number, j: number): void {
             function animateTerrain() {
                 updateBalls();
                 drawTerrainDemo();
-                requestAnimationFrame(animateTerrain);
+                nextFrame(terrainCanvas, animateTerrain, 60);
             }
 
             // Controls
@@ -4100,28 +4093,28 @@ spreadFire(i: number, j: number): void {
                 initTerrain();
             });
 
-            terrainCanvas.addEventListener('mousedown', (e) => {
+            terrainCanvas.addEventListener('pointerdown', (e) => {
                 isMouseDown = true;
-                const rect = terrainCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(terrainCanvas, e);
+                const x = at.x;
+                const y = at.y;
                 destroyTerrain(x, y, explosionSize);
             });
 
-            terrainCanvas.addEventListener('mousemove', (e) => {
+            terrainCanvas.addEventListener('pointermove', (e) => {
                 if (isMouseDown) {
-                    const rect = terrainCanvas.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
+                    const at = canvasPoint(terrainCanvas, e);
+                    const x = at.x;
+                    const y = at.y;
                     destroyTerrain(x, y, explosionSize);
                 }
             });
 
-            terrainCanvas.addEventListener('mouseup', () => {
+            terrainCanvas.addEventListener('pointerup', () => {
                 isMouseDown = false;
             });
 
-            terrainCanvas.addEventListener('mouseleave', () => {
+            terrainCanvas.addEventListener('pointerleave', () => {
                 isMouseDown = false;
             });
 
@@ -4376,7 +4369,7 @@ spreadFire(i: number, j: number): void {
             function animateFire() {
                 updateFire();
                 drawFireDemo();
-                requestAnimationFrame(animateFire);
+                nextFrame(thermalCanvas, animateFire, 60);
             }
 
             // Place material at position
@@ -4433,16 +4426,14 @@ spreadFire(i: number, j: number): void {
                 water: document.getElementById('placeWater')
             };
 
-            function setActiveMaterial(button, material) {
-                // Remove active class from all
-                Object.values(materialButtons).forEach(btn => {
-                    btn.style.backgroundColor = '';
-                    btn.style.fontWeight = '';
-                });
+            // Highlight the chosen tool; exactly one is active at a time
+            const igniteButton = document.getElementById('ignite');
+            function highlight(chosen) {
+                for (const btn of [...Object.values(materialButtons), igniteButton]) btn.classList.toggle('active', btn === chosen);
+            }
 
-                // Set active
-                button.style.backgroundColor = '#2a2a2a';
-                button.style.fontWeight = 'bold';
+            function setActiveMaterial(button, material) {
+                highlight(button);
                 currentMaterial = material;
                 placingMode = 'material';
             }
@@ -4463,15 +4454,9 @@ spreadFire(i: number, j: number): void {
                 setActiveMaterial(materialButtons.water, MATERIALS.WATER);
             });
 
-            document.getElementById('ignite').addEventListener('click', () => {
+            igniteButton.addEventListener('click', () => {
                 placingMode = 'fire';
-                // Highlight ignite button
-                Object.values(materialButtons).forEach(btn => {
-                    btn.style.backgroundColor = '';
-                    btn.style.fontWeight = '';
-                });
-                document.getElementById('ignite').style.backgroundColor = '#2a2a2a';
-                document.getElementById('ignite').style.fontWeight = 'bold';
+                highlight(igniteButton);
             });
 
             document.getElementById('resetThermal').addEventListener('click', () => {
@@ -4482,11 +4467,11 @@ spreadFire(i: number, j: number): void {
             // Mouse interaction
             let isMouseDown = false;
 
-            thermalCanvas.addEventListener('mousedown', (e) => {
+            thermalCanvas.addEventListener('pointerdown', (e) => {
                 isMouseDown = true;
-                const rect = thermalCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(thermalCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
                 if (placingMode === 'fire') {
                     igniteFire(x, y, 2);
@@ -4495,11 +4480,11 @@ spreadFire(i: number, j: number): void {
                 }
             });
 
-            thermalCanvas.addEventListener('mousemove', (e) => {
+            thermalCanvas.addEventListener('pointermove', (e) => {
                 if (isMouseDown) {
-                    const rect = thermalCanvas.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
+                    const at = canvasPoint(thermalCanvas, e);
+                    const x = at.x;
+                    const y = at.y;
 
                     if (placingMode === 'fire') {
                         igniteFire(x, y, 1);
@@ -4509,11 +4494,11 @@ spreadFire(i: number, j: number): void {
                 }
             });
 
-            thermalCanvas.addEventListener('mouseup', () => {
+            thermalCanvas.addEventListener('pointerup', () => {
                 isMouseDown = false;
             });
 
-            thermalCanvas.addEventListener('mouseleave', () => {
+            thermalCanvas.addEventListener('pointerleave', () => {
                 isMouseDown = false;
             });
 

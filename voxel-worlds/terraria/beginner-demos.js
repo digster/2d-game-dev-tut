@@ -11,17 +11,6 @@
 // defined once at the top and reused across demos.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Shared palette so all demos match the project theme.
 // ---------------------------------------------------------------------------
@@ -388,14 +377,14 @@ function buildLargeWorld() {
         }
     }
 
-    canvas.addEventListener('mousemove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
+    canvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(canvas, e);
+        mouse.x = at.x;
+        mouse.y = at.y;
         mouse.inside = true;
         render();
     });
-    canvas.addEventListener('mouseleave', () => {
+    canvas.addEventListener('pointerleave', () => {
         mouse.inside = false;
         render();
     });
@@ -702,7 +691,7 @@ function buildLargeWorld() {
         camera.x = Math.max(0, Math.min(W * TILE - canvas.width,  camera.x));
         camera.y = Math.max(0, Math.min(H * TILE - canvas.height, camera.y));
         if (moved) render();
-        requestAnimationFrame(step);
+        nextFrame(canvas, step, 60);
     }
 
     canvas.addEventListener('focus', () => { focused = true; render(); });
@@ -726,7 +715,7 @@ function buildLargeWorld() {
     cbBounds.addEventListener('change', render);
 
     render();
-    requestAnimationFrame(step);
+    nextFrame(canvas, step, 60);
 })();
 
 // =============================================================================
@@ -788,7 +777,7 @@ function buildLargeWorld() {
         camera.x = Math.max(0, Math.min(W * TILE - canvas.width,  camera.x));
         camera.y = Math.max(0, Math.min(H * TILE - canvas.height, camera.y));
         if (moved) render();
-        requestAnimationFrame(step);
+        nextFrame(canvas, step, 60);
     }
 
     canvas.addEventListener('focus', () => { focused = true; render(); });
@@ -810,5 +799,5 @@ function buildLargeWorld() {
     rbBoth.addEventListener('change', () => { if (rbBoth.checked) { mode = 'both'; render(); } });
 
     render();
-    requestAnimationFrame(step);
+    nextFrame(canvas, step, 60);
 })();

@@ -62,21 +62,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🛰️ Intermediate — Authority &amp; Movement</h1>
         <p class="subtitle">Apply input locally, render remotes a beat behind, and soften the inevitable corrections. The three techniques that turn a laggy mess into a playable game.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Authority — who has the truth?</a></li>
@@ -86,7 +86,7 @@
                 <li><a href="#snap-smooth">Snap vs smooth — softening the correction</a></li>
                 <li><a href="#mini-project">Mini-Project: the arena</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -176,7 +176,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="naiveCanvas" width="780" height="280"></canvas>
+                <canvas id="naiveCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280" role="application" aria-label="Demo: Naive — wait for the server"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="naivePad">
@@ -224,7 +224,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="predictionCanvas" width="780" height="280"></canvas>
+                <canvas id="predictionCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280" role="application" aria-label="Demo: Client-side prediction — apply input now"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="predPad">
@@ -297,7 +297,7 @@
             </ul>
 
             <div class="diagram">
-                <canvas id="interpolationCanvas" width="780" height="280"></canvas>
+                <canvas id="interpolationCanvas" width="780" height="280" role="img" aria-label="Demo: Entity interpolation — render remotes in the past"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -356,7 +356,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="snapVsSmoothCanvas" width="780" height="280"></canvas>
+                <canvas id="snapVsSmoothCanvas" width="780" height="280" role="img" aria-label="Demo: Snap vs smooth — softening the correction"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -444,7 +444,7 @@ function smoothToward(currentPos: Vec2, targetPos: Vec2, smoothMs: number, dt: n
             </ul>
 
             <div class="diagram">
-                <canvas id="arenaCanvas" width="780" height="280"></canvas>
+                <canvas id="arenaCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280" role="application" aria-label="Demo: — the arena"></canvas>
             </div>
 
             <div class="controls">
@@ -541,10 +541,14 @@ function smoothToward(currentPos: Vec2, targetPos: Vec2, smoothMs: number, dt: n
             </a>
             <p style="margin-top: 20px;"><em>Advanced isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils → code-tabs → netcode helpers → tier demos.
          The demos file depends on Vector2D from shared (via the Player class

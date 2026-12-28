@@ -20,28 +20,28 @@
         .rl-log { height: 200px; overflow-y: auto; }
         .rl-inv { min-height: 110px; }
         .rl-log .you { color: #7CF2C8; } .rl-log .mob { color: #ef5350; }
-        .rl-log .good { color: #66bb6a; } .rl-log .warn { color: #ffa726; } .rl-log .dim { color: #6b7488; }
+        .rl-log .good { color: #66bb6a; } .rl-log .warn { color: #ffa726; } .rl-log .dim { color: #8b94a8; }
         .rl-inv .row { display: flex; gap: 8px; } .rl-inv .key { color: #4fc3f7; width: 1.4em; }
-        .rl-inv .eq { color: #66bb6a; } .rl-inv .muted { color: #6b7488; }
+        .rl-inv .eq { color: #66bb6a; } .rl-inv .muted { color: #8b94a8; }
         .rl-play-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
-        .rl-play-row > .rl-col { flex: 1; min-width: 300px; }
+        .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
         .gen-controls label { color: #c9d1d9; display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; }
         .gen-controls .val { font-family: monospace; color: #4fc3f7; min-width: 46px; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Simulations — The Whole Dungeon</h1>
         <p class="subtitle">The finale. Organic cave generation, level themes that change with depth, bullet-proof deterministic seeds — and "The Descent", the complete roguelike this whole track has been building toward.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Tying it all together</a></li>
@@ -50,7 +50,7 @@
                 <li><a href="#determinism">Deterministic seeds &amp; record/replay</a></li>
                 <li><a href="#mini-project">Grand Capstone: "The Descent"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -86,7 +86,7 @@
                 A few iterations and the noise <strong>condenses</strong> into smooth caves and pillars. Watch
                 it settle, then "keep largest region" flood-fills away the disconnected pockets.
             </p>
-            <div class="diagram"><canvas id="rlCaCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlCaCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: Cellular-automata caves"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlCaSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label>Initial wall % <input type="range" id="rlCaFill" min="35" max="60" value="45" style="width:130px;"><span class="val" id="rlCaFillVal">45%</span></label>
@@ -165,7 +165,7 @@ function caCave(w, h, rng, { fill, iterations }) {
                 darker and meaner. Drag the depth slider to roll the recipe for that floor — the generator, the
                 wall tint, and the spawn table all change.
             </p>
-            <div class="diagram"><canvas id="rlThemeCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlThemeCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: Level themes by depth"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlThemeSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label>Depth <input type="range" id="rlThemeDepth" min="1" max="9" value="1" style="width:160px;"><span class="val" id="rlThemeDepthVal">1</span></label>
@@ -225,8 +225,8 @@ const THEMES: Theme[] = [
                 and its final state is compared to yours. It lands bit-identical, every time.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:440px;">
-                    <div class="diagram"><canvas id="rlDetCanvas" class="rl-canvas" width="700" height="360" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(440px, 100%);">
+                    <div class="diagram"><canvas id="rlDetCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="360" tabindex="0" role="application" aria-label="Demo: Deterministic seeds &amp; record/replay"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlDetSeed" value="2026" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlDetReplay">✓ Verify replay</button>
@@ -266,8 +266,8 @@ const THEMES: Theme[] = [
                 <strong>depth 8</strong> to escape with your life — and a score. Same seed, same run.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:460px;">
-                    <div class="diagram"><canvas id="rlDescentCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(460px, 100%);">
+                    <div class="diagram"><canvas id="rlDescentCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait &gt;:Stairs 1 2 3" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: Grand Capstone — &quot;The Descent&quot;"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlDescentSeed" value="1337" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlDescentRestart">↻ New game (apply seed)</button>
@@ -313,9 +313,13 @@ const THEMES: Theme[] = [
             <p style="font-size: 1.1em; margin: 24px 0;">Five tiers, from one room and one rat to a full deterministic dungeon dive.</p>
             <a href="index.html" class="nav-button" style="font-size: 1.2em; padding: 20px 40px;">Back to the Track Index</a>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils, then the full roguelike engine (RogueRng;
          grid; actor toolkit; dungeon generator; vision FOV/LOS/Dijkstra; the

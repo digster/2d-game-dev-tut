@@ -13,20 +13,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🔥 Beginner — Falling Sand from Scratch</h1>
         <p class="subtitle">Build a cellular-pixel voxel engine: every pixel is a material, every pixel simulates itself, every frame.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
-        </div>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#engine">Pixels, Not Tiles — the ImageData Engine</a></li>
@@ -35,7 +35,7 @@
                 <li><a href="#bucket">Mini-Project: Bucket of Sand</a></li>
                 <li><a href="#recap">Tier Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 What's different from Terraria voxels:</strong> in the
@@ -134,7 +134,7 @@ function makeRenderer(canvas, W, H) {
             <h3>36,000 pixels, all simulating</h3>
             <p>Click and drag to pour sand. Every cell on screen is one simulation pixel.</p>
             <div class="diagram">
-                <canvas id="noiEngine" width="720" height="450"></canvas>
+                <canvas id="noiEngine" data-drag width="720" height="450" role="img" aria-label="Demo: Pixels, Not Tiles — the ImageData Engine"></canvas>
             </div>
             <div class="controls">
                 <button id="btnEngineBrushS">Small brush</button>
@@ -241,7 +241,7 @@ function stepSand(grid, W, H, frame) {
                 <strong>Step</strong> executes one tick.
             </p>
             <div class="diagram">
-                <canvas id="noiRule" width="704" height="400"></canvas>
+                <canvas id="noiRule" width="704" height="400" role="img" aria-label="Demo: The Falling-Sand Rule"></canvas>
             </div>
             <div class="controls">
                 <button id="btnRuleStep">Step once</button>
@@ -327,7 +327,7 @@ function stepSandNaive(grid: Uint8Array, W: number, H: number): void {
                 <span style="color:#66bb6a">correct (bottom-up)</span> and the falling stream appears.
             </p>
             <div class="diagram">
-                <canvas id="noiOrder" width="720" height="450"></canvas>
+                <canvas id="noiOrder" width="720" height="450" role="img" aria-label="Demo: Update Order &amp; Directional Bias"></canvas>
             </div>
             <div class="controls">
                 <button id="btnOrderToggle">Scan: CORRECT (bottom-up)</button>
@@ -407,7 +407,7 @@ function paintDisc(grid, W, H, cx, cy, r, mat) {
                 <strong>Wall</strong> to reshape the container; <strong>Erase</strong> to clear.
             </p>
             <div class="diagram">
-                <canvas id="noiBucket" width="720" height="480"></canvas>
+                <canvas id="noiBucket" data-drag width="720" height="480" role="img" aria-label="Demo: Bucket of Sand"></canvas>
             </div>
             <div class="controls">
                 <button id="btnBucketSand">🟡 Sand</button>
@@ -464,10 +464,13 @@ function paintDisc(grid, W, H, cx, cy, r, mat) {
                 Continue to Intermediate →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

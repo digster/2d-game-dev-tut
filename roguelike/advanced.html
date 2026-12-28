@@ -18,27 +18,27 @@
             padding: 10px 14px; color: #c9d1d9; height: 210px; overflow-y: auto; line-height: 1.5;
         }
         .rl-log .you { color: #7CF2C8; } .rl-log .mob { color: #ef5350; }
-        .rl-log .good { color: #66bb6a; } .rl-log .warn { color: #ffa726; } .rl-log .dim { color: #6b7488; }
+        .rl-log .good { color: #66bb6a; } .rl-log .warn { color: #ffa726; } .rl-log .dim { color: #8b94a8; }
         .rl-play-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
-        .rl-play-row > .rl-col { flex: 1; min-width: 300px; }
+        .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
         .gen-controls label { color: #c9d1d9; display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; }
         .gen-controls .val { font-family: monospace; color: #4fc3f7; min-width: 46px; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🔦 Advanced — Sight &amp; Pursuit</h1>
         <p class="subtitle">A dungeon you can see all of isn't scary. Now build the dark: line of sight, recursive-shadowcasting field-of-view, fog of war — then give the monsters eyes and a way to hunt you through it.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Why sight changes everything</a></li>
@@ -49,7 +49,7 @@
                 <li><a href="#dijkstra">Dijkstra "scent" maps</a></li>
                 <li><a href="#mini-project">Mini-Project: "The Hunt"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -83,7 +83,7 @@
                 <code style="color:#7CF2C8">@</code> turns <span style="color:#66bb6a">green</span> when
                 clear and <span style="color:#ef5350">red</span> when a wall is in the way.
             </p>
-            <div class="diagram"><canvas id="rlLosCanvas" class="rl-canvas" width="700" height="420"></canvas></div>
+            <div class="diagram"><canvas id="rlLosCanvas" class="rl-canvas" width="700" height="420" role="img" aria-label="Demo: Line of sight (Bresenham)"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlLosSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <button id="rlLosGen">↻ New layout</button>
@@ -155,7 +155,7 @@ function losLine(level: Level, x0: number, y0: number, x1: number, y1: number): 
                 new shadows. <strong>Click to focus</strong>, walk the <code style="color:#7CF2C8">@</code>
                 around, and watch the lit area flow around corners. The dimmed tiles are out of view.
             </p>
-            <div class="diagram"><canvas id="rlFovCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="rlFovCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: Recursive shadowcasting field-of-view"></canvas></div>
             <div class="controls gen-controls">
                 <label>Sight radius <input type="range" id="rlFovRadius" min="3" max="14" value="8" style="width:150px;"><span class="val" id="rlFovRadiusVal">8</span></label>
                 <label>Seed <input type="number" id="rlFovSeed" value="42" min="1" max="999999" style="width:90px;"></label>
@@ -247,7 +247,7 @@ function computeFOV(level: Level, ox: number, oy: number, radius: number): Uint8
                 vanish back into the dark. <strong>Click to focus</strong> and explore; the map fills in as
                 you go.
             </p>
-            <div class="diagram"><canvas id="rlFogCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="rlFogCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: Fog of war &amp; the remembered map"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlFogSeed" value="7" min="1" max="999999" style="width:90px;"></label>
                 <button id="rlFogGen">↻ New dungeon</button>
@@ -277,7 +277,7 @@ function computeFOV(level: Level, ox: number, oy: number, radius: number): Uint8
                 <strong>Click to focus</strong>, move around, and watch its planned path (the dotted trail)
                 bend around corners — a huge upgrade over the Beginner tier's "walk straight at you and get stuck".
             </p>
-            <div class="diagram"><canvas id="rlAstarCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="rlAstarCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: Monster pathing with A*"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlAstarSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <button id="rlAstarGen">↻ New dungeon</button>
@@ -303,7 +303,7 @@ function computeFOV(level: Level, ox: number, oy: number, radius: number): Uint8
                 to negate it (cowards run uphill, away from you). <strong>Click to focus</strong> and move — the
                 two chasers follow the scent.
             </p>
-            <div class="diagram"><canvas id="rlDijkstraCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="rlDijkstraCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: Dijkstra &quot;scent&quot; maps"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlDijkstraSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label><input type="checkbox" id="rlDijkstraArrows" checked> Show gradient arrows</label>
@@ -382,8 +382,8 @@ function stepDownhill(level, m, dist) {
                 <code style="color:#ffd166">&gt;</code> to escape.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:440px;">
-                    <div class="diagram"><canvas id="rlHuntCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(440px, 100%);">
+                    <div class="diagram"><canvas id="rlHuntCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: — &quot;The Hunt&quot;"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlHuntSeed" value="1337" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlHuntRestart">↻ New hunt (apply seed)</button>
@@ -430,9 +430,13 @@ function stepDownhill(level, m, dist) {
             <a href="expert.html" class="nav-button" style="font-size: 1.2em; padding: 20px 40px;">Continue to Expert →</a>
             <p style="margin-top: 20px;"><em>Expert isn't written yet — coming in the next phase. Track progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils, engine (RogueRng; grid; actor toolkit; the
          reusable dungeon generator promoted here as its 3rd consumer), then

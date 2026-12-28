@@ -14,17 +14,6 @@
 // `RACING_COLORS` is the same redeclared palette pattern as earlier tiers.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 const RACING_COLORS = {
     asphalt:      '#1f242c',
     asphaltLight: '#262b35',
@@ -61,7 +50,7 @@ const RACING_COLORS = {
 
 const MAX_DT = 0.05;
 
-function startFrameLoop(stepFn) {
+function startFrameLoop(canvas, stepFn) {
     let last = performance.now(), running = true;
     function frame(now) {
         if (!running) return;
@@ -69,9 +58,9 @@ function startFrameLoop(stepFn) {
         const dt = Math.min(rawDt, MAX_DT);
         last = now;
         stepFn(dt);
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);     // sleeps while the canvas is off-screen
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
     return { stop: () => { running = false; } };
 }
 
@@ -126,20 +115,20 @@ function mulberry32(seed) {
         return { lat: clamp((mx - plotCx) / plotR, -1.4, 1.4), longi: clamp((plotCy - my) / plotR, -1.4, 1.4) };
     }
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left, my = e.clientY - r.top;
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        const mx = at.x, my = at.y;
         const d = dotXY();
         if (Math.hypot(mx - d.x, my - d.y) < 18) dragging = true;
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const r = canvas.getBoundingClientRect();
-        const { lat: l, longi: lg } = fromXY(e.clientX - r.left, e.clientY - r.top);
+        const at = canvasPoint(canvas, e);
+        const { lat: l, longi: lg } = fromXY(at.x, at.y);
         lat = l; longi = lg;
     });
-    canvas.addEventListener('mouseup',   () => { dragging = false; });
-    canvas.addEventListener('mouseleave',() => { dragging = false; });
+    canvas.addEventListener('pointerup',   () => { dragging = false; });
+    canvas.addEventListener('pointerleave',() => { dragging = false; });
 
     function render() {
         ctx.fillStyle = RACING_COLORS.asphalt;
@@ -231,7 +220,7 @@ function mulberry32(seed) {
                 : `<strong style="color:${RACING_COLORS.gripBad}">SLIDING</strong>`);
     }
 
-    startFrameLoop(() => render());
+    startFrameLoop(canvas, () => render());
 })();
 
 // =============================================================================
@@ -373,7 +362,7 @@ function mulberry32(seed) {
             `grip × <strong>${curG.toFixed(2)}</strong>`;
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 
     function setActive(id) {
         ['btnTireAggressive','btnTireSmooth','btnTireColdStart'].forEach(b => {
@@ -609,7 +598,7 @@ function mulberry32(seed) {
             `ζ = <strong>${zeta.toFixed(2)}</strong> → <strong style="color:${regimeColor}">${regime}</strong>`;
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 })();
 
 // =============================================================================
@@ -659,7 +648,7 @@ function mulberry32(seed) {
         if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') keys.left = false;
         if (e.key === 'd' || e.key === 'D' || e.key === 'ArrowRight')keys.right= false;
     });
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
 
     function step(dt) {
         elapsed += dt;
@@ -839,7 +828,7 @@ function mulberry32(seed) {
                 : 'no data yet');
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 
     document.getElementById('btnGgReset')?.addEventListener('click', () => {
         car.x = canvas.width / 2; car.y = 160; car.vx = 0; car.vy = 0; car.heading = 0;
@@ -1029,5 +1018,5 @@ function mulberry32(seed) {
             `centerline samples <strong>${track.centerline.length}</strong>`;
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 })();

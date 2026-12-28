@@ -1530,3 +1530,25 @@ A 4th grep match — the fluid "duck" — is integrated manually (no pzStepWorld
 would freeze it: left as its direct-pos drag (it never double-stepped). Verified deterministically
 (rAF was paused in the backgrounded preview): real loaded `pzDragTo` gives monotonic
 `258→217→175→133→100→100` vs the old `-100,300,-100,300,…` jitter. memory 2026-06-05 pass 2.
+
+# 2026-12-28 — In-depth improvement analysis
+
+"Do an in-depth analysis for any improvements."
+
+Analysis only; no lesson code changed. Audited all pages in a real browser and executed the displayed
+snippets. Findings with file/line references and a suggested order are in memory/2026-12-28.md;
+recurring pitfalls are in the new LEARNINGS.md.
+
+# 2026-12-28 (pass 2) — Fix everything from the analysis
+
+"Okay, work on everything."
+
+Fixed all audit findings: lessons in every copy, exports, touch/tablet/144 Hz/off-screen/high-resolution
+behaviour, accessibility, reading order and docs, with tests and CI. Details in memory/2026-12-28.md.
+
+# 2026-12-28 (pass 3) — Add the hidden Beginner demos
+
+"add the beginner demos."
+
+Added the "Everyday Game Systems" section with the five demos that existed in code but not on the page
+(health, scoring, inventory, cooldowns, power-ups), and fixed the bugs they had. memory/2026-12-28.md pass 3.

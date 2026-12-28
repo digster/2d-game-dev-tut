@@ -36,17 +36,6 @@
 //   Player, applyInput, integrate, cloneSnapshot, lerpV, fmtMs
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Shared palette — identical to beginner-demos.js so the whole netcode track
 // reads as one visual family. Redeclared because each tier page loads only
@@ -187,7 +176,7 @@ function drawGhost(ctx, ox, oy, p, color, radius = 10) {
 function attachKeyboardInput(canvas, input) {
     canvas.tabIndex = 0;
     canvas.style.outline = 'none';
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
     const keys = new Set();
     function updateFromKeys() {
         input.ax = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0);
@@ -218,9 +207,9 @@ function attachButtonInput(buttons, input) {
         if (!el) return;
         const down = () => { input[axis] = delta; };
         const up   = () => { if (input[axis] === delta) input[axis] = 0; };
-        el.addEventListener('mousedown', down);
-        el.addEventListener('mouseup', up);
-        el.addEventListener('mouseleave', up);
+        el.addEventListener('pointerdown', down);
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointerleave', up);
         el.addEventListener('touchstart', e => { e.preventDefault(); down(); }, { passive: false });
         el.addEventListener('touchend', up);
     }
@@ -349,9 +338,9 @@ function attachButtonInput(buttons, input) {
         const gap = Math.hypot(dx, dy);
         els.info.textContent = `RTT ${els.rtt.value} ms · gap server↔client = ${gap.toFixed(0)} px · (focus the canvas + use WASD/arrows, or hold the buttons)`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -509,9 +498,9 @@ function attachButtonInput(buttons, input) {
             `prediction ${els.predict.checked ? 'ON' : 'OFF'} · RTT ${els.rtt.value} ms · ` +
             `snapshot rate ${snapsLastReport} Hz · gap server↔client = ${gap.toFixed(0)} px`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -675,9 +664,9 @@ function attachButtonInput(buttons, input) {
             `snapshot rate: ${els.snapRate.value} Hz (one every ${(1000/+els.snapRate.value).toFixed(0)} ms) · ` +
             `interp delay: ${interpDelayMs} ms`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -778,9 +767,9 @@ function attachButtonInput(buttons, input) {
         els.info.textContent =
             `last correction: ${lastCorrMag.toFixed(0)} px Δy · max ever: ${maxJump.toFixed(0)} px · smoothing ${smoothMs === 0 ? 'OFF (snap)' : `(99% in ${smoothMs} ms)`}`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -1010,7 +999,7 @@ function attachButtonInput(buttons, input) {
             `avg correction gap = ${avgGap.toFixed(0)} px (max ${corrections.maxGap.toFixed(0)}) · ` +
             `${corrections.count} corrections seen`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

@@ -231,10 +231,10 @@ function makeSim(canvas, spec, opts) {
     const onDown = () => { mouse.down = 1; };
     const onUp = () => { mouse.down = 0; };
     const onLeave = () => { mouse.down = 0; };
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('mousedown', onDown);
-    window.addEventListener('mouseup', onUp);
-    canvas.addEventListener('mouseleave', onLeave);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointerleave', onLeave);
 
     let frameN = 0, tNow = 0;
     function bindQuad(prog) {
@@ -263,7 +263,8 @@ function makeSim(canvas, spec, opts) {
 
     function seed() {
         // Seed BOTH buffers so the first read is valid regardless of swap parity.
-        pass(seedProg, A.t, A.f, SW, SH);
+        // Read from the OTHER buffer: sampling the texture being drawn to is a GL error.
+        pass(seedProg, B.t, A.f, SW, SH);
         pass(seedProg, A.t, B.f, SW, SH);
         frameN = 0;
     }
@@ -314,10 +315,10 @@ function makeSim(canvas, spec, opts) {
         // the window-level mouseup listener, then lose the context).
         destroy() {
             cancelAnimationFrame(raf);
-            canvas.removeEventListener('mousemove', onMove);
-            canvas.removeEventListener('mousedown', onDown);
-            window.removeEventListener('mouseup', onUp);
-            canvas.removeEventListener('mouseleave', onLeave);
+            canvas.removeEventListener('pointermove', onMove);
+            canvas.removeEventListener('pointerdown', onDown);
+            window.removeEventListener('pointerup', onUp);
+            canvas.removeEventListener('pointerleave', onLeave);
             canvas.removeEventListener('webglcontextlost', onLost, false);
             try {
                 [seedProg, stepProg, dispProg, pointProg].forEach(p => { if (p) gl.deleteProgram(p); });
@@ -442,10 +443,10 @@ function makeAgentSim(canvas, spec, opts) {
     const onDown = () => { mouse.down = 1; };
     const onUp = () => { mouse.down = 0; };
     const onLeave = () => { mouse.down = 0; };
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('mousedown', onDown);
-    window.addEventListener('mouseup', onUp);
-    canvas.addEventListener('mouseleave', onLeave);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointerleave', onLeave);
 
     let frameN = 0, tNow = 0;
     function bindQuad(prog) {
@@ -534,10 +535,10 @@ function makeAgentSim(canvas, spec, opts) {
         // 6 programs + dummy buffer, drop the window mouseup listener, lose ctx).
         destroy() {
             cancelAnimationFrame(raf);
-            canvas.removeEventListener('mousemove', onMove);
-            canvas.removeEventListener('mousedown', onDown);
-            window.removeEventListener('mouseup', onUp);
-            canvas.removeEventListener('mouseleave', onLeave);
+            canvas.removeEventListener('pointermove', onMove);
+            canvas.removeEventListener('pointerdown', onDown);
+            window.removeEventListener('pointerup', onUp);
+            canvas.removeEventListener('pointerleave', onLeave);
             canvas.removeEventListener('webglcontextlost', onLost, false);
             try {
                 [agentSeedP, agentStepP, trailSeedP, trailStepP, depositP, dispP].forEach(p => { if (p) gl.deleteProgram(p); });

@@ -2,10 +2,18 @@
 // EXPORT DEMO FEATURE
 // Generates standalone HTML files from code examples.
 // Language-aware: exports JS or TS based on the active code tab.
-// TS exports embed Sucrase to strip types at runtime in the browser.
+// TS exports load Sucrase to strip types at runtime in the browser.
+//
+// Data comes from the page's bundles-*.js file (DEMO_CODE / DEMO_HTML /
+// DEPENDENCY_BUNDLES). On the Fundamentals pages those files are GENERATED from
+// the live demos by tools/build-bundles.mjs; on the other tracks they are
+// written by hand.
 // ===================================
 
-const SUCRASE_CDN = 'https://unpkg.com/sucrase@3.34.0/dist/browser/sucrase.min.js';
+// Sucrase publishes no ready-made browser file, so load it as an ES module.
+// tests/browser/exports.test.mjs runs every TS export through this loader.
+const SUCRASE_MODULE = 'https://esm.sh/sucrase@3.34.0';
+const REPO_URL = 'https://github.com/digster/2d-game-dev-tut';
 
 /**
  * Expand a list of dependency names into its full transitive closure.
@@ -46,9 +54,10 @@ function resolveDepClosure(deps) {
 /**
  * Generates a complete, self-contained HTML file for a demo.
  * @param {string} demoId - The demo identifier (e.g., 'raycasting')
- * @param {string[]} deps  - Dependency names (e.g., ['vector2d', 'clearCanvas'])
+ * @param {string[]} deps  - Dependency names; ignored when the bundle lists its own
  * @param {'js'|'ts'} lang - Active language tab
- * @returns {string|null}  - HTML document, or null if the demo is missing
+ * @returns {{html: string, lang: 'js'|'ts'}|null} The document and the language it
+ *          really contains (JS when no TS version exists), or null if the demo is missing
  */
 function generateStandaloneHTML(demoId, deps, lang) {
     const config = (typeof DEMO_HTML !== 'undefined') ? DEMO_HTML[demoId] : null;
@@ -78,7 +87,7 @@ function generateStandaloneHTML(demoId, deps, lang) {
     // Expand to the full transitive closure so authors only need to list a
     // demo's *direct* deps; helpers pull in their own requirements. No-op for
     // already-complete lists (see resolveDepClosure docs) → backward compatible.
-    const depCode = resolveDepClosure(deps)
+    const depCode = resolveDepClosure(config.deps || deps)
         .map(d => depTable[d] || DEPENDENCY_BUNDLES[d])    // per-dep fallback to JS
         .filter(Boolean)
         .join('\n\n');
@@ -87,9 +96,14 @@ function generateStandaloneHTML(demoId, deps, lang) {
     // badge, and label all reflect the language we actually have code for.
     lang = effectiveLang;
 
-    const controlsHTML = config.controls
-        .map(c => `<button id="${c.id}">${c.text}</button>`)
-        .join('\n            ');
+    // Generated bundles carry the page's own markup; hand-written ones describe
+    // a canvas with id="canvas", a row of buttons and an info line.
+    const canvasHTML = config.canvasTag
+        || `<canvas id="canvas" width="${config.canvas.width}" height="${config.canvas.height}"></canvas>`;
+    const controlsHTML = config.controlsHTML || `<div class="controls">
+        ${config.controls.map(c => `<button id="${c.id}">${c.text}</button>`).join('\n        ')}
+    </div>
+    <div id="info" class="info-display">${config.info}</div>`;
 
     // The runnable script section depends on language:
     //   - JS: regular <script> with the JS source inline (works as before).
@@ -105,29 +119,24 @@ ${depCode}
 ${demoCode}
     </script>
 
-    <!-- Bootstrap: fetch Sucrase, strip TS types, evaluate. -->
-    <script>
-    (function () {
-        const tsSrc = document.getElementById('ts-source').textContent;
-        const s = document.createElement('script');
-        s.src = '${SUCRASE_CDN}';
-        s.onload = function () {
-            try {
-                const out = window.Sucrase.transform(tsSrc, { transforms: ['typescript'] });
-                // eslint-disable-next-line no-new-func
-                new Function(out.code)();
-            } catch (e) {
-                console.error('TypeScript transform failed:', e);
-                document.body.insertAdjacentHTML('beforeend',
-                    '<pre style="color:#ff7b72;background:#0d1117;padding:16px;border-radius:8px;">'
-                    + 'TS compile error: ' + (e && e.message ? e.message : String(e)) + '</pre>');
-            }
-        };
-        s.onerror = function () {
-            console.error('Failed to load Sucrase from CDN');
-        };
-        document.head.appendChild(s);
-    })();
+    <!-- Bootstrap: load Sucrase, strip the TS types, run the result. -->
+    <script type="module">
+    const fail = (message) => {
+        console.error(message);
+        const box = document.createElement('pre');
+        box.style.cssText = 'color:#ff7b72;background:#0d1117;padding:16px;border-radius:8px;white-space:pre-wrap;';
+        box.textContent = message;
+        document.body.append(box);
+    };
+    try {
+        const { transform } = await import('${SUCRASE_MODULE}');
+        const source = document.getElementById('ts-source').textContent;
+        new Function(transform(source, { transforms: ['typescript'] }).code)();
+    } catch (error) {
+        fail('Could not run the TypeScript version: ' + (error?.message ?? error)
+            + '\\nIt needs an internet connection to load the Sucrase compiler. The JavaScript export works offline.');
+    }
+    window.exportReady = true;  // lets automated tests know the demo has started
     </script>`
         : `<script>
 // ========== Dependencies ==========
@@ -139,7 +148,7 @@ ${demoCode}
 
     const langLabel = lang === 'ts' ? 'TypeScript' : 'JavaScript';
 
-    return `<!DOCTYPE html>
+    const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -160,11 +169,15 @@ ${demoCode}
         }
         h2 { color: #4fc3f7; margin-bottom: 20px; }
         canvas {
+            max-width: 100%;
+            height: auto;
+            touch-action: pan-y pinch-zoom;
             border: 2px solid #4fc3f7;
             background: #0d1117;
             border-radius: 8px;
             cursor: crosshair;
         }
+        canvas[data-drag] { touch-action: none; }
         .controls {
             margin: 15px 0;
             display: flex;
@@ -184,7 +197,8 @@ ${demoCode}
             transition: all 0.2s;
         }
         button:hover { background: #29b6f6; transform: translateY(-2px); }
-        #info { color: #8b949e; font-size: 0.95em; margin-top: 10px; }
+        button.active { background: #66bb6a; }
+        .info-display { color: #9aa4af; font-size: 0.95em; margin-top: 10px; text-align: center; }
         .footer { margin-top: 30px; color: #555; font-size: 0.85em; }
         .footer a { color: #4fc3f7; text-decoration: none; }
         .footer a:hover { text-decoration: underline; }
@@ -202,18 +216,16 @@ ${demoCode}
 </head>
 <body>
     <h2>${config.title}<span class="lang-badge">${langLabel}</span></h2>
-    <canvas id="canvas" width="${config.canvas.width}" height="${config.canvas.height}"></canvas>
-    <div class="controls">
-        ${controlsHTML}
-    </div>
-    <div id="info">${config.info}</div>
+    ${canvasHTML}
+    ${controlsHTML}
     <div class="footer">
-        Exported from <a href="https://github.com/your-repo/2d-game-dev-tut">Game Dev Math Guide</a>
+        Exported from <a href="${REPO_URL}">Game Dev Math Guide</a>
     </div>
 
     ${scriptBlock}
 </body>
 </html>`;
+    return { html, lang };
 }
 
 /**
@@ -261,57 +273,50 @@ async function copyTextToClipboard(text) {
 }
 
 /**
- * Injects export buttons into code sections with data-demo-id attributes.
+ * Adds an export button beside every <details data-demo-id="..."> block.
+ *
+ * The button sits NEXT TO the <details>, not inside its <summary>: a button nested
+ * in another control is announced wrongly by screen readers.
  */
 function initExportButtons() {
+    const LABEL = '📋 Export';
+
     document.querySelectorAll('details[data-demo-id]').forEach(details => {
-        const demoId = details.dataset.demoId;
         const deps = (details.dataset.deps || '').split(',').filter(Boolean);
-        const summary = details.querySelector('summary');
-        if (!summary) return;
+        const title = details.querySelector('summary')?.textContent.trim() ?? details.dataset.demoId;
 
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'export-demo-btn';
-        btn.innerHTML = '📋 Export';
-        btn.title = 'Copy complete working demo to clipboard (uses the active JS/TS tab)';
+        btn.textContent = LABEL;
+        btn.title = 'Copy a complete working demo to the clipboard (uses the active JS/TS tab)';
+        btn.setAttribute('aria-label', `Export demo: ${title}`);
 
-        btn.onclick = async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-
-            // Look up the active language for this details block.
-            const lang = (typeof window.getActiveLang === 'function')
-                ? window.getActiveLang(details)
-                : 'js';
-
-            try {
-                const html = generateStandaloneHTML(demoId, deps, lang);
-                if (!html) {
-                    btn.innerHTML = '✗ Not found';
-                    setTimeout(() => btn.innerHTML = '📋 Export', 2000);
-                    return;
-                }
-
-                const copied = await copyTextToClipboard(html);
-                if (!copied) {
-                    btn.innerHTML = '✗ Error';
-                    setTimeout(() => btn.innerHTML = '📋 Export', 2000);
-                    return;
-                }
-                btn.innerHTML = lang === 'ts' ? '✓ Copied (TS)!' : '✓ Copied (JS)!';
-                btn.classList.add('success');
-                setTimeout(() => {
-                    btn.innerHTML = '📋 Export';
-                    btn.classList.remove('success');
-                }, 2000);
-            } catch (err) {
-                console.error('Export failed:', err);
-                btn.innerHTML = '✗ Error';
-                setTimeout(() => btn.innerHTML = '📋 Export', 2000);
-            }
+        // Show a result for two seconds, then go back to the normal label.
+        const flash = (text, ok) => {
+            btn.textContent = text;
+            btn.classList.toggle('success', ok);
+            setTimeout(() => { btn.textContent = LABEL; btn.classList.remove('success'); }, 2000);
         };
 
-        summary.appendChild(btn);
+        btn.addEventListener('click', async () => {
+            const wanted = window.getActiveLang?.(details) ?? 'js';
+            try {
+                const result = generateStandaloneHTML(details.dataset.demoId, deps, wanted);
+                if (!result) return flash('✗ Not found', false);
+                if (!await copyTextToClipboard(result.html)) return flash('✗ Error', false);
+                if (result.lang === wanted) flash(`✓ Copied (${wanted.toUpperCase()})!`, true);
+                else flash('✓ Copied (JS, no TS version yet)', true);
+            } catch (err) {
+                console.error('Export failed:', err);
+                flash('✗ Error', false);
+            }
+        });
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'export-wrapper';
+        details.replaceWith(wrapper);
+        wrapper.append(details, btn);
     });
 }
 

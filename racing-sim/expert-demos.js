@@ -21,17 +21,6 @@
 // uniform across tiers.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + tunables — extended Intermediate values for the hot-lap polish.
 // ---------------------------------------------------------------------------
@@ -328,7 +317,7 @@ function attachKeyInputs(canvas) {
     };
     window.addEventListener('keydown', (e) => onKey(e, true));
     window.addEventListener('keyup',   (e) => onKey(e, false));
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
     return () => {
         let throttle = 0;
         if (state.up   && !state.down) throttle = +1;
@@ -339,7 +328,7 @@ function attachKeyInputs(canvas) {
         return { throttle, steer };
     };
 }
-function startFrameLoop(stepFn) {
+function startFrameLoop(canvas, stepFn) {
     let last = performance.now(), running = true;
     function frame(now) {
         if (!running) return;
@@ -347,9 +336,9 @@ function startFrameLoop(stepFn) {
         const dt = Math.min(rawDt, MAX_DT);
         last = now;
         stepFn(dt);
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);     // sleeps while the canvas is off-screen
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
     return { stop: () => { running = false; } };
 }
 function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, headSize = 9) {
@@ -634,7 +623,7 @@ function readGamepad(deadZone = 0.08) {
     render();
     // Re-render on every state change (already triggered by button handlers — but
     // also wire a small frame loop so visual feedback feels live).
-    startFrameLoop((dt) => render());
+    startFrameLoop(canvas, (dt) => render());
 })();
 
 // =============================================================================
@@ -731,7 +720,7 @@ function readGamepad(deadZone = 0.08) {
         ctx.textAlign = 'left';
     }
 
-    startFrameLoop(() => render());
+    startFrameLoop(canvas, () => render());
 
     document.getElementById('btnStateStart')?.addEventListener('click', () => {
         if (state === 'PRE_RACE' || state === 'FINISHED') setState('COUNTDOWN');
@@ -762,16 +751,16 @@ function readGamepad(deadZone = 0.08) {
     let lastMouse = null;
     let lastMouseTime = performance.now();
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left, my = e.clientY - r.top;
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        const mx = at.x, my = at.y;
         if (Math.hypot(mx - car.x, my - car.y) < 30) { dragging = true; lastMouse = { x: mx, y: my }; lastMouseTime = performance.now(); }
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const r = canvas.getBoundingClientRect();
-        const mx = clamp(e.clientX - r.left, 20, canvas.width - 20);
-        const my = clamp(e.clientY - r.top,  20, canvas.height - 20);
+        const at = canvasPoint(canvas, e);
+        const mx = clamp(at.x, 20, canvas.width - 20);
+        const my = clamp(at.y,  20, canvas.height - 20);
         const now = performance.now();
         const dt = Math.max((now - lastMouseTime) / 1000, 1/240);
         car.vx = (mx - car.x) / dt;
@@ -779,8 +768,8 @@ function readGamepad(deadZone = 0.08) {
         car.x = mx; car.y = my;
         lastMouseTime = now;
     });
-    canvas.addEventListener('mouseup',   () => { dragging = false; car.vx = 0; car.vy = 0; });
-    canvas.addEventListener('mouseleave',() => { dragging = false; car.vx = 0; car.vy = 0; });
+    canvas.addEventListener('pointerup',   () => { dragging = false; car.vx = 0; car.vy = 0; });
+    canvas.addEventListener('pointerleave',() => { dragging = false; car.vx = 0; car.vy = 0; });
 
     function step(dt) {
         const smoothness = parseFloat(smoothS.value);
@@ -838,7 +827,7 @@ function readGamepad(deadZone = 0.08) {
         ctx.fillText('Drag the white car. Watch the three camera flavours follow it.', 14, 22);
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 })();
 
 // =============================================================================
@@ -898,7 +887,7 @@ function readGamepad(deadZone = 0.08) {
             ? `🎮 Connected: <strong>${pad.name}</strong>`
             : 'No gamepad detected yet. Plug one in and press a button.';
     }
-    startFrameLoop(() => render());
+    startFrameLoop(canvas, () => render());
 })();
 
 // =============================================================================
@@ -1187,7 +1176,7 @@ function readGamepad(deadZone = 0.08) {
             `${(car.lastSlipAlpha * 180 / Math.PI).toFixed(1)}°`;
     }
 
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         step(dt);
         renderWorld();
         renderHud();

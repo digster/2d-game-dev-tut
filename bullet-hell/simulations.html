@@ -21,18 +21,18 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌸 Simulations — The Whole Game</h1>
         <p class="subtitle">The finale: the <em>tooling</em> that makes a real danmaku — deterministic seeded replay and a visual pattern editor — plus the juice that makes hits land, and the grand capstone that switches every system on at once: <strong>"Danmaku"</strong>.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Tooling + spectacle</a></li>
@@ -43,7 +43,7 @@
                 <li><a href="#cancel">Bullet-cancel — turn danger into points</a></li>
                 <li><a href="#mini-project">Grand Capstone: "Danmaku"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -75,7 +75,7 @@
                 to <code>Math.random()</code>. Watch the "max position diff": <strong>0</strong> while both are
                 seeded (bit-identical), nonzero the instant one goes non-deterministic.
             </p>
-            <div class="diagram"><canvas id="bhDetCanvas" class="bh-canvas" width="440" height="270"></canvas></div>
+            <div class="diagram"><canvas id="bhDetCanvas" class="bh-canvas" width="440" height="270" role="img" aria-label="Demo: Determinism — same seed, same run"></canvas></div>
             <div class="controls">
                 <button id="bhDetReseed">↻ Reseed both</button>
                 <label class="bh-slider"><input type="checkbox" id="bhDetDesync"> desync right (use Math.random)</label>
@@ -128,7 +128,7 @@
                 because the sim is a pure function of seed + inputs. The HUD reports the max difference between
                 the recorded path and the replayed one: <strong>0.000</strong>.
             </p>
-            <div class="diagram"><canvas id="bhReplayCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhReplayCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: Deterministic replay — record &amp; reconstruct"></canvas></div>
             <div class="controls">
                 <button id="bhReplayRec">● Record</button>
                 <button id="bhReplayPlay">▶ Replay</button>
@@ -175,7 +175,7 @@ let inputs: Tick[] = [];
                 object is exactly what a spell-card step stores; feed it to <code>bhPatternFromSpec()</code> and
                 you get the <code>fire</code> callback back. Author visually, ship as data.
             </p>
-            <div class="diagram"><canvas id="bhEditorCanvas" class="bh-canvas" width="420" height="420"></canvas></div>
+            <div class="diagram"><canvas id="bhEditorCanvas" class="bh-canvas" width="420" height="420" role="img" aria-label="Demo: The pattern editor — patterns as data"></canvas></div>
             <div class="controls">
                 <label class="bh-slider">type
                     <select id="bhEditorType" class="bh-select">
@@ -186,14 +186,14 @@ let inputs: Tick[] = [];
                         <option value="rose">rose</option>
                     </select>
                 </label>
-                <span class="bh-slider">n <input type="range" id="bhEditorN" min="1" max="36" step="1" value="16"></span>
-                <span class="bh-slider">speed <input type="range" id="bhEditorSpeed" min="60" max="240" step="10" value="140"></span>
-                <span class="bh-slider">arc <input type="range" id="bhEditorArc" min="10" max="360" step="10" value="120"></span>
-                <span class="bh-slider">spin <input type="range" id="bhEditorSpin" min="-200" max="200" step="10" value="90"></span>
-                <span class="bh-slider">k <input type="range" id="bhEditorK" min="2" max="8" step="1" value="3"></span>
+                <label class="bh-slider">n <input type="range" id="bhEditorN" min="1" max="36" step="1" value="16"></label>
+                <label class="bh-slider">speed <input type="range" id="bhEditorSpeed" min="60" max="240" step="10" value="140"></label>
+                <label class="bh-slider">arc <input type="range" id="bhEditorArc" min="10" max="360" step="10" value="120"></label>
+                <label class="bh-slider">spin <input type="range" id="bhEditorSpin" min="-200" max="200" step="10" value="90"></label>
+                <label class="bh-slider">k <input type="range" id="bhEditorK" min="2" max="8" step="1" value="3"></label>
                 <button id="bhEditorCopy">⧉ Copy JSON</button>
             </div>
-            <textarea id="bhEditorJson" class="bh-editor-json" readonly></textarea>
+            <textarea id="bhEditorJson" aria-label="Pattern as JSON" class="bh-editor-json" readonly></textarea>
             <div id="bhEditorHud" class="info-display" style="font-family:monospace; margin-top:12px;">tune a pattern; the JSON below is its data…</div>
 
             <details>
@@ -237,7 +237,7 @@ function bhPatternFromSpec(spec: PatternSpec): (e: BHEmitter, f: BHField) =&gt; 
                 and an <strong>audio cue</strong> (here a "♪" flash — you'd trigger a sound sample). None of it
                 changes the rules; all of it changes the <em>feel</em>.
             </p>
-            <div class="diagram"><canvas id="bhJuiceCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhJuiceCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: Juice — hitstop, shake, particles, audio"></canvas></div>
             <div class="controls">
                 <label class="bh-slider"><input type="checkbox" id="bhJuiceHitstop" checked> hitstop</label>
                 <label class="bh-slider"><input type="checkbox" id="bhJuiceShake" checked> screen shake</label>
@@ -286,7 +286,7 @@ const s = trauma * trauma;                   // trauma² → shake amount (rende
                 spiral fill the screen, then press <span class="bh-key">Cancel</span> and watch the danger turn
                 gold. It's pooling in reverse: bullets despawn, items spawn.
             </p>
-            <div class="diagram"><canvas id="bhCancelCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhCancelCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: Bullet-cancel — turn danger into points"></canvas></div>
             <div class="controls"><button id="bhCancelBtn">✦ Cancel the screen</button></div>
             <div id="bhCancelHud" class="info-display" style="font-family:monospace;">let it fill, then cancel…</div>
 
@@ -326,7 +326,7 @@ function cancel(): void { /* bullets → rising items; score += count * 50; enem
                 on every impact. Beat both phases to win. Then press <span class="bh-key">▶ Replay</span> and watch
                 your entire run reconstruct from the seed + your recorded inputs.
             </p>
-            <div class="diagram"><canvas id="bhDanmakuCanvas" class="bh-canvas" width="420" height="480"></canvas></div>
+            <div class="diagram"><canvas id="bhDanmakuCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="480" role="application" aria-label="Demo: Grand Capstone: &quot;Danmaku&quot;"></canvas></div>
             <div class="controls">
                 <button id="bhDanmakuReset">↻ New run</button>
                 <button id="bhDanmakuReplay">▶ Replay last run</button>
@@ -391,9 +391,13 @@ update(dt) {
                 <a href="index.html">track index</a> to replay any tier.
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies + the full engine (this finale uses all of it). -->
     <script src="../shared/utils.js"></script>
@@ -404,13 +408,5 @@ update(dt) {
     <script src="engine/emitter.js"></script>
     <script src="engine/boss.js"></script>
     <script src="simulations-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

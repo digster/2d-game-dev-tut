@@ -126,8 +126,8 @@ function makeShaderToy(canvas, fragSrc, opts) {
     const onLeave = () => { mouse.x = canvas.width / 2; mouse.y = canvas.height / 2; };
     const onLost = (e) => e.preventDefault();
     const onRestored = () => build(fragSrc);
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('mouseleave', onLeave);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerleave', onLeave);
     canvas.addEventListener('webglcontextlost', onLost, false);
     canvas.addEventListener('webglcontextrestored', onRestored, false);
 
@@ -154,8 +154,8 @@ function makeShaderToy(canvas, fragSrc, opts) {
         setTimeScale(s) { timeScale = s; },
         destroy() {
             cancelAnimationFrame(raf);
-            canvas.removeEventListener('mousemove', onMove);
-            canvas.removeEventListener('mouseleave', onLeave);
+            canvas.removeEventListener('pointermove', onMove);
+            canvas.removeEventListener('pointerleave', onLeave);
             canvas.removeEventListener('webglcontextlost', onLost, false);
             canvas.removeEventListener('webglcontextrestored', onRestored, false);
             try {
@@ -263,8 +263,8 @@ function makeMeshToy(canvas, vertSrc, fragSrc, opts) {
     const onLeave = () => { mouse.x = canvas.width / 2; mouse.y = canvas.height / 2; };
     const onLost = (e) => e.preventDefault();
     const onRestored = () => build(curVert, curFrag);
-    canvas.addEventListener('mousemove', onMove);
-    canvas.addEventListener('mouseleave', onLeave);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerleave', onLeave);
     canvas.addEventListener('webglcontextlost', onLost, false);
     canvas.addEventListener('webglcontextrestored', onRestored, false);
 
@@ -292,8 +292,8 @@ function makeMeshToy(canvas, vertSrc, fragSrc, opts) {
         rebuild(s) { curVert = s.vert; curFrag = s.frag; build(curVert, curFrag); },
         destroy() {
             cancelAnimationFrame(raf);
-            canvas.removeEventListener('mousemove', onMove);
-            canvas.removeEventListener('mouseleave', onLeave);
+            canvas.removeEventListener('pointermove', onMove);
+            canvas.removeEventListener('pointerleave', onLeave);
             canvas.removeEventListener('webglcontextlost', onLost, false);
             canvas.removeEventListener('webglcontextrestored', onRestored, false);
             try {

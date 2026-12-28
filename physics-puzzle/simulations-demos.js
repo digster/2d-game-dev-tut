@@ -27,16 +27,6 @@
 // particle fluid. All names are pz/PZ-prefixed.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // INLINE SIMULATIONS TOOLKIT (this tier's lesson)
 // =============================================================================
@@ -283,7 +273,7 @@ function pzMakeRagdoll(cx, cy) {
         const naive = balls.length * (balls.length - 1) / 2;
         hud.textContent = `${balls.length} balls · pair tests this frame: ${pairTests} · O(n²) would be ${naive} · grid ${gridCb.checked ? 'ON' : 'OFF'}`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -343,7 +333,7 @@ function pzMakeRagdoll(cx, cy) {
         }
         hud.textContent = `${balls.length} balls · ${awake} awake, ${balls.length - awake} asleep (dim) · click to drop one & wake the pile`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -387,7 +377,7 @@ function pzMakeRagdoll(cx, cy) {
         const area = pzPolyAreaPts(blob.pts);
         hud.textContent = `pressure ${(+pEl.value).toFixed(2)} · area ${(area / blob.restArea * 100).toFixed(0)}% of rest · drag the blob; drop pressure to deflate it`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -439,7 +429,7 @@ function pzMakeRagdoll(cx, cy) {
         }
         hud.textContent = `a ragdoll = 10 rigid bodies + 9 pivot joints · drag a limb to puppet it`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -502,7 +492,7 @@ function pzMakeRagdoll(cx, cy) {
         ctx.strokeStyle = '#a8701a'; ctx.lineWidth = 2; ctx.stroke();
         hud.textContent = `${parts.length} fluid particles in the tank · drag the duck under and release — buoyancy floats it back up`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -636,7 +626,7 @@ function pzMakeRagdoll(cx, cy) {
         else if (shots === 0) hud.innerHTML = `<span style="color:${PZ.bad}">Out of shots.</span> Reset to retry.`;
         else hud.textContent = `${shots} shot(s) · slingshot a ball into the water tank — smash the brittle tower on the way`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================

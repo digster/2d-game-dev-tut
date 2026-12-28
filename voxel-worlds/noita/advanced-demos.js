@@ -16,15 +16,6 @@
 // tier still in force).
 // =============================================================================
 
-(function noiAdvScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // THE LIBRARY — materials and reactions registered at module load
 // =============================================================================
@@ -385,12 +376,12 @@ function noiAdvWirePalette(pairs, onSelect) {
                         `<span style="color:#66bb6a">CHUNKED: ${awake}/${total} chunks awake</span> ` +
                         `(skipping ${total - awake})`) +
             ` · ${(W * H).toLocaleString()} cells`;
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
-    canvas.addEventListener('mousemove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
+    canvas.addEventListener('pointermove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
+    window.addEventListener('pointerup', () => { drawing = false; });
 
     noiAdvWirePalette([
         ['btnAdvChunksSand', SAND], ['btnAdvChunksWater', WATER],
@@ -407,7 +398,7 @@ function noiAdvWirePalette(pairs, onSelect) {
     });
     document.getElementById('btnAdvChunksForce').classList.add('active');
 
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -446,12 +437,12 @@ function noiAdvWirePalette(pairs, onSelect) {
             `reactions: <strong>${REACTIONS.length}</strong> · ` +
             `🟢 pour <strong>acid</strong> on the stone — added via <code>registerMaterial()</code>, ` +
             `it dissolves into smoke through one new reaction row`;
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
-    canvas.addEventListener('mousemove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
+    canvas.addEventListener('pointermove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
+    window.addEventListener('pointerup', () => { drawing = false; });
 
     noiAdvWirePalette([
         ['btnAdvLibAcid', ACID], ['btnAdvLibWater', WATER],
@@ -461,7 +452,7 @@ function noiAdvWirePalette(pairs, onSelect) {
         w.grid.fill(AIR); w.aux.fill(0); build();
     });
 
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -520,9 +511,9 @@ function noiAdvWirePalette(pairs, onSelect) {
             `lava viscosity <strong>${CONFIG.lavaViscosity.toFixed(2)}</strong> · ` +
             `gas dissipate <strong>${CONFIG.gasDissipate.toFixed(3)}</strong> — ` +
             `live parameters; rules read CONFIG each frame`;
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -558,12 +549,12 @@ function noiAdvWirePalette(pairs, onSelect) {
             `${awake}/${w.Wc * w.Hc} chunks awake · ` +
             `${(W * H).toLocaleString()} cells · ` +
             `${MAT.length} materials registered (including the library demo's Acid)`;
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
-    canvas.addEventListener('mousemove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
+    canvas.addEventListener('pointermove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
+    window.addEventListener('pointerup', () => { drawing = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     noiAdvWirePalette([
@@ -574,5 +565,5 @@ function noiAdvWirePalette(pairs, onSelect) {
         w.grid.fill(AIR); w.aux.fill(0); build();
     });
 
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();

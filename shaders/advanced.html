@@ -50,19 +50,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎬 Advanced — Multi-Pass &amp; Post-Processing</h1>
         <p class="subtitle">Render to textures, ping-pong FBOs, bloom &amp; grading — each effect in WebGL1 <em>and</em> WebGL2, side by side</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="distortion.html" class="nav-button">← Distortion</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#rtt">Render-to-Texture (FBOs)</a></li>
@@ -77,7 +77,7 @@
                 <li><a href="#glitch">Datamosh / Block Glitch</a></li>
                 <li><a href="#stack">Mini-Project: Post-Process Stack</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 New this tier — multiple passes, and two APIs.</strong> Every prior demo drew
@@ -120,8 +120,8 @@ void main() {
 }</code></pre>
 
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_rttGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -145,7 +145,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, [IDENTITY], { info: info });</code
 const toy = makeFXChainGL1(canvas, SCENE_GL1, [IDENTITY], { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="rttGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="rttGL1" width="800" height="450" role="img" aria-label="Demo: Render-to-Texture (FBOs): The GL1 ↔ GL2 fragment header (the only real dialect diff) (WebGL1)"></canvas></div>
                 <div class="controls"><button id="btnRttGL1Show">What happened?</button></div>
                 <div id="rttGL1Info" class="info-display">Scene → an FBO → that texture drawn to the screen.</div>
             </div>
@@ -170,7 +170,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, [IDENTITY], { info: info });</code
 const toy = makeFXChainGL2(canvas, SCENE_GL2, [IDENTITY], { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="rttGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="rttGL2" width="800" height="450" role="img" aria-label="Demo: Render-to-Texture (FBOs): The GL1 ↔ GL2 fragment header (the only real dialect diff) (WebGL2)"></canvas></div>
                 <div class="controls"><button id="btnRttGL2Show">What happened?</button></div>
                 <div id="rttGL2Info" class="info-display">Scene → an FBO → that texture drawn to the screen.</div>
             </div>
@@ -187,8 +187,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, [IDENTITY], { info: info });</code
                 pass here blurs a little more; watch the buffers do the work.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_pingGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -207,7 +207,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor1('ping', st), { info: inf
 const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor1('ping', st), { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="pingGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="pingGL1" width="800" height="450" role="img" aria-label="Demo: Ping-Pong Buffers (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnPingGL11">1 pass</button>
                     <button id="btnPingGL14">4 passes</button>
@@ -230,7 +230,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor2('ping', st), { info: inf
 const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor2('ping', st), { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="pingGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="pingGL2" width="800" height="450" role="img" aria-label="Demo: Ping-Pong Buffers (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnPingGL21">1 pass</button>
                     <button id="btnPingGL24">4 passes</button>
@@ -250,8 +250,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor2('ping', st), { info: inf
                 workhorse behind soft shadows, depth-of-field, and the next section's bloom.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_blurGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -275,7 +275,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, [BLUR_H, BLUR_V], { info: info, pa
 // u_param = blur radius; setParam() changes it with no recompile.</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="blurGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="blurGL1" width="800" height="450" role="img" aria-label="Demo: Separable Blur (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnBlurGL1Soft">Soft</button>
                     <button id="btnBlurGL1Strong">Strong</button>
@@ -302,7 +302,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, [BLUR_H, BLUR_V], { info: info, pa
                         <pre class="code-pane" data-lang="ts"><code class="language-typescript">const toy = makeFXChainGL2(canvas, SCENE_GL2, [BLUR_H, BLUR_V], { info: info, param: 2.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="blurGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="blurGL2" width="800" height="450" role="img" aria-label="Demo: Separable Blur (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnBlurGL2Soft">Soft</button>
                     <button id="btnBlurGL2Strong">Strong</button>
@@ -328,8 +328,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, [BLUR_H, BLUR_V], { info: info, pa
                 the technique is identical.
             </div>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_bloomGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -353,7 +353,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1,
 // u_scene is always bound to the original scene FBO for the composite.</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="bloomGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="bloomGL1" width="800" height="450" role="img" aria-label="Demo: Bloom (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnBloomGL1Off">Off</button>
                     <button id="btnBloomGL1Subtle">Subtle</button>
@@ -382,7 +382,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2,
     [BRIGHT, BBLUR_H, BBLUR_V, COMPOSITE], { info: info, param: 1.4 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="bloomGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="bloomGL2" width="800" height="450" role="img" aria-label="Demo: Bloom (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnBloomGL2Off">Off</button>
                     <button id="btnBloomGL2Subtle">Subtle</button>
@@ -403,8 +403,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2,
                 pass, a fistful of one-liners; presets just swap the constants.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_gradeGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -424,7 +424,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor1('grade', st), { info: in
 // presets just swap the injected constants, then toy.rebuild().</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="gradeGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="gradeGL1" width="800" height="450" role="img" aria-label="Demo: Colour Grade + CRT (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnGradeGL1Neutral">Neutral</button>
                     <button id="btnGradeGL1Warm">Warm</button>
@@ -446,7 +446,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor2('grade', st), { info: in
                         <pre class="code-pane" data-lang="ts"><code class="language-typescript">const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor2('grade', st), { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="gradeGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="gradeGL2" width="800" height="450" role="img" aria-label="Demo: Colour Grade + CRT (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnGradeGL2Neutral">Neutral</button>
                     <button id="btnGradeGL2Warm">Warm</button>
@@ -477,8 +477,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor2('grade', st), { info: in
                 <p>Progress here ping-pongs via <code>0.5 - 0.5·cos(u_time)</code> so it plays in and out.</p>
             </div>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_transitionGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -497,7 +497,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('transition', st), { info
 const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('transition', st), { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="transitionGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="transitionGL1" width="800" height="450" role="img" aria-label="Demo: Scene Transitions: One pass, four masks (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnTransGL1Wipe">Wipe</button>
                     <button id="btnTransGL1Iris">Iris</button>
@@ -521,7 +521,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('transition', st), { info
 const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('transition', st), { info: info });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="transitionGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="transitionGL2" width="800" height="450" role="img" aria-label="Demo: Scene Transitions: One pass, four masks (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnTransGL2Wipe">Wipe</button>
                     <button id="btnTransGL2Iris">Iris</button>
@@ -542,8 +542,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('transition', st), { info
                 weight and a brighten and the same loop becomes <strong>god rays / light shafts</strong>.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_radialGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -561,7 +561,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('radial', st), { info: in
 const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('radial', st), { info: info, param: 1.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="radialGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="radialGL1" width="800" height="450" role="img" aria-label="Demo: Radial Blur &amp; God Rays (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnRadGL1Off">Off</button>
                     <button id="btnRadGL1Blur">Blur</button>
@@ -584,7 +584,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('radial', st), { info: in
 const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('radial', st), { info: info, param: 1.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="radialGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="radialGL2" width="800" height="450" role="img" aria-label="Demo: Radial Blur &amp; God Rays (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnRadGL2Off">Off</button>
                     <button id="btnRadGL2Blur">Blur</button>
@@ -605,8 +605,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('radial', st), { info: in
                 term makes a tile mosaic; a per-row sine makes a CRT-ish low-res screen.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_pixelGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -624,7 +624,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('pixel', st), { info: inf
 const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('pixel', st), { info: info, param: 120.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="pixelateGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="pixelateGL1" width="800" height="450" role="img" aria-label="Demo: Pixelation / Mosaic (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnPixGL1Fine">Fine</button>
                     <button id="btnPixGL1Chunky">Chunky</button>
@@ -647,7 +647,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('pixel', st), { info: inf
 const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('pixel', st), { info: info, param: 120.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="pixelateGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="pixelateGL2" width="800" height="450" role="img" aria-label="Demo: Pixelation / Mosaic (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnPixGL2Fine">Fine</button>
                     <button id="btnPixGL2Chunky">Chunky</button>
@@ -670,8 +670,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('pixel', st), { info: inf
                 glitch. One post pass, three <code>texture</code> reads.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_chromaGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -689,7 +689,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('chroma', st), { info: in
 const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('chroma', st), { info: info, param: 1.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="chromaGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="chromaGL1" width="800" height="450" role="img" aria-label="Demo: Chromatic Aberration &amp; RGB-Shift (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnChrGL1CA">CA</button>
                     <button id="btnChrGL1Shift">RGB-shift</button>
@@ -711,7 +711,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('chroma', st), { info: in
 const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('chroma', st), { info: info, param: 1.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="chromaGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="chromaGL2" width="800" height="450" role="img" aria-label="Demo: Chromatic Aberration &amp; RGB-Shift (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnChrGL2CA">CA</button>
                     <button id="btnChrGL2Shift">RGB-shift</button>
@@ -732,8 +732,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('chroma', st), { info: in
                 tape datamosh, perfect for a damage / hack / teleport stinger.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_glitchGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -751,7 +751,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('glitch', st), { info: in
 const toy = makeFXChainGL1(canvas, SCENE_GL1, chainFor('glitch', st), { info: info, param: 1.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="glitchGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="glitchGL1" width="800" height="450" role="img" aria-label="Demo: Datamosh / Block Glitch (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnGltGL1Calm">Calm</button>
                     <button id="btnGltGL1Glitch">Glitch</button>
@@ -773,7 +773,7 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('glitch', st), { info: in
 const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('glitch', st), { info: info, param: 1.0 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="glitchGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="glitchGL2" width="800" height="450" role="img" aria-label="Demo: Datamosh / Block Glitch (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnGltGL2Calm">Calm</button>
                     <button id="btnGltGL2Glitch">Glitch</button>
@@ -793,8 +793,8 @@ const toy = makeFXChainGL2(canvas, SCENE_GL2, chainFor('glitch', st), { info: in
                 swap grade presets — the chain rebuilds, the FBO plumbing never changes.
             </p>
             <div class="api-tabs" role="tablist">
-                <button class="api-tab active" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
-                <button class="api-tab" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
+                <button class="api-tab active" role="tab" aria-selected="true" data-api="gl1">WebGL1 · GLSL ES 1.00</button>
+                <button class="api-tab" role="tab" aria-selected="false" data-api="gl2">WebGL2 · GLSL ES 3.00</button>
             </div>
             <div class="api-pane" data-api="gl1">
                 <details data-demo-id="sh_stackGL1" data-deps="sh_compileShader,sh_createProgram,sh_fxChainGL1,sh_kitGL1">
@@ -815,7 +815,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, build(st), { info: info, param: 1.
                         <pre class="code-pane" data-lang="ts"><code class="language-typescript">const toy = makeFXChainGL1(canvas, SCENE_GL1, build(st), { info: info, param: 1.4 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="stackGL1" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="stackGL1" width="800" height="450" role="img" aria-label="Demo: Post-Process Stack (WebGL1)"></canvas></div>
                 <div class="controls">
                     <button id="btnStackGL1Bloom">Toggle bloom</button>
                     <button id="btnStackGL1Warm">Warm</button>
@@ -837,7 +837,7 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, build(st), { info: info, param: 1.
                         <pre class="code-pane" data-lang="ts"><code class="language-typescript">const toy = makeFXChainGL2(canvas, SCENE_GL2, build(st), { info: info, param: 1.4 });</code></pre>
                     </div>
                 </details>
-                <div class="diagram"><canvas id="stackGL2" width="800" height="450"></canvas></div>
+                <div class="diagram"><canvas id="stackGL2" width="800" height="450" role="img" aria-label="Demo: Post-Process Stack (WebGL2)"></canvas></div>
                 <div class="controls">
                     <button id="btnStackGL2Bloom">Toggle bloom</button>
                     <button id="btnStackGL2Warm">Warm</button>
@@ -874,9 +874,12 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, build(st), { info: info, param: 1.
             </a>
             <p style="margin-top: 20px;"><em>The Simulations tier is live — reaction-diffusion, Game of Life, GPU particles &amp; fluid on WebGL2 float textures. That completes the shaders track.</em></p>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>
@@ -889,15 +892,6 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, build(st), { info: info, param: 1.
     <script src="../shared/export-demo.js"></script>
 
     <script>
-        // Scroll-to-top (mirrors every other page).
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-
         // Page-local WebGL1/WebGL2 section toggle. Distinct .api-tab class →
         // zero interaction with shared/code-tabs.js (.code-tab). Scoped to the
         // owning .section so each section toggles independently.
@@ -906,8 +900,10 @@ const toy = makeFXChainGL1(canvas, SCENE_GL1, build(st), { info: info, param: 1.
             tabs.querySelectorAll('.api-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
                     const api = tab.dataset.api;
-                    tabs.querySelectorAll('.api-tab').forEach(t =>
-                        t.classList.toggle('active', t === tab));
+                    tabs.querySelectorAll('.api-tab').forEach(t => {
+                        t.classList.toggle('active', t === tab);
+                        t.setAttribute('aria-selected', String(t === tab));
+                    });
                     section.querySelectorAll(':scope > .api-pane').forEach(p => {
                         p.hidden = (p.dataset.api !== api);
                     });

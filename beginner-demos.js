@@ -2,21 +2,6 @@
 // BEGINNER DEMOS - INTERACTIVE EXAMPLES
 // ===================================
 
-// Scroll to top functionality
-const scrollToTopBtn = document.getElementById('scrollToTop');
-if (scrollToTopBtn) {
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    window.addEventListener('scroll', () => {
-        scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-
-    scrollToTopBtn.style.opacity = '0';
-    scrollToTopBtn.style.transition = 'opacity 0.3s';
-}
-
 // ===================================
 // DEMO 1: Vector Basics
 // ===================================
@@ -178,33 +163,33 @@ if (playgroundCanvas) {
             ctx.fill();
         }
 
-        requestAnimationFrame(animate);
+        nextFrame(playgroundCanvas, animate, 60);
     }
 
-    playgroundCanvas.addEventListener('mousedown', (e) => {
-        const rect = playgroundCanvas.getBoundingClientRect();
+    playgroundCanvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(playgroundCanvas, e);
         dragStart = {
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top,
-            currentX: e.clientX - rect.left,
-            currentY: e.clientY - rect.top
+            x: at.x,
+            y: at.y,
+            currentX: at.x,
+            currentY: at.y
         };
         isDragging = true;
     });
 
-    playgroundCanvas.addEventListener('mousemove', (e) => {
+    playgroundCanvas.addEventListener('pointermove', (e) => {
         if (isDragging && dragStart) {
-            const rect = playgroundCanvas.getBoundingClientRect();
-            dragStart.currentX = e.clientX - rect.left;
-            dragStart.currentY = e.clientY - rect.top;
+            const at = canvasPoint(playgroundCanvas, e);
+            dragStart.currentX = at.x;
+            dragStart.currentY = at.y;
         }
     });
 
-    playgroundCanvas.addEventListener('mouseup', (e) => {
+    playgroundCanvas.addEventListener('pointerup', (e) => {
         if (isDragging && dragStart) {
-            const rect = playgroundCanvas.getBoundingClientRect();
-            const endX = e.clientX - rect.left;
-            const endY = e.clientY - rect.top;
+            const at = canvasPoint(playgroundCanvas, e);
+            const endX = at.x;
+            const endY = at.y;
 
             const vx = (endX - dragStart.x) * 0.1;
             const vy = (endY - dragStart.y) * 0.1;
@@ -300,7 +285,7 @@ if (normalizeCanvas) {
         ctx.font = '14px Arial';
         ctx.fillText('Player', player.x - 20, player.y - 30);
 
-        requestAnimationFrame(animateNormalize);
+        nextFrame(normalizeCanvas, animateNormalize, 60);
     }
 
     animateNormalize();
@@ -317,10 +302,10 @@ if (dotCanvas) {
     const forward = new Vector2D(1, 0);
     let mousePos = new Vector2D(600, 200);
 
-    dotCanvas.addEventListener('mousemove', (e) => {
-        const rect = dotCanvas.getBoundingClientRect();
-        mousePos.x = e.clientX - rect.left;
-        mousePos.y = e.clientY - rect.top;
+    dotCanvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(dotCanvas, e);
+        mousePos.x = at.x;
+        mousePos.y = at.y;
     });
 
     function animateDot() {
@@ -367,7 +352,7 @@ if (dotCanvas) {
             info.textContent = 'Target is behind';
         }
 
-        requestAnimationFrame(animateDot);
+        nextFrame(dotCanvas, animateDot, 60);
     }
 
     animateDot();
@@ -476,9 +461,9 @@ if (gameCanvas) {
     });
 
     gameCanvas.addEventListener('click', (e) => {
-        const rect = gameCanvas.getBoundingClientRect();
-        const targetX = e.clientX - rect.left;
-        const targetY = e.clientY - rect.top;
+        const at = canvasPoint(gameCanvas, e);
+        const targetX = at.x;
+        const targetY = at.y;
 
         const direction = new Vector2D(targetX - player.position.x, targetY - player.position.y);
         direction.normalize().multiply(8);
@@ -547,7 +532,7 @@ if (gameCanvas) {
 
         info.textContent = `Score: ${score} | Use WASD to move, Click to shoot!`;
 
-        requestAnimationFrame(animateGame);
+        nextFrame(gameCanvas, animateGame, 60);
     }
 
     // Add initial enemies
@@ -623,10 +608,15 @@ if (matrixCanvas) {
             matrix.scale(scale, scale);
             info.textContent = 'Combined: Rotation + Scale together';
         }
+        else if (currentTransform === 'orbit') {
+            // Same steps as "rotate", but the move happens AFTER the turn
+            matrix.rotate(time).translate(130, 0);
+            info.textContent = 'Orbit: rotate first, then move. Swapping the order changes the result!';
+        }
 
         drawShape(ctx, shape, matrix, '#4fc3f7');
 
-        requestAnimationFrame(animateMatrix);
+        nextFrame(matrixCanvas, animateMatrix, 60);
     }
 
     document.getElementById('btnRotate').addEventListener('click', () => {
@@ -646,6 +636,11 @@ if (matrixCanvas) {
 
     document.getElementById('btnCombined').addEventListener('click', () => {
         currentTransform = 'combined';
+        time = 0;
+    });
+
+    document.getElementById('btnMatrixOrbit').addEventListener('click', () => {
+        currentTransform = 'orbit';
         time = 0;
     });
 
@@ -771,7 +766,7 @@ if (healthCanvas) {
         const invuln = character.isInvulnerable ? ' | Invulnerable!' : '';
         info.textContent = `Health: ${Math.floor(character.currentHealth)}/${character.maxHealth} | Status: ${status}${invuln}`;
 
-        requestAnimationFrame(animateHealth);
+        nextFrame(healthCanvas, animateHealth, 60);
     }
 
     animateHealth();
@@ -785,58 +780,72 @@ if (scoringCanvas) {
     const ctx = scoringCanvas.getContext('2d');
     const info = document.getElementById('scoringInfo');
 
-    let score = 0;
-    let combo = 0;
-    let comboTimer = 0;
-    let highScore = 0;
-    let lastTime = Date.now();
+    class ScoreKeeper {
+        constructor() {
+            this.score = 0;
+            this.highScore = 0;
+            this.combo = 0;
+            this.comboWindow = 2000;    // ms you have to land the next hit
+            this.comboTimer = 0;
+        }
 
-    const targets = [];
-    for (let i = 0; i < 5; i++) {
-        targets.push({
-            x: randomFloat(100, scoringCanvas.width - 100),
-            y: randomFloat(100, scoringCanvas.height - 100),
-            radius: 30,
-            hit: false
-        });
+        get multiplier() {
+            return 1 + this.combo * 0.1;
+        }
+
+        hit(points = 100) {
+            // round(), not floor(): 100 * 2.3 is 229.99999999999997 in floating point
+            this.score += Math.round(points * this.multiplier);
+            this.highScore = Math.max(this.highScore, this.score);
+            this.combo++;
+            this.comboTimer = this.comboWindow;
+        }
+
+        update(deltaTime) {
+            this.comboTimer = Math.max(0, this.comboTimer - deltaTime);
+            if (this.comboTimer === 0) this.combo = 0;
+        }
+
+        reset() {
+            this.score = 0;
+            this.combo = 0;
+            this.comboTimer = 0;
+        }
     }
 
-    document.getElementById('btnScore').addEventListener('click', () => {
-        const multiplier = 1 + (combo * 0.1);
-        const points = Math.floor(100 * multiplier);
-        score += points;
-        combo++;
-        comboTimer = 2000; // 2 seconds
+    const keeper = new ScoreKeeper();
+    let lastTime = Date.now();
 
-        if (score > highScore) highScore = score;
+    // Right of the score text, so nothing overlaps
+    const targets = [[470, 90], [620, 70], [720, 170], [560, 200], [430, 280], [680, 300]]
+        .map(([x, y]) => ({ x, y, radius: 30, hit: false }));
 
-        // Visual feedback
-        const target = targets[Math.floor(Math.random() * targets.length)];
-        target.hit = true;
+    function hitTarget(target) {
+        keeper.hit();
+        target.hit = true;                              // flash for a moment
         setTimeout(() => target.hit = false, 200);
+    }
+
+    scoringCanvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(scoringCanvas, e);
+        const target = targets.find(t => at.distance(t) <= t.radius);
+        if (target) hitTarget(target);
     });
 
-    document.getElementById('btnResetScore').addEventListener('click', () => {
-        score = 0;
-        combo = 0;
-        comboTimer = 0;
+    document.getElementById('btnScore').addEventListener('click', () => {
+        hitTarget(targets[Math.floor(Math.random() * targets.length)]);
     });
+
+    document.getElementById('btnResetScore').addEventListener('click', () => keeper.reset());
 
     function animateScoring() {
         clearCanvas(ctx, scoringCanvas.width, scoringCanvas.height);
 
         const now = Date.now();
-        const deltaTime = now - lastTime;
+        const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
         lastTime = now;
 
-        // Update combo timer
-        if (comboTimer > 0) {
-            comboTimer -= deltaTime;
-            if (comboTimer <= 0) {
-                combo = 0;
-                comboTimer = 0;
-            }
-        }
+        keeper.update(deltaTime);
 
         // Draw targets
         targets.forEach(target => {
@@ -854,20 +863,20 @@ if (scoringCanvas) {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 48px monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`Score: ${score}`, 20, 60);
+        ctx.fillText(`Score: ${keeper.score}`, 20, 60);
 
         // Draw combo
-        if (combo > 0) {
-            const comboAlpha = Math.min(1, comboTimer / 500);
+        if (keeper.combo > 0) {
+            const comboAlpha = Math.min(1, keeper.comboTimer / 500);
             ctx.globalAlpha = comboAlpha;
             ctx.fillStyle = '#ffeb3b';
             ctx.font = 'bold 36px monospace';
-            ctx.fillText(`Combo x${combo}`, 20, 110);
+            ctx.fillText(`Combo x${keeper.combo}`, 20, 110);
             ctx.globalAlpha = 1;
 
             // Combo timer bar
             const barWidth = 200;
-            const progress = comboTimer / 2000;
+            const progress = keeper.comboTimer / keeper.comboWindow;
             ctx.fillStyle = 'rgba(255, 235, 59, 0.3)';
             ctx.fillRect(20, 120, barWidth, 8);
             ctx.fillStyle = '#ffeb3b';
@@ -877,11 +886,11 @@ if (scoringCanvas) {
         // Draw high score
         ctx.fillStyle = '#999';
         ctx.font = '20px monospace';
-        ctx.fillText(`High Score: ${highScore}`, 20, 160);
+        ctx.fillText(`High Score: ${keeper.highScore}`, 20, 160);
 
-        info.textContent = `Click "Hit Target" quickly to build combos! Multiplier: ${(1 + combo * 0.1).toFixed(1)}x`;
+        info.textContent = `Hit the targets quickly to build a combo! Next hit: ${keeper.multiplier.toFixed(1)}x points`;
 
-        requestAnimationFrame(animateScoring);
+        nextFrame(scoringCanvas, animateScoring, 60);
     }
 
     animateScoring();
@@ -895,71 +904,74 @@ if (inventoryCanvas) {
     const ctx = inventoryCanvas.getContext('2d');
     const info = document.getElementById('inventoryInfo');
 
-    class Item {
-        constructor(id, name, icon, stackable, maxStack) {
-            this.id = id;
-            this.name = name;
-            this.icon = icon;
-            this.stackable = stackable;
-            this.maxStack = maxStack;
-            this.quantity = 1;
+    // The rules for each kind of item live in one table, separate from the bag itself
+    const ITEM_TYPES = {
+        potion: { name: 'Health Potion', icon: '🧪', maxStack: 10 },
+        sword: { name: 'Iron Sword', icon: '⚔️', maxStack: 1 },     // 1 = does not stack
+        coin: { name: 'Gold Coin', icon: '💰', maxStack: 99 }
+    };
+
+    class Inventory {
+        constructor(capacity) {
+            this.capacity = capacity;
+            this.slots = [];            // each slot: { type, quantity }
         }
-    }
 
-    const inventory = {
-        items: [],
-        capacity: 12,
-        selectedIndex: -1
-    };
+        // Returns false when there is no room
+        add(type) {
+            const { maxStack } = ITEM_TYPES[type];
 
-    const itemTypes = {
-        potion: { name: 'Health Potion', icon: '🧪', stackable: true, maxStack: 10 },
-        sword: { name: 'Iron Sword', icon: '⚔️', stackable: false, maxStack: 1 },
-        coin: { name: 'Gold Coin', icon: '💰', stackable: true, maxStack: 99 }
-    };
-
-    function addItem(type) {
-        const template = itemTypes[type];
-
-        if (template.stackable) {
-            const existing = inventory.items.find(i => i.id === type);
-            if (existing && existing.quantity < existing.maxStack) {
-                existing.quantity++;
+            // 1. Top up a stack that still has room
+            const stack = this.slots.find(slot => slot.type === type && slot.quantity < maxStack);
+            if (stack) {
+                stack.quantity++;
                 return true;
             }
-        }
 
-        if (inventory.items.length < inventory.capacity) {
-            inventory.items.push(new Item(type, template.name, template.icon, template.stackable, template.maxStack));
+            // 2. Otherwise start a new slot, if one is free
+            if (this.slots.length >= this.capacity) return false;
+            this.slots.push({ type, quantity: 1 });
             return true;
         }
-        return false;
+
+        // Returns false when the slot is empty
+        use(index) {
+            const slot = this.slots[index];
+            if (!slot) return false;
+            slot.quantity--;
+            if (slot.quantity === 0) this.slots.splice(index, 1);
+            return true;
+        }
     }
 
-    document.getElementById('btnPickupPotion').addEventListener('click', () => addItem('potion'));
-    document.getElementById('btnPickupSword').addEventListener('click', () => addItem('sword'));
-    document.getElementById('btnPickupCoin').addEventListener('click', () => addItem('coin'));
+    const inventory = new Inventory(12);
+    let selectedIndex = -1;
+    let message = '';
+
+    function pickUp(type) {
+        message = inventory.add(type) ? '' : ' | Inventory full!';
+    }
+
+    document.getElementById('btnPickupPotion').addEventListener('click', () => pickUp('potion'));
+    document.getElementById('btnPickupSword').addEventListener('click', () => pickUp('sword'));
+    document.getElementById('btnPickupCoin').addEventListener('click', () => pickUp('coin'));
 
     document.getElementById('btnUseItem').addEventListener('click', () => {
-        if (inventory.selectedIndex >= 0 && inventory.selectedIndex < inventory.items.length) {
-            const item = inventory.items[inventory.selectedIndex];
-            item.quantity--;
-            if (item.quantity <= 0) {
-                inventory.items.splice(inventory.selectedIndex, 1);
-                inventory.selectedIndex = -1;
-            }
-        }
+        const slotsBefore = inventory.slots.length;
+        message = inventory.use(selectedIndex) ? '' : ' | Click an item to select it first';
+        if (inventory.slots.length < slotsBefore) selectedIndex = -1;   // that slot is gone
     });
 
     document.getElementById('btnClearInventory').addEventListener('click', () => {
-        inventory.items = [];
-        inventory.selectedIndex = -1;
+        inventory.slots = [];
+        selectedIndex = -1;
+        message = '';
     });
 
     inventoryCanvas.addEventListener('click', (e) => {
-        const rect = inventoryCanvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const at = canvasPoint(inventoryCanvas, e);
+        const x = at.x;
+        const y = at.y;
 
         const cols = 4;
         const slotSize = 80;
@@ -974,7 +986,8 @@ if (inventoryCanvas) {
             const slotY = startY + row * (slotSize + padding);
 
             if (x >= slotX && x < slotX + slotSize && y >= slotY && y < slotY + slotSize) {
-                inventory.selectedIndex = i < inventory.items.length ? i : -1;
+                selectedIndex = i < inventory.slots.length ? i : -1;
+                message = '';
                 break;
             }
         }
@@ -987,6 +1000,7 @@ if (inventoryCanvas) {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 24px monospace';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';    // the item icons below change this every frame
         ctx.fillText('Inventory', inventoryCanvas.width / 2, 50);
 
         // Draw inventory grid
@@ -1003,7 +1017,7 @@ if (inventoryCanvas) {
             const y = startY + row * (slotSize + padding);
 
             // Draw slot
-            const isSelected = i === inventory.selectedIndex;
+            const isSelected = i === selectedIndex;
             ctx.fillStyle = isSelected ? '#4fc3f7' : '#333';
             ctx.fillRect(x, y, slotSize, slotSize);
 
@@ -1012,13 +1026,13 @@ if (inventoryCanvas) {
             ctx.strokeRect(x, y, slotSize, slotSize);
 
             // Draw item if exists
-            if (i < inventory.items.length) {
-                const item = inventory.items[i];
+            if (i < inventory.slots.length) {
+                const item = inventory.slots[i];
                 ctx.font = '40px monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#fff';
-                ctx.fillText(item.icon, x + slotSize / 2, y + slotSize / 2 - 5);
+                ctx.fillText(ITEM_TYPES[item.type].icon, x + slotSize / 2, y + slotSize / 2 - 5);
 
                 // Draw quantity
                 if (item.quantity > 1) {
@@ -1031,13 +1045,11 @@ if (inventoryCanvas) {
             }
         }
 
-        const itemName = inventory.selectedIndex >= 0 && inventory.selectedIndex < inventory.items.length
-            ? inventory.items[inventory.selectedIndex].name
-            : 'None';
+        const selected = inventory.slots[selectedIndex];
+        const itemName = selected ? ITEM_TYPES[selected.type].name : 'None';
+        info.textContent = `Slots: ${inventory.slots.length}/${inventory.capacity} | Selected: ${itemName}${message}`;
 
-        info.textContent = `Slots: ${inventory.items.length}/${inventory.capacity} | Selected: ${itemName}`;
-
-        requestAnimationFrame(animateInventory);
+        nextFrame(inventoryCanvas, animateInventory, 60);
     }
 
     animateInventory();
@@ -1101,7 +1113,7 @@ if (timerCanvas) {
         clearCanvas(ctx, timerCanvas.width, timerCanvas.height);
 
         const now = Date.now();
-        const deltaTime = now - lastTime;
+        const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
         lastTime = now;
 
         abilities.forEach(ability => ability.update(deltaTime));
@@ -1157,7 +1169,7 @@ if (timerCanvas) {
         const readyCount = abilities.filter(a => a.isReady()).length;
         info.textContent = `Ready Abilities: ${readyCount}/${abilities.length}`;
 
-        requestAnimationFrame(animateTimer);
+        nextFrame(timerCanvas, animateTimer, 60);
     }
 
     animateTimer();
@@ -1262,6 +1274,34 @@ if (powerupCanvas) {
         }
     }
 
+    // Timed effects. The player only asks "what is active?" and never counts time itself.
+    class ActiveEffects {
+        constructor() {
+            this.list = [];
+        }
+
+        // powerUp: { name, duration, effect: { ... } }
+        add(powerUp) {
+            const running = this.list.find(active => active.name === powerUp.name);
+            if (running) running.timeRemaining = powerUp.duration;      // same kind: restart its timer
+            else this.list.push({ ...powerUp, timeRemaining: powerUp.duration });
+        }
+
+        update(deltaTime) {
+            this.list.forEach(active => active.timeRemaining -= deltaTime);
+            this.list = this.list.filter(active => active.timeRemaining > 0);
+        }
+
+        has(effectName) {
+            return this.list.some(active => effectName in active.effect);
+        }
+
+        // 1 means "no change", so callers can always multiply by the result
+        multiplier(effectName) {
+            return this.list.reduce((total, active) => total * (active.effect[effectName] ?? 1), 1);
+        }
+    }
+
     // Player with power-up effects
     class PowerUpPlayer {
         constructor(x, y) {
@@ -1269,21 +1309,14 @@ if (powerupCanvas) {
             this.radius = 20;
             this.baseSpeed = 3;
             this.speed = this.baseSpeed;
-            this.activePowerUps = [];
-            this.health = 100;
+            this.effects = new ActiveEffects();
             this.maxHealth = 100;
+            this.health = 40;           // hurt, so a health pack has something to do
         }
 
         update(deltaTime) {
-            // Update active power-ups
-            this.activePowerUps = this.activePowerUps.filter(powerUp => {
-                powerUp.timeRemaining -= deltaTime;
-                return powerUp.timeRemaining > 0;
-            });
-
-            // Apply speed multiplier
-            const speedMultiplier = this.getMultiplier('speedMultiplier');
-            this.speed = this.baseSpeed * speedMultiplier;
+            this.effects.update(deltaTime);
+            this.speed = this.baseSpeed * this.effects.multiplier('speedMultiplier');
 
             // Move based on keys
             const direction = new Vector2D(0, 0);
@@ -1303,33 +1336,14 @@ if (powerupCanvas) {
         }
 
         collectPowerUp(powerUp) {
-            if (powerUp.config.duration > 0) {
-                // Timed power-up
-                this.activePowerUps.push({
-                    type: powerUp.type,
-                    config: powerUp.config,
-                    timeRemaining: powerUp.config.duration
-                });
-            } else {
-                // Instant effect (health)
-                if (powerUp.config.effect.healAmount) {
-                    this.health = Math.min(this.maxHealth, this.health + powerUp.config.effect.healAmount);
-                }
-            }
-        }
-
-        hasEffect(effectName) {
-            return this.activePowerUps.some(p => p.config.effect[effectName] !== undefined);
-        }
-
-        getMultiplier(multiplierName) {
-            const powerUp = this.activePowerUps.find(p => p.config.effect[multiplierName] !== undefined);
-            return powerUp ? powerUp.config.effect[multiplierName] : 1;
+            const { duration, effect } = powerUp.config;
+            if (duration > 0) this.effects.add(powerUp.config);                         // lasts a while
+            else this.health = Math.min(this.maxHealth, this.health + effect.healAmount);    // instant
         }
 
         draw(ctx) {
             // Shield effect
-            if (this.hasEffect('invulnerable')) {
+            if (this.effects.has('invulnerable')) {
                 ctx.strokeStyle = '#66bb6a';
                 ctx.lineWidth = 4;
                 ctx.globalAlpha = 0.6;
@@ -1340,7 +1354,7 @@ if (powerupCanvas) {
             }
 
             // Speed effect (trailing)
-            if (this.hasEffect('speedMultiplier')) {
+            if (this.effects.has('speedMultiplier')) {
                 ctx.fillStyle = '#4fc3f7';
                 ctx.globalAlpha = 0.3;
                 ctx.beginPath();
@@ -1350,7 +1364,7 @@ if (powerupCanvas) {
             }
 
             // Damage effect (flames)
-            if (this.hasEffect('damageMultiplier')) {
+            if (this.effects.has('damageMultiplier')) {
                 ctx.fillStyle = '#ef5350';
                 ctx.globalAlpha = 0.5;
                 ctx.beginPath();
@@ -1417,8 +1431,8 @@ if (powerupCanvas) {
         const btn = document.getElementById(btnId);
         if (btn) {
             btn.addEventListener('click', () => {
-                const x = Math.random() * (powerupCanvas.width - 100) + 50;
-                const y = Math.random() * (powerupCanvas.height - 100) + 50;
+                const x = randomFloat(260, powerupCanvas.width - 50);     // clear of the status panel
+                const y = randomFloat(50, powerupCanvas.height - 50);
                 powerups.push(new PowerUp(type, x, y));
             });
         }
@@ -1428,7 +1442,8 @@ if (powerupCanvas) {
     if (clearBtn) {
         clearBtn.addEventListener('click', () => {
             powerups.length = 0;
-            player.activePowerUps.length = 0;
+            player.effects.list = [];
+            player.health = 40;
         });
     }
 
@@ -1437,7 +1452,7 @@ if (powerupCanvas) {
         clearCanvas(ctx, powerupCanvas.width, powerupCanvas.height);
 
         const now = Date.now();
-        const deltaTime = now - lastTime;
+        const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
         lastTime = now;
 
         // Update powerups
@@ -1466,29 +1481,31 @@ if (powerupCanvas) {
         ctx.textAlign = 'left';
         ctx.fillText('Active Power-ups:', 20, 30);
 
-        player.activePowerUps.forEach((powerUp, i) => {
+        player.effects.list.forEach((active, i) => {
             const y = 60 + i * 30;
-            const timeLeft = (powerUp.timeRemaining / 1000).toFixed(1);
+            const progress = active.timeRemaining / active.duration;
 
-            ctx.fillStyle = powerUp.config.color;
+            // Dim bar, bright part = time left, then the text on top
+            ctx.fillStyle = active.color;
+            ctx.globalAlpha = 0.35;
             ctx.fillRect(20, y - 15, 200, 20);
-
-            ctx.fillStyle = '#000';
-            ctx.font = 'bold 12px monospace';
-            ctx.fillText(`${powerUp.config.icon} ${powerUp.config.name}: ${timeLeft}s`, 25, y);
-
-            // Progress bar
-            const progress = powerUp.timeRemaining / powerUp.config.duration;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.globalAlpha = 1;
             ctx.fillRect(20, y - 15, 200 * progress, 20);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 12px monospace';
+            ctx.strokeStyle = '#0d1117';
+            ctx.lineWidth = 3;
+            const label = `${active.icon} ${active.name}: ${(active.timeRemaining / 1000).toFixed(1)}s`;
+            ctx.strokeText(label, 25, y);       // dark outline keeps it readable on any colour
+            ctx.fillText(label, 25, y);
         });
 
         // Info text
-        const activeCount = player.activePowerUps.length;
+        const activeCount = player.effects.list.length;
         const availableCount = powerups.length;
         info.textContent = `Power-ups: ${availableCount} available, ${activeCount} active | Health: ${player.health}/${player.maxHealth}`;
 
-        requestAnimationFrame(animatePowerup);
+        nextFrame(powerupCanvas, animatePowerup, 60);
     }
 
     animatePowerup();
@@ -1505,10 +1522,10 @@ if (trigCanvas) {
     let time = 0;
     let mousePos = new Vector2D(400, 250);
 
-    trigCanvas.addEventListener('mousemove', (e) => {
-        const rect = trigCanvas.getBoundingClientRect();
-        mousePos.x = e.clientX - rect.left;
-        mousePos.y = e.clientY - rect.top;
+    trigCanvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(trigCanvas, e);
+        mousePos.x = at.x;
+        mousePos.y = at.y;
     });
 
     // Button handlers
@@ -1769,7 +1786,7 @@ if (trigCanvas) {
             info.textContent = `Projectile arc: Launch angle ${angleDeg}°, Initial velocity ${v0.toFixed(1)}. Move mouse to aim!`;
         }
 
-        requestAnimationFrame(animateTrig);
+        nextFrame(trigCanvas, animateTrig, 60);
     }
 
     animateTrig();
@@ -1942,7 +1959,7 @@ if (easingCanvas) {
             info.textContent = `${currentEasing}: See how the movement feels different with easing!`;
         }
 
-        requestAnimationFrame(animateEasing);
+        nextFrame(easingCanvas, animateEasing, 60);
     }
 
     animateEasing();
@@ -1964,9 +1981,8 @@ if (advancedVectorCanvas) {
     let ball = new Vector2D(200, 200);
     let ballVelocity = new Vector2D(5, 3);
 
-    advancedVectorCanvas.addEventListener('mousemove', (e) => {
-        const rect = advancedVectorCanvas.getBoundingClientRect();
-        mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    advancedVectorCanvas.addEventListener('pointermove', (e) => {
+        mousePos = canvasPoint(advancedVectorCanvas, e);
         player = mousePos.copy();
     });
 
@@ -2055,7 +2071,8 @@ if (advancedVectorCanvas) {
             ctx.font = 'bold 20px Arial';
             ctx.textAlign = 'center';
             ctx.fillStyle = cross > 0 ? '#66bb6a' : '#ef5350';
-            const turnText = cross > 0 ? '← TURN LEFT' : (cross < 0 ? 'TURN RIGHT →' : 'STRAIGHT');
+            // Canvas Y points down, so a positive cross product means clockwise = right
+            const turnText = cross > 0 ? 'TURN RIGHT →' : (cross < 0 ? '← TURN LEFT' : 'STRAIGHT');
             ctx.fillText(turnText, 400, 450);
 
             ctx.font = '14px monospace';
@@ -2156,7 +2173,7 @@ if (advancedVectorCanvas) {
             info.textContent = 'Ball reflects off walls using vector reflection!';
         }
 
-        requestAnimationFrame(animateAdvancedVector);
+        nextFrame(advancedVectorCanvas, animateAdvancedVector, 60);
     }
 
     animateAdvancedVector();
@@ -2189,9 +2206,8 @@ if (advancedTrigCanvas) {
         range: 150
     };
 
-    advancedTrigCanvas.addEventListener('mousemove', (e) => {
-        const rect = advancedTrigCanvas.getBoundingClientRect();
-        mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    advancedTrigCanvas.addEventListener('pointermove', (e) => {
+        mousePos = canvasPoint(advancedTrigCanvas, e);
     });
 
     // Button handlers
@@ -2475,7 +2491,7 @@ if (advancedTrigCanvas) {
             info.textContent = 'Move mouse: Converts any angle to one of 8 sprite directions!';
         }
 
-        requestAnimationFrame(animateAdvancedTrig);
+        nextFrame(advancedTrigCanvas, animateAdvancedTrig, 60);
     }
 
     animateAdvancedTrig();
@@ -2650,9 +2666,8 @@ if (homingMissileCanvas) {
     }
 
     // Mouse tracking
-    homingMissileCanvas.addEventListener('mousemove', (e) => {
-        const rect = homingMissileCanvas.getBoundingClientRect();
-        mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    homingMissileCanvas.addEventListener('pointermove', (e) => {
+        mousePos = canvasPoint(homingMissileCanvas, e);
     });
 
     // Launch missile on click or space
@@ -2793,7 +2808,7 @@ if (homingMissileCanvas) {
         let fuelText = useFuel ? ' [FUEL LIMITED]' : '';
         info.textContent = `Active missiles: ${missiles.length}${modeText}${fuelText} - Move mouse to control target!`;
 
-        requestAnimationFrame(animateHomingMissiles);
+        nextFrame(homingMissileCanvas, animateHomingMissiles, 60);
     }
 
     animateHomingMissiles();

@@ -21,18 +21,18 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>📈 Simulations — Performance, Scale &amp; The Whole Game</h1>
         <p class="subtitle">Everything works on a small level. Now make it scale — culling, pooling, broad-phase collision, render caching — then compose the entire track into one complete game: <em>Summit</em>.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Do less work, not faster work</a></li>
@@ -42,7 +42,7 @@
                 <li><a href="#chunk">Chunked render caching</a></li>
                 <li><a href="#mini-project">Grand Capstone: "Summit"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -74,7 +74,7 @@
                 tiles inside the camera window. Watch the considered-tile count and the per-frame draw time.
                 (Our <code>drawTileMap</code> has had this built in since the scaffold — here it's the lesson.)
             </p>
-            <div class="diagram"><canvas id="pfCullingCanvas" class="pf-canvas" width="640" height="360"></canvas></div>
+            <div class="diagram"><canvas id="pfCullingCanvas" class="pf-canvas" width="640" height="360" role="img" aria-label="Demo: Viewport culling"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCullingOn" checked> viewport culling</label>
             </div>
@@ -114,7 +114,7 @@ for (let r = r0; r <= r1; r++)
                 <strong>Naive</strong> news up an object per spawn and filters out the dead each frame, feeding
                 the GC and risking a hitch. Same fountain; watch the "objects allocated" counter.
             </p>
-            <div class="diagram"><canvas id="pfPoolingCanvas" class="pf-canvas" width="640" height="320"></canvas></div>
+            <div class="diagram"><canvas id="pfPoolingCanvas" class="pf-canvas" width="640" height="320" role="img" aria-label="Demo: Object pooling"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfPoolingPooled" checked> pooled (vs naive)</label>
                 <button id="pfPoolingReset">↻ Reset</button>
@@ -167,12 +167,12 @@ update(dt: number) {
                 stays roughly linear. (Cross-link: <a href="../expert.html#spatial">Fundamentals → Spatial
                 Partitioning</a>.)
             </p>
-            <div class="diagram"><canvas id="pfBroadphaseCanvas" class="pf-canvas" width="640" height="360"></canvas></div>
+            <div class="diagram"><canvas id="pfBroadphaseCanvas" class="pf-canvas" width="640" height="360" role="img" aria-label="Demo: Broad-phase collision (spatial grid)"></canvas></div>
             <div class="controls">
-                <span class="pf-slider">balls
+                <label class="pf-slider">balls
                     <input type="range" id="pfBroadphaseCount" min="10" max="300" step="10" value="120">
                     <span class="val" id="pfBroadphaseCountVal">120</span>
-                </span>
+                </label>
                 <label class="pf-slider"><input type="checkbox" id="pfBroadphaseGrid" checked> spatial grid (vs naive)</label>
             </div>
             <div id="pfBroadphaseHud" class="info-display" style="font-family:monospace;">bouncing…</div>
@@ -218,7 +218,7 @@ for (const e of entities) {
                 whose tiles changed gets re-rendered. <strong>Click a tile to toggle it</strong> and watch the
                 "re-renders this frame" counter tick exactly once — for the one chunk you touched.
             </p>
-            <div class="diagram"><canvas id="pfChunkCanvas" class="pf-canvas" width="640" height="384"></canvas></div>
+            <div class="diagram"><canvas id="pfChunkCanvas" class="pf-canvas" width="640" height="384" role="img" aria-label="Demo: Chunked render caching"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfChunkCached" checked> chunk cache (vs naive)</label>
                 <label class="pf-slider"><input type="checkbox" id="pfChunkGrid" checked> show chunk grid</label>
@@ -269,7 +269,7 @@ markDirtyTile(col, row) { this.dirty.add(key(col/ct | 0, row/ct | 0)); }</code><
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump (into walls to wall-jump),
                 <span class="pf-key">X</span> dash, <span class="pf-key">↓</span>+jump to drop through.
             </p>
-            <div class="diagram"><canvas id="pfSummitCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfSummitCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Grand Capstone: &quot;Summit&quot;"></canvas></div>
             <div class="controls"><button id="pfSummitReset">↻ Reset</button></div>
             <div id="pfSummitHud" class="info-display" style="font-family:monospace;">click, then climb to the flag…</div>
         </div>
@@ -296,9 +296,13 @@ markDirtyTile(col, row) { this.dirty.add(key(col/ct | 0, row/ct | 0)); }</code><
                 </p>
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

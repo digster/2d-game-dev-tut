@@ -25,20 +25,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏃 Beginner — Ground &amp; Gravity</h1>
         <p class="subtitle">Solid ground under a falling box. We build the platformer loop, then the one collision routine everything else stands on, then a jump, then a run — and finish by playing a tiny level.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What a platformer really is (a loop + a box + a grid)</a></li>
@@ -48,7 +48,7 @@
                 <li><a href="#run">Running — acceleration, max speed &amp; friction</a></li>
                 <li><a href="#mini-project">Mini-Project: "First Steps"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -111,13 +111,13 @@
                 <em>accelerating</em> (the gaps grow each step). Drag the gravity slider; toggle the trail.
             </p>
             <div class="diagram">
-                <canvas id="pfGravityCanvas" class="pf-canvas" width="640" height="384"></canvas>
+                <canvas id="pfGravityCanvas" class="pf-canvas" width="640" height="384" role="img" aria-label="Demo: Gravity &amp; the game loop"></canvas>
             </div>
             <div class="controls">
-                <span class="pf-slider">gravity
+                <label class="pf-slider">gravity
                     <input type="range" id="pfGravityG" min="200" max="3000" step="50" value="1500">
                     <span class="val" id="pfGravityGVal">1500</span> px/s²
-                </span>
+                </label>
                 <label class="pf-slider"><input type="checkbox" id="pfGravityTrail" checked> show trail</label>
                 <button id="pfGravityDrop">↻ Drop again</button>
             </div>
@@ -175,7 +175,7 @@ pfLoop(update, render).start();</code></pre>
                 returns.
             </p>
             <div class="diagram">
-                <canvas id="pfCollisionCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfCollisionCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Per-axis collision — the primitive"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCollisionGrid"> show tile grid</label>
@@ -245,17 +245,17 @@ function moveAndCollide(box: AABB, vx: number, vy: number, map: TileMap): Hit {
                 revisit in the next tier.
             </p>
             <div class="diagram">
-                <canvas id="pfJumpCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfJumpCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Grounded &amp; the jump"></canvas>
             </div>
             <div class="controls">
-                <span class="pf-slider">gravity
+                <label class="pf-slider">gravity
                     <input type="range" id="pfJumpGrav" min="800" max="3000" step="50" value="1700">
                     <span class="val" id="pfJumpGravVal">1700</span>
-                </span>
-                <span class="pf-slider">jump strength
+                </label>
+                <label class="pf-slider">jump strength
                     <input type="range" id="pfJumpStr" min="300" max="800" step="10" value="560">
                     <span class="val" id="pfJumpStrVal">560</span>
-                </span>
+                </label>
                 <button id="pfJumpReset">↻ Reset</button>
             </div>
             <div id="pfJumpHud" class="info-display" style="font-family:monospace;">click, then move &amp; jump…</div>
@@ -321,21 +321,21 @@ function update(dt: number): void {
                 the three knobs and find a feel you like.
             </p>
             <div class="diagram">
-                <canvas id="pfRunCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfRunCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Running — acceleration, max speed &amp; friction"></canvas>
             </div>
             <div class="controls">
-                <span class="pf-slider">acceleration
+                <label class="pf-slider">acceleration
                     <input type="range" id="pfRunAccel" min="300" max="4000" step="50" value="1500">
                     <span class="val" id="pfRunAccelVal">1500</span>
-                </span>
-                <span class="pf-slider">friction
+                </label>
+                <label class="pf-slider">friction
                     <input type="range" id="pfRunFric" min="300" max="4000" step="50" value="1800">
                     <span class="val" id="pfRunFricVal">1800</span>
-                </span>
-                <span class="pf-slider">max speed
+                </label>
+                <label class="pf-slider">max speed
                     <input type="range" id="pfRunMax" min="80" max="400" step="5" value="215">
                     <span class="val" id="pfRunMaxVal">215</span>
-                </span>
+                </label>
                 <button id="pfRunReset">↻ Reset</button>
             </div>
             <div id="pfRunHud" class="info-display" style="font-family:monospace;">click, then hold ←/→…</div>
@@ -384,7 +384,7 @@ moveAndCollide(box, vx * dt, 0, map);</code></pre>
                 <span class="pf-key">↑</span> / <span class="pf-key">Space</span> jump.
             </p>
             <div class="diagram">
-                <canvas id="pfFirstCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfFirstCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: &quot;First Steps&quot;"></canvas>
             </div>
             <div class="controls">
                 <button id="pfFirstReset">↻ Reset</button>
@@ -467,10 +467,14 @@ moveAndCollide(box, vx * dt, 0, map);</code></pre>
                 height, apex hangtime, and corner correction. <em>(Coming next commit.)</em>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters:
          utils.js (clearCanvas/clamp) and the engine globals must exist before

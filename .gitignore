@@ -5,3 +5,6 @@
 .playwright-mcp/
 exp_*.html
 verify_*.png
+
+# dev tooling (tests only; the site has no dependencies)
+node_modules/

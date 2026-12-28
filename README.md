@@ -10,7 +10,8 @@ The guide has two categories of content, both linked from `index.html`:
 
 Math and core systems organized by difficulty tier — read one tier per session.
 
-- `beginner.html` — vectors, trigonometry, easing, basic game systems, matrix transforms
+- `beginner.html` — vectors, trigonometry, easing, a first game, everyday game systems
+  (health, score, inventory, cooldowns, power-ups), matrix transforms
 - `intermediate.html` — lerp, physics, collision, particles, raycasting, springs
 - `advanced.html` — steering, pathfinding, flow fields, state machines, behavior trees, IK
 - `expert.html` — spatial partitioning, ECS, tilemaps, noise, networking, fixed timestep
@@ -25,8 +26,9 @@ machinery that any genre can adopt. Each track lives in its own subdirectory wit
 per-tier file structure mirroring the Fundamentals layout.
 
 - `isometric-strategy/` — build an AoE2 / Red Alert 2 style isometric RTS.
-  See `isometric-strategy/index.html` for the track roadmap. Currently scaffolded;
-  tier files are landing iteratively.
+  See `isometric-strategy/index.html` for the track roadmap. **Fully shipped, all 5 tiers.**
+  Expert comes before Advanced here (as in `shaders/` and `voxel-worlds/terraria/`), because
+  Advanced builds on it.
 - `voxel-worlds/` — **fully shipped — all 8 tiers across both sub-tracks.**
   Learn 2D voxel worlds and manipulation, Terraria-style.
   See `voxel-worlds/index.html` for the track roadmap. This track is unique in
@@ -700,7 +702,36 @@ per-tier file structure mirroring the Fundamentals layout.
 
 All pages load CSS and JS from `shared/`:
 
-- `shared/styles.css` — single source of truth for theme and layout
-- `shared/utils.js` — `Vector2D`, `Matrix2D`, canvas helpers
-- `shared/code-tabs.js` — JavaScript / TypeScript tab toggle inside code blocks
-- `shared/export-demo.js` + `shared/demo-bundles*.js` + `shared/dependency-bundles.js` — export-demo feature (the math track's `DEMO_CODE`/`DEMO_HTML` payloads + shared helper `DEPENDENCY_BUNDLES`; the Beginner page is now fully exportable — all 11 demos wired)
+- `styles.css` — single source of truth for theme and layout
+- `utils.js` — `Vector2D`, `Matrix2D`, drawing helpers, `canvasPoint()` (pointer position in canvas
+  coordinates) and `nextFrame()` (animation frames that sleep off-screen)
+- `canvas-setup.js` — sharp canvases on high-resolution screens, touch and drag handling
+- `touch-keys.js` — on-screen keys for keyboard demos on phones and tablets
+- `page.js` — the back-to-top button
+- `code-tabs.js` — JavaScript / TypeScript tabs in code blocks
+- `export-demo.js` — the "📋 Export" button: copies a demo as one standalone HTML file
+
+## Development
+
+The site has **no build step and no runtime dependencies**. Open `index.html`, or serve the folder:
+
+```bash
+npm run serve
+```
+
+`package.json` only holds test tooling:
+
+```bash
+npm install
+npm test               # fast: lesson code, structure, engines, export data
+npm run test:browser   # Chromium: every page, every control, every export, accessibility
+```
+
+The browser tests need Chromium once: `npx playwright install chromium`.
+
+After changing a Fundamentals demo (`beginner` to `simulation-v2`) or `shared/utils.js`, refresh the
+export data and commit the result. `npm test` fails if you forget.
+
+```bash
+npm run build
+```

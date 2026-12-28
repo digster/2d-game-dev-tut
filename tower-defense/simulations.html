@@ -19,19 +19,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Simulations — The Whole Game &amp; Balancing</h1>
         <p class="subtitle">It runs, and it runs fast — now we make it a <em>tunable</em> game. A wave generator turns difficulty into a curve, an economy turns gold into decisions, upgrades and synergies turn towers into builds, and balancing dashboards (DPS-per-gold, time-to-kill, a threat heatmap over a deterministic seed) turn design into numbers — culminating in the grand capstone, "The Last Stand".</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">Advanced</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#waves">Wave generation — difficulty as a curve</a></li>
@@ -41,7 +41,7 @@
                 <li><a href="#heatmap">Threat heatmap &amp; deterministic replay</a></li>
                 <li><a href="#mini-project">Grand Capstone: "The Last Stand"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div id="intro" class="section">
             <span class="level-indicator level-expert">SIMULATIONS</span>
@@ -72,7 +72,7 @@
                 <strong>pure</strong> — wave N is always the same — so the difficulty <em>curve</em> is the design
                 you tune, not a list you write. Drag the growth rates and watch the threat curve bend.
             </p>
-            <div class="diagram"><canvas id="tdWaveCanvas" class="td-canvas" width="760" height="270"></canvas></div>
+            <div class="diagram"><canvas id="tdWaveCanvas" class="td-canvas" width="760" height="270" role="img" aria-label="Demo: Wave generation — difficulty as a curve"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Count growth <input id="tdWaveGrowth" type="range" min="0.05" max="0.5" step="0.01" value="0.20"> <span class="val" id="tdWaveGrowthVal">+20%/wave</span></label>
                 <label class="td-slider">HP growth <input id="tdWaveHp" type="range" min="0.05" max="0.5" step="0.01" value="0.22"> <span class="val" id="tdWaveHpVal">+22%/wave</span></label>
@@ -104,7 +104,7 @@
                 but you have to survive while under-defended to reap it. That tension between spending now (safety)
                 and banking (power later) is the whole eco game. The curve shows banked-with-interest pulling away.
             </p>
-            <div class="diagram"><canvas id="tdEcoCanvas" class="td-canvas" width="760" height="240"></canvas></div>
+            <div class="diagram"><canvas id="tdEcoCanvas" class="td-canvas" width="760" height="240" role="img" aria-label="Demo: Economy — income, interest &amp; ROI"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Interest <input id="tdEcoInterest" type="range" min="0" max="0.3" step="0.01" value="0.10"> <span class="val" id="tdEcoInterestVal">10%/wave</span></label>
                 <label class="td-slider">Income <input id="tdEcoIncome" type="range" min="10" max="80" step="5" value="30"> <span class="val" id="tdEcoIncomeVal">●30/wave</span></label>
@@ -123,7 +123,7 @@
                 spends <em>twice</em> as long in every other tower's range — so frost <em>doubles</em> their
                 effective DPS. Toggle it and watch the effective number jump.
             </p>
-            <div class="diagram"><canvas id="tdUpgradeCanvas" class="td-canvas" width="760" height="220"></canvas></div>
+            <div class="diagram"><canvas id="tdUpgradeCanvas" class="td-canvas" width="760" height="220" role="img" aria-label="Demo: Upgrades &amp; the slow→DPS synergy"></canvas></div>
             <div class="controls">
                 <button id="tdUpgradeBtn">Upgrade (●30)</button>
                 <button id="tdUpgradeSynergy">Frost synergy: OFF</button>
@@ -151,7 +151,7 @@ const effectiveDps = slowed ? dps / slowFactor : dps;   // 0.5 speed → 2× DPS
                 and the picture flips — the cheap spray that shreds a swarm is hopeless against a tank, where the
                 expensive sniper wins. This is the lens a designer tunes the roster through.
             </p>
-            <div class="diagram"><canvas id="tdDpsCanvas" class="td-canvas" width="760" height="220"></canvas></div>
+            <div class="diagram"><canvas id="tdDpsCanvas" class="td-canvas" width="760" height="220" role="img" aria-label="Demo: Balancing dashboard — DPS-per-gold &amp; time-to-kill"></canvas></div>
             <div class="controls">
                 <span style="color:#9e9e9e; font-size:0.9em;">Time-to-kill vs:</span>
                 <button id="tdDpsNormal">Normal</button>
@@ -179,7 +179,7 @@ const timeToKill = enemy.hp / dps;            // seconds to drop this enemy
                 <strong>deterministic</strong>: re-run the same seed and you get a bit-for-bit identical heatmap
                 (the badge proves it). Same seed, same run — the bedrock of every measurement on this page.
             </p>
-            <div class="diagram"><canvas id="tdHeatCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdHeatCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Threat heatmap &amp; deterministic replay"></canvas></div>
             <div class="controls">
                 <label style="color:#c9d1d9; font-size:0.92em;">Seed <input id="tdHeatSeed" class="td-seed" type="number" value="1337"></label>
                 <button id="tdHeatRun">↻ Re-run</button>
@@ -206,7 +206,7 @@ const b = simulateWave(seed);
                 <strong>click a tower to upgrade it</strong>. Each cleared wave pays a bonus plus 10% interest.
                 Survive all twelve and the Last Stand holds.
             </p>
-            <div class="diagram"><canvas id="tdLastStandCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdLastStandCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Grand Capstone: &quot;The Last Stand&quot;"></canvas></div>
             <div class="controls">
                 <button id="tdLsGun">Gun ●40</button>
                 <button id="tdLsSniper">Sniper ●70</button>
@@ -244,14 +244,17 @@ const b = simulateWave(seed);
                 this track leans on (A*, flow fields, raycasting, trig, pooling, spatial hashing) is now a
                 <em>mechanic</em> you've shipped, not a demo you've watched.
             </p>
-            <div class="nav" style="justify-content:center;">
+            <nav class="nav" style="justify-content:center;" aria-label="Next step">
                 <a href="index.html" class="nav-button">← Track Index</a>
                 <a href="../index.html" class="nav-button">Home</a>
-            </div>
+            </nav>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters. -->
     <script src="../shared/utils.js"></script>
@@ -262,13 +265,5 @@ const b = simulateWave(seed);
     <script src="engine/entities.js"></script>
     <script src="engine/nav.js"></script>
     <script src="simulations-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

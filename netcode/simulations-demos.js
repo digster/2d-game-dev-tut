@@ -30,17 +30,6 @@
 //   drawPanel, drawPlayer, drawGhost, attachKeyboardInput, attachButtonInput
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + constants — same family as every previous tier.
 // ---------------------------------------------------------------------------
@@ -124,7 +113,7 @@ function drawGhost(ctx, ox, oy, p, color, radius = 10) {
 
 function attachKeyboardInput(canvas, input) {
     canvas.tabIndex = 0; canvas.style.outline = 'none';
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
     const keys = new Set();
     function k(e) {
         if (e.code === 'ArrowLeft' || e.code === 'KeyA') return 'left';
@@ -146,9 +135,9 @@ function attachButtonInput(buttons, input) {
         if (!el) return;
         const down = () => { input[axis] = delta; };
         const up = () => { if (input[axis] === delta) input[axis] = 0; };
-        el.addEventListener('mousedown', down);
-        el.addEventListener('mouseup', up);
-        el.addEventListener('mouseleave', up);
+        el.addEventListener('pointerdown', down);
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointerleave', up);
         el.addEventListener('touchstart', e => { e.preventDefault(); down(); }, { passive: false });
         el.addEventListener('touchend', up);
     }
@@ -422,9 +411,9 @@ function attachButtonInput(buttons, input) {
         flags.push(els.smooth.checked ? 'SMOOTH' : '·');
         els.info.textContent = `[${flags.join(' ')}]  local gap ${localGap.toFixed(0)} px · avg correction ${avgGap.toFixed(0)} px (max ${stats.maxGap.toFixed(0)}) · ${stats.corrections} corrections`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -637,9 +626,9 @@ function attachButtonInput(buttons, input) {
             `LOCKSTEP: local input delay = ${oneWay.toFixed(0)} ms (RTT/2), 0 corrections, ${Math.max(0, lockBehind)} ticks queued · ` +
             `ROLLBACK: local input delay = 0 ms, ${rollbackCorrections} corrections`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -761,9 +750,9 @@ function attachButtonInput(buttons, input) {
             `${players.length} players · radius ${radius} px · peak cell interest ${maxHeat} players · ` +
             `total interest-load ${totalInterest} · ${hotCells} hot cells (clustering drives this up)`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -902,7 +891,7 @@ function attachButtonInput(buttons, input) {
             `${recording ? 'recording' : 'paused'} · ${history.length} ticks stored (${(history.length / SIM_HZ).toFixed(1)} s @ ${SIM_HZ} Hz, cap ${MAX_TICKS}) · ` +
             `each frame = ${N_BALLS} balls × 16 B = ${N_BALLS * 16} B`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

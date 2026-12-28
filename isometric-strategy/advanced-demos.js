@@ -6,17 +6,6 @@
 // the top. The stress test uses the MinHeap to keep frame-rate stable.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 const AV_COLORS = {
     bg: '#0d1117',
     grass:  '#4a7c3a',
@@ -132,8 +121,7 @@ function drawIsoBuilding(ctx, anchorX, anchorY, fw, fh, tW, tH, ox, oy, color = 
 }
 
 function getMouseLocal(canvas, e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+    return canvasPoint(canvas, e);
 }
 
 // Reusable binary heap for A*. Used by stress test and multi-tile pathing demos.
@@ -326,10 +314,10 @@ function computeFlowField(map, blocked, goal) {
             ` · Tiles explored: <strong>${exploredCells}/${fog.length}</strong>`;
     }
 
-    canvas.addEventListener('mousedown', () => { dragging = true; });
-    canvas.addEventListener('mouseup',   () => { dragging = false; });
-    canvas.addEventListener('mouseleave', () => { dragging = false; });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointerdown', () => { dragging = true; });
+    canvas.addEventListener('pointerup',   () => { dragging = false; });
+    canvas.addEventListener('pointerleave', () => { dragging = false; });
+    canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
         const m = getMouseLocal(canvas, e);
         const t = pickTileFromMouse(m.x, m.y, ox, oy, tW, tH, map.width, map.height);
@@ -412,7 +400,7 @@ function computeFlowField(map, blocked, goal) {
             u.cy += f.dy * u.speed * dt;
         }
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -486,7 +474,7 @@ function computeFlowField(map, blocked, goal) {
     });
     document.getElementById('btnFlowReset')?.addEventListener('click', resetUnits);
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -545,7 +533,7 @@ function computeFlowField(map, blocked, goal) {
         lastT = now;
         walkOneStep(dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -586,7 +574,7 @@ function computeFlowField(map, blocked, goal) {
             : `No path to (${t.x}, ${t.y}).`;
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -669,7 +657,7 @@ function computeFlowField(map, blocked, goal) {
         }
         hash.rebuild(UNITS);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -712,7 +700,7 @@ function computeFlowField(map, blocked, goal) {
         }
     }
 
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         const m = getMouseLocal(canvas, e);
         // Convert mouse → fractional tile (for the centred query)
         const cart = isoToCart(m.x, m.y - tH / 2, tW, tH, ox, oy);
@@ -728,9 +716,9 @@ function computeFlowField(map, blocked, goal) {
             `Spatial: <strong>${(t1 - t0).toFixed(2)}ms</strong> · ` +
             `Naive: <strong>${(t2 - t1).toFixed(2)}ms</strong> (N=${N})`;
     });
-    canvas.addEventListener('mouseleave', () => { queryAt = null; foundSet.clear(); });
+    canvas.addEventListener('pointerleave', () => { queryAt = null; foundSet.clear(); });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -769,14 +757,14 @@ function computeFlowField(map, blocked, goal) {
         info.innerHTML = `World: ${world.units.length} units, resources: ${world.resources}`;
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         const m = getMouseLocal(canvas, e);
         for (const u of world.units) {
             const p = cartToIso(u.cx + 0.5, u.cy + 0.5, tW, tH, ox, oy);
             if (Math.hypot(m.x - p.x, m.y - (p.y - 8)) < 12) { dragId = u.id; return; }
         }
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (dragId === null) return;
         const m = getMouseLocal(canvas, e);
         const t = pickTileFromMouse(m.x, m.y, ox, oy, tW, tH, map.width, map.height);
@@ -784,8 +772,8 @@ function computeFlowField(map, blocked, goal) {
         const u = world.units.find(x => x.id === dragId);
         if (u) { u.cx = t.x; u.cy = t.y; render(); }
     });
-    canvas.addEventListener('mouseup',   () => { dragId = null; });
-    canvas.addEventListener('mouseleave', () => { dragId = null; });
+    canvas.addEventListener('pointerup',   () => { dragId = null; });
+    canvas.addEventListener('pointerleave', () => { dragId = null; });
 
     let savedJson = null;
     function save() {
@@ -895,20 +883,20 @@ function computeFlowField(map, blocked, goal) {
         }
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         painting = true;
         const m = getMouseLocal(canvas, e);
         paintAt(m.x, m.y);
         render();
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!painting) return;
         const m = getMouseLocal(canvas, e);
         paintAt(m.x, m.y);
         render();
     });
-    canvas.addEventListener('mouseup',    () => { painting = false; });
-    canvas.addEventListener('mouseleave', () => { painting = false; });
+    canvas.addEventListener('pointerup',    () => { painting = false; });
+    canvas.addEventListener('pointerleave', () => { painting = false; });
 
     BRUSHES.forEach(({ id, key, label }) => {
         const btn = document.getElementById(id);
@@ -1074,7 +1062,7 @@ function computeFlowField(map, blocked, goal) {
             state.units = state.units.filter(u => u.hp > 0);
         }
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -1120,7 +1108,7 @@ function computeFlowField(map, blocked, goal) {
         e.target.textContent = `⏩ Speed × ${state.speed}`;
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -1179,7 +1167,7 @@ function computeFlowField(map, blocked, goal) {
             u.cy += f.dy * u.speed * dt;
         }
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -1216,5 +1204,5 @@ function computeFlowField(map, blocked, goal) {
     document.getElementById('btnStressFewer')?.addEventListener('click', () => { makeUnits(Math.max(50, UNITS.length - 100)); });
     document.getElementById('btnStressReset')?.addEventListener('click', () => { makeUnits(500); });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

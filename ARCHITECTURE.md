@@ -313,13 +313,37 @@ deterministic 12-wave maze defense.**
 expert → raymarching → stylization → distortion → advanced → simulations so each
 file stays editable without hitting length limits, and the per-track
 `index.html` is the single source of truth that links them. **Any content add/edit must keep that index consistent** (project
-rule). For long pages, the in-page `<div class="toc">` is also a clickable
-index.
+rule). For long pages, the in-page `<nav class="toc">` is also a clickable
+index. The isometric, shaders and Terraria tracks teach Expert *before* Advanced; roadmap cards are
+numbered by a CSS counter, so their order in the HTML is the reading order.
+
+## Shared canvas runtime
+
+Every page loads `shared/page.js` and, if it has a canvas, `shared/canvas-setup.js` **before** any
+drawing script. Demos stay plain Canvas2D code; these pieces take care of screens and input:
+
+| Concern | Where | Rule for demos |
+|---|---|---|
+| Pointer position | `canvasPoint(canvas, event)` in `utils.js` | Never use `clientX - rect.left` alone: CSS shrinks canvases, so it needs scaling |
+| Animation | `nextFrame(canvas, fn, fps?)` in `utils.js` | Use it instead of `requestAnimationFrame`. Pass `60` if the demo moves a fixed amount per frame; leave it out if the demo uses delta time |
+| Engine loops | `pfLoop` / `pzLoop` / `bhLoop` take `{ canvas }` | Pass the canvas so the loop sleeps off-screen. Tower Defense uses `tdRunWhenVisible` |
+| High-resolution screens | `canvas-setup.js` | Nothing to do. `canvas.width` keeps reporting the size you asked for. Add `data-raw-pixels` if the demo calls `getImageData`/`putImageData` on the visible canvas |
+| Dragging | `data-drag` on the canvas | Stops a finger from scrolling the page while it drags |
+| Keyboard demos on touch | `data-keys="ArrowLeft ArrowRight Space:Jump"` | `touch-keys.js` shows those keys and sends normal key events |
+| Input events | `pointerdown/move/up/leave` | Not `mouse*`, so pens and fingers work too |
+
+WebGL pages keep using `lazyToy` (below), which also frees the GL context.
+
+Each canvas needs a `role` and a distinct `aria-label`; `tests/browser/a11y.test.mjs` enforces it.
 
 ## Critical workflows
 
 - **Run / preview:** open the `.html` directly or serve statically
   (`python3 -m http.server`). No build.
+- **Test:** `npm test` (seconds, Node only) and `npm run test:browser` (Chromium). CI runs both.
+  `tests/lessons.test.mjs` executes the code *displayed* in the lessons and checks every copy of a
+  class at once, because a working live demo says nothing about the snippet beside it.
+- **Refresh export data:** `npm run build` after touching a Fundamentals demo or `shared/utils.js`.
 - **Verify a demo:** open the tier page in a real browser; the DevTools console
   must be **error-free** (hard project rule — shaders compile at runtime, so a
   GLSL typo only shows in the console).
@@ -390,30 +414,24 @@ u_mouseDown/u_param`, plus `u_agents` (unit 0), `u_trail` (unit 1), `u_trailRes`
 [`shared/export-demo.js`](shared/export-demo.js) injects an **Export** button
 into every `<details data-demo-id="…" data-deps="…">`, assembling a single-file
 copy from `bundles-<tier>.js` (`DEPENDENCY_BUNDLES` = verbatim helper source,
-`DEMO_CODE`/`DEMO_HTML` = the demo). This bundle is a **hand-maintained,
+`DEMO_CODE`/`DEMO_HTML` = the demo). On this track the bundle is a **hand-maintained,
 lazy-free copy** (standalone pages have one always-visible canvas), separate
 from the live source. A demo is exportable **only** if registered there;
 omitting `data-demo-id` cleanly opts a demo out (no broken button). The Physarum
 demo currently ships page-only — registering `sh_makeAgentSim` + `sh_slime` for
 export is a clean follow-up iteration.
 
-The **game-math track** (`beginner`→`simulations`) shares one pair of registries —
-[`shared/demo-bundles.js`](shared/demo-bundles.js) (`DEMO_CODE`/`DEMO_HTML`) +
-[`shared/dependency-bundles.js`](shared/dependency-bundles.js) (`DEPENDENCY_BUNDLES`) —
-instead of per-tier `bundles-*.js`. As of this iteration the **Beginner page is fully
-exportable**: its last 5 unwired demos (`vectorBasics`, `vectorPlayground`,
-`advancedVector`, `advancedTrig`, `matrix`) are now registered, matching
-`intermediate`→`simulation-v2` (already 100% wired). **Mirror-drift caveat:**
-`DEPENDENCY_BUNDLES` is a hand-copied mirror of `shared/utils.js` and can silently lag
-it — wiring `advancedVector` first required adding the missing `Vector2D.project`/
-`.reflect`, and `matrix` required a brand-new `matrix2d` bundle (whose `transformPoint`
-returns a `Vector2D`, so `vector2d` must precede `matrix2d` in `data-deps`). When
-registering a demo, verify every class/method it calls exists in the *mirror*, not just
-in `utils.js`, or the exported file throws at runtime while the page demo still works.
-(The `vector2d`/`matrix2d` bundles are now exact mirrors of `utils.js`.) The Export button
-itself copies via the async Clipboard API with a hidden-`<textarea>` + `execCommand('copy')`
-fallback (`copyTextToClipboard` in `export-demo.js`), so it still works when the guide is
-opened from `file://` (no secure context) instead of failing with "✗ Error".
+The **Fundamentals pages** (`beginner` → `simulation-v2`) use **generated** bundles:
+`tools/build-bundles.mjs` writes `bundles-<page>.js` from the live demo code, the page's own markup and
+the `shared/utils.js` helpers the demo calls (found by parsing, including indirect ones). Do not edit
+those files. Each demo must keep one of two shapes so the tool can find it: `const xCanvas = …;
+if (xCanvas) { … }`, or an IIFE that looks its canvas up. A new exportable demo needs a line in the
+tool's `DEMOS` table and `data-demo-id` on its `<details>`; it needs no `data-deps`.
+
+TypeScript exports load Sucrase from esm.sh to strip the types, so they need a connection; JavaScript
+exports work offline. When a demo has no TypeScript bundle, the button copies JavaScript and says so.
+The button copies through the Clipboard API, falling back to `execCommand('copy')` on `file://`.
+`tests/browser/exports.test.mjs` opens every export as a standalone file.
 
 ## Conventions that differ from common practice
 

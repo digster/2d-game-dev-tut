@@ -27,20 +27,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Simulations — Deep Dives</h1>
         <p class="subtitle">Interactive visualizations of the algorithms behind the gameplay systems</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Simulations in This Tier</div>
             <ul>
                 <li><a href="#flow-field-vis">Flow-Field Pathfinding Visualizer</a></li>
@@ -50,7 +50,7 @@
                 <li><a href="#procgen">Procedural Map Generation</a></li>
                 <li><a href="#damage-model">Combat Damage Model Playground</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- Intro -->
         <div class="section">
@@ -69,7 +69,7 @@
                 this tier ships as a single HTML file with inline <code>&lt;script&gt;</code> blocks
                 instead of a paired demos.js. Each simulation is fully self-contained so you can
                 copy-paste any single one into your own project.
-            </p></div>
+            </div>
         </div>
 
         <!-- ============================================ -->
@@ -130,7 +130,7 @@ function stepBFS(cost, queue, W, H, blocked) {
                 </div>
             </details>
 
-            <div class="diagram"><canvas id="ffVisCanvas" width="800" height="440"></canvas></div>
+            <div class="diagram"><canvas id="ffVisCanvas" width="800" height="440" role="img" aria-label="Demo: Flow-Field Pathfinding Visualizer"></canvas></div>
             <div class="controls">
                 <button id="btnFFStep">Step BFS</button>
                 <button id="btnFFRun">▶ Run to completion</button>
@@ -206,7 +206,7 @@ function computeInfluence(units: InfluenceUnit[], W: number, H: number, sigma: n
                 <input type="range" id="influenceSigma" min="1" max="8" step="0.5" value="3">
                 <span class="value" id="influenceSigmaVal">3.0</span>
             </div>
-            <div class="diagram"><canvas id="influenceCanvas" width="800" height="440"></canvas></div>
+            <div class="diagram"><canvas id="influenceCanvas" width="800" height="440" role="img" aria-label="Demo: Influence Maps for AI Strategy"></canvas></div>
             <div class="controls">
                 <button id="btnInfFriend" class="active">Place friendly (green)</button>
                 <button id="btnInfEnemy">Place enemy (red)</button>
@@ -343,7 +343,7 @@ function updateContinuum(agent: Agent, flowVec: FlowVec | null, density: number,
                 </div>
             </details>
 
-            <div class="diagram"><canvas id="crowdsCanvas" width="800" height="440"></canvas></div>
+            <div class="diagram"><canvas id="crowdsCanvas" width="800" height="440" role="img" aria-label="Demo: Crowd Movement: Boids vs Continuum Crowds"></canvas></div>
             <div class="controls">
                 <button id="btnCrowdsReset">Reset positions</button>
                 <button id="btnCrowdsGoalRandom">Random goal</button>
@@ -445,7 +445,7 @@ function step(dt: number): void {
                 </div>
             </details>
 
-            <div class="diagram"><canvas id="economyCanvas" width="800" height="320"></canvas></div>
+            <div class="diagram"><canvas id="economyCanvas" width="800" height="320" role="img" aria-label="Demo: Economy Graph: Production &amp; Supply/Demand"></canvas></div>
             <div id="economyInfo" class="info-display">Wood stock over the last 30 seconds.</div>
         </div>
 
@@ -544,7 +544,7 @@ function biomeFor(h: number): Biome {
                 <span class="value" id="procSeaLevelVal">0.30</span>
             </div>
 
-            <div class="diagram"><canvas id="procgenCanvas" width="800" height="460"></canvas></div>
+            <div class="diagram"><canvas id="procgenCanvas" width="800" height="460" role="img" aria-label="Demo: Procedural Map Generation"></canvas></div>
             <div class="controls">
                 <button id="btnProcRegen">🎲 Regenerate</button>
             </div>
@@ -630,7 +630,7 @@ function render(): void {
                 </div>
             </details>
 
-            <div class="diagram"><canvas id="damageCanvas" width="800" height="420"></canvas></div>
+            <div class="diagram"><canvas id="damageCanvas" width="800" height="420" role="img" aria-label="Demo: Combat Damage Model Playground"></canvas></div>
             <div id="damageMatrix"></div>
             <div id="damageInfo" class="info-display">Tune the matrix; bars show DPS per attacker × defender matchup.</div>
         </div>
@@ -647,10 +647,13 @@ function render(): void {
                 Back to all tracks
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Shared utils + code-tabs -->
     <script src="../shared/utils.js"></script>
@@ -662,18 +665,6 @@ function render(): void {
          can be copied out of this file into a learner's own project.
          ========================================================================= -->
     <script>
-    // Scroll to top
-    (function () {
-        const btn = document.getElementById('scrollToTop');
-        if (!btn) return;
-        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => {
-            btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        btn.style.opacity = '0';
-        btn.style.transition = 'opacity 0.3s';
-    })();
-
     // ---------- shared palette ----------
     const SIM_COLORS = {
         bg: '#0d1117',
@@ -822,8 +813,8 @@ function render(): void {
         });
         canvas.addEventListener('click', (e) => {
             if (!pickingGoal) return;
-            const r = canvas.getBoundingClientRect();
-            const t = pickTileFromMouse(e.clientX - r.left, e.clientY - r.top, ox, oy, tW, tH, W, H);
+            const at = canvasPoint(canvas, e);
+            const t = pickTileFromMouse(at.x, at.y, ox, oy, tW, tH, W, H);
             if (t && !blocked[t.y * W + t.x]) {
                 goal = t;
                 reset();
@@ -836,7 +827,7 @@ function render(): void {
             if (!running) return;
             if (!step()) running = false;
             render();
-            if (running) requestAnimationFrame(loop);
+            if (running) nextFrame(canvas, loop);
         }
 
         reset();
@@ -923,8 +914,8 @@ function render(): void {
         }
 
         canvas.addEventListener('click', (e) => {
-            const r = canvas.getBoundingClientRect();
-            const t = pickTileFromMouse(e.clientX - r.left, e.clientY - r.top, ox, oy, tW, tH, W, H);
+            const at = canvasPoint(canvas, e);
+            const t = pickTileFromMouse(at.x, at.y, ox, oy, tW, tH, W, H);
             if (!t) return;
             units.push({ team: placeTeam, x: t.x, y: t.y });
             render();
@@ -1108,7 +1099,7 @@ function render(): void {
             }
 
             render();
-            requestAnimationFrame(frame);
+            nextFrame(canvas, frame);
         }
 
         function render() {
@@ -1142,9 +1133,9 @@ function render(): void {
         }
 
         canvas.addEventListener('click', (e) => {
-            const r = canvas.getBoundingClientRect();
-            const mx = e.clientX - r.left;
-            const my = e.clientY - r.top;
+            const at = canvasPoint(canvas, e);
+            const mx = at.x;
+            const my = at.y;
             if (mx < PANEL_W) {
                 boidGoal = { x: mx, y: my };
             } else {
@@ -1161,7 +1152,7 @@ function render(): void {
             rebuildContinuumFlow();
         });
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     })();
 
     // ============================================================
@@ -1281,9 +1272,9 @@ function render(): void {
             lastT = now;
             step(dt);
             render();
-            requestAnimationFrame(frame);
+            nextFrame(canvas, frame);
         }
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     })();
 
     // ============================================================
@@ -1440,6 +1431,7 @@ function render(): void {
                     slider.type = 'range';
                     slider.min = '0'; slider.max = '2'; slider.step = '0.05';
                     slider.value = matrix[ai][di].toString();
+                    slider.setAttribute('aria-label', `${attacks[ai]} damage against ${armors[di]} armor`);
                     slider.style.width = '100%';
                     slider.style.accentColor = '#4fc3f7';
                     const lbl = document.createElement('span');

@@ -53,21 +53,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🛰️ Expert — Determinism, Lockstep, Rollback, AoI</h1>
         <p class="subtitle">The architectural alternatives — when client-predicts-server-corrects isn't the right shape — plus the spatial filter that keeps bandwidth bounded at scale.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Beyond predict-and-correct</a></li>
@@ -77,7 +77,7 @@
                 <li><a href="#aoi">Area of interest — spatial filtering</a></li>
                 <li><a href="#anti-cheat">Anti-cheat primer</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -133,7 +133,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="determinismCanvas" width="780" height="320"></canvas>
+                <canvas id="determinismCanvas" width="780" height="320" role="img" aria-label="Demo: Determinism — why floats betray you"></canvas>
             </div>
 
             <div class="controls">
@@ -245,7 +245,7 @@ function fsin(angle: number): number {
             </p>
 
             <div class="diagram">
-                <canvas id="lockstepCanvas" width="780" height="280"></canvas>
+                <canvas id="lockstepCanvas" width="780" height="280" role="img" aria-label="Demo: Lockstep — bandwidth = O(players)"></canvas>
             </div>
 
             <div class="controls">
@@ -328,7 +328,7 @@ function fsin(angle: number): number {
             </p>
 
             <div class="diagram">
-                <canvas id="rollbackCanvas" width="780" height="300"></canvas>
+                <canvas id="rollbackCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="300" role="application" aria-label="Demo: Rollback netcode — predict and rewind"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="rbPad">
@@ -394,7 +394,7 @@ function fsin(angle: number): number {
             </p>
 
             <div class="diagram">
-                <canvas id="aoiCanvas" width="780" height="400"></canvas>
+                <canvas id="aoiCanvas" width="780" height="400" role="img" aria-label="Demo: Area of interest — spatial filtering"></canvas>
             </div>
 
             <div class="controls">
@@ -520,10 +520,14 @@ function fsin(angle: number): number {
             </a>
             <p style="margin-top: 20px;"><em>Simulations isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order. Versioned script tags dodge python http.server's
          aggressive cache during iteration (real users unaffected). -->

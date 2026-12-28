@@ -77,21 +77,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏁 Expert — Sim Polish</h1>
         <p class="subtitle">The Pacejka tire curve, weight transfer, race lights, a follow camera, gamepad input, and a polished hot-lap.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What "Sim Polish" Means</a></li>
@@ -103,7 +103,7 @@
                 <li><a href="#gamepad">Gamepad API Input</a></li>
                 <li><a href="#mini-project">Mini-Project: Hot-Lap with Telemetry</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -191,7 +191,7 @@
                 hard clamp for comparison — note how that one has no peak, just a saturation.
             </p>
             <div class="diagram">
-                <canvas id="pacejkaCurveCanvas" width="800" height="380"></canvas>
+                <canvas id="pacejkaCurveCanvas" width="800" height="380" role="img" aria-label="Demo: The Pacejka Tire Curve"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -317,7 +317,7 @@ function applyPacejkaLateral(
                 wheel maximally loaded.
             </p>
             <div class="diagram">
-                <canvas id="weightTransferCanvas" width="800" height="360"></canvas>
+                <canvas id="weightTransferCanvas" width="800" height="360" role="img" aria-label="Demo: Weight Transfer Under Brake &amp; Throttle"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWtThrottle">🚀 Throttle</button>
@@ -415,7 +415,7 @@ function applyPacejkaLateral(
                 demo auto-transitions to FINISHED for the loop.
             </p>
             <div class="diagram">
-                <canvas id="raceStateMachineCanvas" width="800" height="200"></canvas>
+                <canvas id="raceStateMachineCanvas" width="800" height="200" role="img" aria-label="Demo: Race State Machine — Lights, Green, Finish"></canvas>
             </div>
             <div class="state-diagram">
                 <div id="stateNodePre"    class="state-node active">PRE_RACE</div>
@@ -474,7 +474,7 @@ function applyPacejkaLateral(
                 you move quickly — that's the lead.
             </p>
             <div class="diagram">
-                <canvas id="followCameraCanvas" width="800" height="400"></canvas>
+                <canvas id="followCameraCanvas" data-drag width="800" height="400" role="img" aria-label="Demo: Smooth Follow Camera with Lead"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -568,7 +568,7 @@ function readGamepad(deadZone: number = 0.08): PadState {
                 bottom will use the pad if it's connected, falling back to WASD otherwise.
             </p>
             <div class="diagram">
-                <canvas id="gamepadProbeCanvas" width="800" height="240"></canvas>
+                <canvas id="gamepadProbeCanvas" width="800" height="240" role="img" aria-label="Demo: Gamepad API Input"></canvas>
             </div>
             <div id="gamepadProbeCanvasInfo" class="info-display">No gamepad detected yet. Plug one in and press a button.</div>
         </div>
@@ -606,7 +606,7 @@ function readGamepad(deadZone: number = 0.08): PadState {
 
             <h3>The hot-lap</h3>
             <div class="diagram">
-                <canvas id="hotLapCanvas" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="hotLapCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0" role="application" aria-label="Demo: Hot-Lap with Telemetry"></canvas>
             </div>
             <div class="lap-hud">
                 <span class="pill" id="hotState">PRE-RACE</span>
@@ -655,10 +655,14 @@ function readGamepad(deadZone: number = 0.08): PadState {
             </a>
             <p style="margin-top: 20px;"><em>Simulations isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. -->
     <script src="../shared/utils.js"></script>

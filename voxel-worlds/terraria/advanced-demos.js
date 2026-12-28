@@ -6,17 +6,6 @@
 // voxel helpers) per the convention that each <tier>-demos.js stands alone.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + materials.
 // ---------------------------------------------------------------------------
@@ -374,15 +363,15 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
     }
 
     function editAt(e) {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left, e.clientY - r.top, TILE);
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x, at.y, TILE);
         if (drag === 'mine')  world.set(t.x, t.y, 0);
         if (drag === 'place') world.set(t.x, t.y, 3);
         render();
     }
-    canvas.addEventListener('mousedown', (e) => { drag = e.button === 2 ? 'place' : 'mine'; editAt(e); });
-    canvas.addEventListener('mousemove', (e) => { if (drag) editAt(e); });
-    window.addEventListener('mouseup', () => { drag = null; });
+    canvas.addEventListener('pointerdown', (e) => { drag = e.button === 2 ? 'place' : 'mine'; editAt(e); });
+    canvas.addEventListener('pointermove', (e) => { if (drag) editAt(e); });
+    window.addEventListener('pointerup', () => { drag = null; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     document.getElementById('btnPersistSave').addEventListener('click', save);
@@ -496,25 +485,25 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
             replan();
         }
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     function editAt(e) {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left - ox, e.clientY - r.top - oy, TILE);
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x - ox, at.y - oy, TILE);
         if (!world.inBounds(t.x, t.y)) return;
         if (drag === 'mine')  world.set(t.x, t.y, 0);
         if (drag === 'place') world.set(t.x, t.y, 3);
         replan();
     }
-    canvas.addEventListener('mousedown', (e) => { drag = e.button === 2 ? 'place' : 'mine'; editAt(e); });
-    canvas.addEventListener('mousemove', (e) => { if (drag) editAt(e); });
-    window.addEventListener('mouseup', () => { drag = null; });
+    canvas.addEventListener('pointerdown', (e) => { drag = e.button === 2 ? 'place' : 'mine'; editAt(e); });
+    canvas.addEventListener('pointermove', (e) => { if (drag) editAt(e); });
+    window.addEventListener('pointerup', () => { drag = null; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     document.getElementById('btnPathfindReset').addEventListener('click', reset);
 
     reset();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -607,12 +596,12 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
             }
         }
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     slTime.addEventListener('input', () => { t = parseInt(slTime.value, 10) / 1000; });
     render();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -683,7 +672,7 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
         camera.x += dir * 4;
         if (camera.x <= 0 || camera.x >= W * TILE - canvas.width) dir = -dir;
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     btn.addEventListener('click', () => {
@@ -695,7 +684,7 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
     btn.classList.add('active');
 
     render();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -836,7 +825,7 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
             if (isSolid(world.get(ct.x, ct.y))) world.set(ct.x, ct.y, 0);
         }
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     canvas.addEventListener('focus', () => { focused = true; });
@@ -851,15 +840,15 @@ function drawPlayer(ctx, sx, sy, w, h, facing) {
         }
     });
     canvas.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
-    canvas.addEventListener('mousemove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.inside = true;
+    canvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(canvas, e);
+        mouse.x = at.x; mouse.y = at.y; mouse.inside = true;
     });
-    canvas.addEventListener('mouseleave', () => { mouse.inside = false; });
-    canvas.addEventListener('mousedown', () => { canvas.focus(); drag = 'mine'; });
-    window.addEventListener('mouseup', () => { drag = null; });
+    canvas.addEventListener('pointerleave', () => { mouse.inside = false; });
+    canvas.addEventListener('pointerdown', () => { canvas.focus(); drag = 'mine'; });
+    window.addEventListener('pointerup', () => { drag = null; });
     document.getElementById('btnCapstoneReset').addEventListener('click', reset);
 
     reset();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();

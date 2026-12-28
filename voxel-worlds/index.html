@@ -120,16 +120,16 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🧱 Voxel Worlds</h1>
         <p class="subtitle">Two paths into 2D voxel games — Terraria's tile-grid worlds and Noita's cellular-pixel simulations</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
-            <a href="index.html" class="nav-button active">Track Index</a>
+            <a href="index.html" class="nav-button active" aria-current="page">Track Index</a>
             <a href="terraria/index.html" class="nav-button">Terraria →</a>
-        </div>
+        </nav>
 
         <!-- What we're building -->
         <div class="section">
@@ -183,7 +183,7 @@
             <h2>🗺️ Choose a Sub-Track</h2>
             <p>Start with Terraria unless you already know tile-grid fundamentals — Noita assumes you do.</p>
 
-            <div class="roadmap">
+            <div class="roadmap roadmap-unordered">
 
                 <!-- Terraria sub-track card -->
                 <a href="terraria/index.html" class="tier-card active">
@@ -299,26 +299,18 @@
                 <em>coming soon</em> are on the roadmap but not yet written — check back as more land.
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
 
     <script>
-        // Scroll-to-top behavior. Mirrors the script at the bottom of the root index.html
         // so the button behaves identically on every page in the project.
-        const scrollToTopBtn = document.getElementById('scrollToTop');
 
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
 
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
 
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
 
         // Locked tier cards must not navigate. We intercept the click rather than removing
         // the href so the URL is still visible on hover (helpful for sanity-checking paths).

@@ -13,19 +13,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌀 Distortion, Glitch &amp; Vertex FX</h1>
         <p class="subtitle">Bend the image — swirl, lens, kaleidoscope, RGB-shift, VHS, datamosh — and move real geometry in a vertex shader</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="stylization.html" class="nav-button">← Stylization</a>
-            <a href="distortion.html" class="nav-button active">Distortion</a>
+            <a href="distortion.html" class="nav-button active" aria-current="page">Distortion</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#swirl">Swirl / Pinch / Bulge</a></li>
@@ -36,7 +36,7 @@
                 <li><a href="#glitchblock">Datamosh / Block Slice Glitch</a></li>
                 <li><a href="#vertfx">Mini-Project: Vertex FX (Jelly / Wind / Flag)</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 The big idea:</strong> a fragment shader can't move pixels — but it can
@@ -79,7 +79,7 @@
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// resample dscene() at the remapped uv → the image appears to bend.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="swirlGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="swirlGL" width="800" height="450" role="img" aria-label="Demo: Swirl / Pinch / Bulge"></canvas></div>
             <div class="controls">
                 <button id="btnSwSwirl">Swirl</button>
                 <button id="btnSwPinch">Pinch</button>
@@ -105,14 +105,14 @@
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">vec2 c = uv - 0.5;
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">vec2 c = uv - 0.5;
 float r2 = dot(c, c);
 float k = sign * (0.35 + 1.4 * u_param);
 vec2 luv = 0.5 + c * (1.0 + k * r2);   // r² → corners distort most</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// sign = -1 barrel/fisheye, +1 pincushion.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="lensGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="lensGL" width="800" height="450" role="img" aria-label="Demo: Fisheye / Barrel / Pincushion"></canvas></div>
             <div class="controls">
                 <button id="btnLensBarrel">Barrel</button>
                 <button id="btnLensPin">Pincushion</button>
@@ -148,14 +148,14 @@ vec2 luv = 0.5 + c * (1.0 + k * r2);   // r² → corners distort most</code></p
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float wedge = 6.28318 / ${seg}.0;     // ${seg} is a constant → rebuild
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float wedge = 6.28318 / ${seg}.0;     // ${seg} is a constant → rebuild
 a = mod(a, wedge);
 a = abs(a - wedge * 0.5);
 vec2 kuv = 0.5 + vec2(cos(a), sin(a)) * r;</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// a slow u_time term makes the symmetry rotate.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="kaleidoGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="kaleidoGL" width="800" height="450" role="img" aria-label="Demo: Kaleidoscope / Mirror Symmetry"></canvas></div>
             <div class="controls">
                 <button id="btnKal3">3-fold</button>
                 <button id="btnKal6">6-fold</button>
@@ -187,7 +187,7 @@ col.b = dscene(uv - dir * k).b;   // dir = (uv-0.5) radial, or lateral</code></p
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// k = 0.004 + u_param * 0.03 — channel separation amount.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="rgbshiftGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="rgbshiftGL" width="800" height="450" role="img" aria-label="Demo: Chromatic Aberration &amp; RGB-Shift"></canvas></div>
             <div class="controls">
                 <button id="btnRgbCA">Radial CA</button>
                 <button id="btnRgbShift">RGB-shift</button>
@@ -212,14 +212,14 @@ col.b = dscene(uv - dir * k).b;   // dir = (uv-0.5) radial, or lateral</code></p
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float jit = (h11(band + floor(u_time*12.0)) - 0.5) * 0.03 * A;
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float jit = (h11(band + floor(u_time*12.0)) - 0.5) * 0.03 * A;
 float wob = sin(uv.y * 8.0 + u_time * 2.0) * 0.004 * A;
 vec2 suv = uv + vec2(jit + wob, 0.0);
 // + chroma bleed, scanlines, grain</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// A is the severity (normal vs heavy chewed-up tape).</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="vhsGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="vhsGL" width="800" height="450" role="img" aria-label="Demo: VHS / Tape Distortion"></canvas></div>
             <div class="controls">
                 <button id="btnVhsOn">VHS</button>
                 <button id="btnVhsHeavy">Heavy</button>
@@ -243,14 +243,14 @@ vec2 suv = uv + vec2(jit + wob, 0.0);
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float seg = floor(u_time * 3.0);          // keyframes
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float seg = floor(u_time * 3.0);          // keyframes
 float slice = floor(uv.y * 14.0);
 float on = step(thr, fract(h2(vec2(slice, seg)) * 7.0 + u_time));
 g.x += (hs - 0.5) * 0.35 * on;            // slice tear</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// + a coarse block displacement on top, + channel tear.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="glitchBlockGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="glitchBlockGL" width="800" height="450" role="img" aria-label="Demo: Datamosh / Block Slice Glitch"></canvas></div>
             <div class="controls">
                 <button id="btnGbCalm">Glitch</button>
                 <button id="btnGbBurst">Burst</button>
@@ -300,7 +300,7 @@ const toy = makeMeshToy(canvas, buildVert('flag'), FRAG, { info });</code></pre>
 // makeMeshToy returns { stop, setParam, setPaused, rebuild, destroy }.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="vertfxGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="vertfxGL" width="800" height="450" role="img" aria-label="Demo: Vertex FX — Jelly / Wind / Flag"></canvas></div>
             <div class="controls">
                 <button id="btnVfxFlag">Flag</button>
                 <button id="btnVfxJelly">Jelly</button>
@@ -332,9 +332,12 @@ const toy = makeMeshToy(canvas, buildVert('flag'), FRAG, { info });</code></pre>
                 Continue to Advanced →
             </a>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>
@@ -342,17 +345,5 @@ const toy = makeMeshToy(canvas, buildVert('flag'), FRAG, { info });</code></pre>
     <script src="distortion-demos.js"></script>
     <script src="bundles-distortion.js"></script>
     <script src="../shared/export-demo.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

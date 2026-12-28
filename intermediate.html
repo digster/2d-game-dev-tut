@@ -12,19 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎮 Intermediate Game Math</h1>
         <p class="subtitle">Core systems - Physics, collision detection, and visual effects</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Guide</div>
             <ul>
                 <li><a href="#lerp">Linear Interpolation (Lerp)</a></li>
@@ -41,7 +41,7 @@
                 <li><a href="#particles">Particle Systems</a></li>
                 <li><a href="#advanced-particles">Advanced Particle Effects</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- LINEAR INTERPOLATION -->
         <div id="lerp" class="section">
@@ -62,7 +62,7 @@
                 </ul>
             </div>
 
-            <details data-demo-id="lerp" data-deps="vector2d,clearCanvas,drawGrid">
+            <details data-demo-id="lerp">
                 <summary>📝 Click to see: Lerp Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -129,7 +129,7 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
 
             <h3>Interactive Demo: Lerp in Action</h3>
             <div class="diagram">
-                <canvas id="lerpDemo" width="800" height="400"></canvas>
+                <canvas id="lerpDemo" width="800" height="400" role="img" aria-label="Demo: Lerp in Action"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSlowLerp">Slow (t=0.02)</button>
@@ -140,7 +140,7 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
             <div id="lerpInfo" class="info-display">Click anywhere to set a new target</div>
 
             <div class="key-point">
-                <strong>💡 Pro Tip:</strong> Smaller t values (0.01-0.05) create slower, smoother movement. Larger values (0.2-0.5) are snappier. Never use t >= 1 in lerp - it can cause overshooting!
+                <strong>💡 Pro Tip:</strong> Smaller t values (0.01-0.05) create slower, smoother movement. Larger values (0.2-0.5) are snappier. At t = 1 you jump straight to the target, and above 1 you overshoot it. <br><strong>⏱️ Frame rate:</strong> calling <code>lerp(target, 0.1)</code> every frame moves faster on a 144 Hz screen than on a 60 Hz one. For the same feel everywhere, use <code>t = 1 - Math.pow(0.9, dt * 60)</code>, where <code>dt</code> is seconds since the last frame.
             </div>
         </div>
 
@@ -163,7 +163,7 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
                 </div>
             </div>
 
-            <details data-demo-id="physics" data-deps="vector2d,clearCanvas,randomFloat,clamp,drawVector">
+            <details data-demo-id="physics">
                 <summary>📝 Click to see: Physics Entity Class</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -182,6 +182,12 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
         // F = ma, so a = F/m
         const f = force.copy().divide(this.mass);
         this.acceleration.add(f);
+    }
+
+    applyGravity(gravity) {
+        // Weight = mass × gravity. applyForce() then divides by mass again,
+        // so heavy and light objects fall at the same rate.
+        this.applyForce(gravity.copy().multiply(this.mass));
     }
 
     update() {
@@ -214,6 +220,12 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
         this.acceleration.add(f);
     }
 
+    applyGravity(gravity: Vector2D): void {
+        // Weight = mass × gravity. applyForce() then divides by mass again,
+        // so heavy and light objects fall at the same rate.
+        this.applyForce(gravity.copy().multiply(this.mass));
+    }
+
     update(): void {
         // Update velocity based on acceleration
         this.velocity.add(this.acceleration);
@@ -234,21 +246,21 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
                             <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                             <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                         </div>
-                        <pre class="code-pane active" data-lang="js"><code class="language-javascript">const gravity = new Vector2D(0, 0.5);  // Downward force
+                        <pre class="code-pane active" data-lang="js"><code class="language-javascript">const gravity = new Vector2D(0, 0.5);  // Downward acceleration
 
 function gameLoop() {
     entities.forEach(entity => {
-        entity.applyForce(gravity);
+        entity.applyGravity(gravity);
         entity.update();
     });
 }</code></pre>
                         <pre class="code-pane" data-lang="ts"><code class="language-typescript">declare const entities: PhysicsEntity[];
 
-const gravity: Vector2D = new Vector2D(0, 0.5);  // Downward force
+const gravity: Vector2D = new Vector2D(0, 0.5);  // Downward acceleration
 
 function gameLoop(): void {
     entities.forEach(entity => {
-        entity.applyForce(gravity);
+        entity.applyGravity(gravity);
         entity.update();
     });
 }</code></pre>
@@ -276,6 +288,12 @@ class Ball {
         // F = ma, so a = F/m
         const f = force.copy().divide(this.mass);
         this.acceleration.add(f);
+    }
+
+    applyGravity(gravity) {
+        // Weight = mass × gravity. applyForce() then divides by mass again,
+        // so heavy and light objects fall at the same rate.
+        this.applyForce(gravity.copy().multiply(this.mass));
     }
 
     update() {
@@ -342,10 +360,10 @@ document.getElementById('btnResetPhysics').addEventListener('click', () => {
 
 // Click to apply force to nearby balls
 canvas.addEventListener('click', (e) => {
-    const rect = canvas.getBoundingClientRect();
+    const at = canvasPoint(canvas, e);
     const clickPos = new Vector2D(
-        e.clientX - rect.left,
-        e.clientY - rect.top
+        at.x,
+        at.y
     );
 
     balls.forEach(ball => {
@@ -364,7 +382,7 @@ function animate() {
     clearCanvas(ctx, canvas.width, canvas.height);
 
     balls.forEach(ball => {
-        if (gravityEnabled) ball.applyForce(gravity);
+        if (gravityEnabled) ball.applyGravity(gravity);
         if (windEnabled) ball.applyForce(wind);
         ball.update();
         ball.draw(ctx);
@@ -383,7 +401,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Physics Simulation</h3>
             <div class="diagram">
-                <canvas id="physicsDemo" width="800" height="500"></canvas>
+                <canvas id="physicsDemo" width="800" height="500" role="img" aria-label="Demo: Physics Simulation"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddBall">Add Ball</button>
@@ -413,7 +431,7 @@ animate();</code></pre>
                 </div>
             </div>
 
-            <details data-demo-id="spaceship" data-deps="vector2d,clearCanvas,randomFloat,clamp,drawVector">
+            <details data-demo-id="spaceship">
                 <summary>📝 Click to see: Spaceship Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -769,16 +787,16 @@ window.addEventListener('keyup', (e) => keys[e.key.toLowerCase()] = false);
 
 // Button controls (mousedown/mouseup for continuous thrust)
 document.getElementById('btnSpaceshipThrust')
-    .addEventListener('mousedown', () => keys['w'] = true);
+    .addEventListener('pointerdown', () => keys['w'] = true);
 document.getElementById('btnSpaceshipThrust')
-    .addEventListener('mouseup', () => keys['w'] = false);
+    .addEventListener('pointerup', () => keys['w'] = false);
 // ... similar for left/right buttons
 
 // Click canvas to add gravity well
 canvas.addEventListener('click', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    const x = at.x;
+    const y = at.y;
     gravityWells.push(new GravityWell(x, y, 120));
 });
 
@@ -815,7 +833,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Spaceship with Gravity Wells</h3>
             <div class="diagram">
-                <canvas id="spaceshipDemo" width="800" height="600"></canvas>
+                <canvas id="spaceshipDemo" width="800" height="600" role="img" aria-label="Demo: Spaceship with Gravity Wells"></canvas>
             </div>
             <div class="controls">
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 600px; margin: 0 auto;">
@@ -861,7 +879,7 @@ animate();</code></pre>
                 <p><strong>Hooke's Law:</strong> Force = -stiffness × displacement</p>
             </div>
 
-            <details data-demo-id="spring" data-deps="vector2d,clearCanvas,randomFloat,clamp">
+            <details data-demo-id="spring">
                 <summary>📝 Click to see: Spring Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1027,14 +1045,14 @@ let projectiles = [];
 let isDragging = false;
 let dragPos = anchorPos.copy();
 
-canvas.addEventListener('mousedown', (e) => {
+canvas.addEventListener('pointerdown', (e) => {
     const mousePos = getMousePos(e);
     if (mousePos.distance(anchorPos) < 100) {
         isDragging = true;
     }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (isDragging) {
         dragPos = getMousePos(e);
 
@@ -1049,7 +1067,7 @@ canvas.addEventListener('mousemove', (e) => {
     }
 });
 
-canvas.addEventListener('mouseup', () => {
+canvas.addEventListener('pointerup', () => {
     if (isDragging) {
         // Hooke's Law: F = -kx
         const displacement = anchorPos.subtract(dragPos);
@@ -1094,7 +1112,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Spring Launcher</h3>
             <div class="diagram">
-                <canvas id="springDemo" width="800" height="500"></canvas>
+                <canvas id="springDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Spring Launcher"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTightSpring">Strong Spring (k=0.2)</button>
@@ -1158,7 +1176,7 @@ animate();</code></pre>
                 </table>
             </div>
 
-            <details data-demo-id="verlet" data-deps="vector2d,clearCanvas,drawGrid,randomFloat">
+            <details data-demo-id="verlet">
                 <summary>📝 Click to see: Verlet Point Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1289,6 +1307,7 @@ class VerletPoint {
         // Calculate current distance between points
         const diff = this.p2.position.copy().subtract(this.p1.position);
         const currentDistance = diff.length();
+        if (currentDistance === 0) return;  // same spot: no direction to push in
 
         // Calculate how much to correct
         const correction = (currentDistance - this.length) / currentDistance;
@@ -1301,7 +1320,8 @@ class VerletPoint {
         }
 
         if (!this.p2.pinned) {
-            this.p2.position.subtract(correctionVector);
+            // subtract() returns a new vector, so add the opposite instead
+            this.p2.position.add(correctionVector.copy().multiply(-1));
         }
     }
 }</code></pre>
@@ -1321,6 +1341,7 @@ class VerletPoint {
         // Calculate current distance between points
         const diff = this.p2.position.copy().subtract(this.p1.position);
         const currentDistance = diff.length();
+        if (currentDistance === 0) return;  // same spot: no direction to push in
 
         // Calculate how much to correct
         const correction = (currentDistance - this.length) / currentDistance;
@@ -1333,7 +1354,8 @@ class VerletPoint {
         }
 
         if (!this.p2.pinned) {
-            this.p2.position.subtract(correctionVector);
+            // subtract() returns a new vector, so add the opposite instead
+            this.p2.position.add(correctionVector.copy().multiply(-1));
         }
     }
 }</code></pre>
@@ -1503,7 +1525,7 @@ function gameLoop() {
 }
 
 // Make the rope interactive!
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     const mousePos = new Vector2D(e.offsetX, e.offsetY);
 
     // Find closest point and apply force
@@ -1532,7 +1554,7 @@ function gameLoop(): void {
 }
 
 // Make the rope interactive!
-canvas.addEventListener('mousemove', (e: MouseEvent) => {
+canvas.addEventListener('pointermove', (e: MouseEvent) => {
     const mousePos = new Vector2D(e.offsetX, e.offsetY);
 
     // Find closest point and apply force
@@ -1729,7 +1751,7 @@ let cutMode = false;
 let draggedPoint = null;
 
 // Mouse dragging
-canvas.addEventListener('mousedown', (e) => {
+canvas.addEventListener('pointerdown', (e) => {
     const mousePos = getMousePos(e);
     if (cutMode) {
         // Find and cut nearby constraints
@@ -1743,7 +1765,7 @@ canvas.addEventListener('mousedown', (e) => {
     }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (draggedPoint) {
         const mousePos = getMousePos(e);
         draggedPoint.position = mousePos.copy();
@@ -1770,7 +1792,7 @@ animate();</code></pre>
                 Experiment with ropes, cloth, and ragdolls! Drag points, enable wind, and try cut mode to see how constraints work.
             </p>
             <div class="diagram">
-                <canvas id="verletDemo" width="800" height="500"></canvas>
+                <canvas id="verletDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Verlet Physics Playground"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddRope">Add Rope</button>
@@ -1844,7 +1866,7 @@ animate();</code></pre>
                 </div>
             </div>
 
-            <details data-demo-id="procedural" data-deps="vector2d,clearCanvas,drawGrid,randomFloat">
+            <details data-demo-id="procedural">
                 <summary>📝 Click to see: Procedural Animation Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2176,7 +2198,7 @@ animate();</code></pre>
             <h3>Interactive Demo: Bringing Math to Life</h3>
             <p>Combine everything! Use curves for paths, noise for variation, and easing for natural motion. This creates dynamic, procedural animations that feel alive and unique every time.</p>
             <div class="diagram">
-                <canvas id="proceduralDemo" width="800" height="500"></canvas>
+                <canvas id="proceduralDemo" width="800" height="500" role="img" aria-label="Demo: Bringing Math to Life"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddButterfly">🦋 Add Butterfly</button>
@@ -2228,7 +2250,7 @@ animate();</code></pre>
                 <p><strong>3. Interference:</strong> Multiple waves combining (ocean waves, force fields)</p>
             </div>
 
-            <details data-demo-id="wave" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="wave">
                 <summary>📝 Click to see: Wave Simulation Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2492,7 +2514,7 @@ class WaveField {
             <h3>Interactive Demo: Wave Playground</h3>
             <p>Experiment with different wave types! Click to create disturbances in the physical simulation, or watch mathematical waves travel and interfere.</p>
             <div class="diagram">
-                <canvas id="waveDemo" width="800" height="500"></canvas>
+                <canvas id="waveDemo" width="800" height="500" role="img" aria-label="Demo: Wave Playground"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPhysicalWave">💧 Physical Wave</button>
@@ -2523,7 +2545,7 @@ class WaveField {
                 </ul>
             </div>
 
-            <details data-demo-id="friction" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="friction">
                 <summary>📝 Click to see: Friction Implementations</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2692,7 +2714,7 @@ function update(player: MovablePlayer, currentSurface: SurfaceName): void {
 
             <h3>Interactive Demo: Friction Comparison</h3>
             <div class="diagram">
-                <canvas id="frictionDemo" width="800" height="400"></canvas>
+                <canvas id="frictionDemo" width="800" height="400" role="img" aria-label="Demo: Friction Comparison"></canvas>
             </div>
             <div class="controls">
                 <button id="btnNoFriction">No Friction</button>
@@ -2717,7 +2739,7 @@ function update(player: MovablePlayer, currentSurface: SurfaceName): void {
                 </ul>
             </div>
 
-            <details data-demo-id="collision" data-deps="vector2d,clearCanvas,randomFloat,clamp">
+            <details data-demo-id="collision">
                 <summary>📝 Click to see: Collision Detection Functions</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2787,7 +2809,7 @@ function circleVsRect(
 
             <h3>Interactive Demo: Collision Detection</h3>
             <div class="diagram">
-                <canvas id="collisionDemo" width="800" height="500"></canvas>
+                <canvas id="collisionDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Collision Detection"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddCircle">Add Circle</button>
@@ -2823,7 +2845,7 @@ function circleVsRect(
                 </ul>
             </div>
 
-            <details data-demo-id="reflection" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="reflection">
                 <summary>📝 Click to see: Reflection Implementations</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2887,7 +2909,8 @@ function bounceCircles(a, b, elasticity = 0.9) {
     const impulse = (2 * speed) / (a.mass + b.mass);
 
     // Apply impulse to both objects
-    a.velocity.subtract(normal.copy().multiply(impulse * b.mass * elasticity));
+    // (add the opposite: subtract() would return a new vector and leave a unchanged)
+    a.velocity.add(normal.copy().multiply(-impulse * b.mass * elasticity));
     b.velocity.add(normal.copy().multiply(impulse * a.mass * elasticity));
 
     // Separate objects to prevent overlap
@@ -2895,7 +2918,7 @@ function bounceCircles(a, b, elasticity = 0.9) {
     if (overlap > 0) {
         const separation = normal.copy().multiply(overlap / 2);
         a.position.add(separation);
-        b.position.subtract(separation);
+        b.position.add(separation.multiply(-1));
     }
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">interface Bounds { left: number; right: number; top: number; bottom: number }
@@ -2963,7 +2986,8 @@ function bounceCircles(a: CircleBody, b: CircleBody, elasticity: number = 0.9): 
     const impulse = (2 * speed) / (a.mass + b.mass);
 
     // Apply impulse to both objects
-    a.velocity.subtract(normal.copy().multiply(impulse * b.mass * elasticity));
+    // (add the opposite: subtract() would return a new vector and leave a unchanged)
+    a.velocity.add(normal.copy().multiply(-impulse * b.mass * elasticity));
     b.velocity.add(normal.copy().multiply(impulse * a.mass * elasticity));
 
     // Separate objects to prevent overlap
@@ -2971,7 +2995,7 @@ function bounceCircles(a: CircleBody, b: CircleBody, elasticity: number = 0.9): 
     if (overlap > 0) {
         const separation = normal.copy().multiply(overlap / 2);
         a.position.add(separation);
-        b.position.subtract(separation);
+        b.position.add(separation.multiply(-1));
     }
 }</code></pre>
                 </div>
@@ -3045,7 +3069,7 @@ class Ball {
 
             <h3>Interactive Demo: Bouncing Physics</h3>
             <div class="diagram">
-                <canvas id="reflectionDemo" width="800" height="500"></canvas>
+                <canvas id="reflectionDemo" width="800" height="500" role="img" aria-label="Demo: Bouncing Physics"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPerfectBounce">Perfect Bounce (1.0)</button>
@@ -3056,7 +3080,7 @@ class Ball {
             <div id="reflectionInfo" class="info-display">Click to add bouncing balls</div>
 
             <div class="key-point">
-                <strong>💡 Bounciness Values:</strong> 1.0 = perfect elastic collision (no energy loss), 0.5 = loses half the energy, 0.0 = no bounce (sticks to surface). Real materials: rubber ≈ 0.8, wood ≈ 0.5, clay ≈ 0.1
+                <strong>💡 Bounciness Values:</strong> 1.0 = perfect elastic collision (no energy loss), 0.5 = keeps half the <em>speed</em> (only a quarter of the energy, because energy grows with speed squared), 0.0 = no bounce (sticks to surface). Real materials: rubber ≈ 0.8, wood ≈ 0.5, clay ≈ 0.1
             </div>
         </div>
 
@@ -3076,7 +3100,7 @@ class Ball {
                 </ul>
             </div>
 
-            <details data-demo-id="raycasting" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="raycasting">
                 <summary>📝 Click to see: Ray Class</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3097,7 +3121,12 @@ class Ball {
         const c = oc.dot(oc) - radius * radius;
 
         const discriminant = b * b - 4 * a * c;
-        return discriminant >= 0;
+        if (discriminant < 0) return false;  // The line misses the circle
+
+        // Distance along the ray to the far side of the circle.
+        // Negative means the whole circle is behind the ray's origin.
+        const farHit = (-b + Math.sqrt(discriminant)) / (2 * a);
+        return farHit >= 0;
     }
 
     // Get point along ray at distance t
@@ -3125,7 +3154,12 @@ class Ball {
         const c = oc.dot(oc) - radius * radius;
 
         const discriminant = b * b - 4 * a * c;
-        return discriminant >= 0;
+        if (discriminant < 0) return false;  // The line misses the circle
+
+        // Distance along the ray to the far side of the circle.
+        // Negative means the whole circle is behind the ray's origin.
+        const farHit = (-b + Math.sqrt(discriminant)) / (2 * a);
+        return farHit >= 0;
     }
 
     // Get point along ray at distance t
@@ -3141,7 +3175,7 @@ class Ball {
 
             <h3>Interactive Demo: Raycasting</h3>
             <div class="diagram">
-                <canvas id="raycastDemo" width="800" height="500"></canvas>
+                <canvas id="raycastDemo" width="800" height="500" role="img" aria-label="Demo: Raycasting"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddObstacle">Add Obstacle</button>
@@ -3166,7 +3200,7 @@ class Ball {
                 </ul>
             </div>
 
-            <details data-demo-id="particles" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="particles">
                 <summary>📝 Click to see: Particle System</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3277,7 +3311,7 @@ class ParticleSystem {
 
             <h3>Interactive Demo: Particle Effects</h3>
             <div class="diagram">
-                <canvas id="particleDemo" width="800" height="500"></canvas>
+                <canvas id="particleDemo" width="800" height="500" role="img" aria-label="Demo: Particle Effects"></canvas>
             </div>
             <div class="controls">
                 <button id="btnExplosion">Explosion</button>
@@ -3305,7 +3339,7 @@ class ParticleSystem {
 
             <h3>Effect Types</h3>
 
-            <details data-demo-id="advancedParticles" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="advancedParticles">
                 <summary>📝 Effect 1: Fire & Flames</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3317,12 +3351,12 @@ class ParticleSystem {
         super(x, y);
 
         // Fire rises and spreads
-        this.velocity.y = -random(1, 3);  // Upward
-        this.velocity.x = random(-0.5, 0.5);  // Slight spread
+        this.velocity.y = -randomFloat(1, 3);  // Upward
+        this.velocity.x = randomFloat(-0.5, 0.5);  // Slight spread
 
-        this.size = random(4, 12);
+        this.size = randomFloat(4, 12);
         this.life = 1.0;
-        this.decay = random(0.02, 0.04);
+        this.decay = randomFloat(0.02, 0.04);
 
         // Color transitions: yellow → orange → red → transparent
         this.colors = [
@@ -3361,7 +3395,7 @@ class ParticleSystem {
     }
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">interface RGB { r: number; g: number; b: number }
-declare function random(min: number, max: number): number;
+declare function randomFloat(min: number, max: number): number;
 
 class FireParticle extends Particle {
     colors: RGB[];
@@ -3370,12 +3404,12 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Fire rises and spreads
-        this.velocity.y = -random(1, 3);  // Upward
-        this.velocity.x = random(-0.5, 0.5);  // Slight spread
+        this.velocity.y = -randomFloat(1, 3);  // Upward
+        this.velocity.x = randomFloat(-0.5, 0.5);  // Slight spread
 
-        this.size = random(4, 12);
+        this.size = randomFloat(4, 12);
         this.life = 1.0;
-        this.decay = random(0.02, 0.04);
+        this.decay = randomFloat(0.02, 0.04);
 
         // Color transitions: yellow → orange → red → transparent
         this.colors = [
@@ -3428,16 +3462,16 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Smoke drifts slowly upward
-        this.velocity.y = -random(0.3, 0.8);
-        this.velocity.x = random(-0.3, 0.3);
+        this.velocity.y = -randomFloat(0.3, 0.8);
+        this.velocity.x = randomFloat(-0.3, 0.3);
 
-        this.size = random(8, 20);
+        this.size = randomFloat(8, 20);
         this.life = 1.0;
-        this.decay = random(0.005, 0.015);  // Lasts longer
+        this.decay = randomFloat(0.005, 0.015);  // Lasts longer
 
         // Swirl effect
-        this.angle = random(0, Math.PI * 2);
-        this.swirl = random(-0.02, 0.02);
+        this.angle = randomFloat(0, Math.PI * 2);
+        this.swirl = randomFloat(-0.02, 0.02);
     }
 
     update() {
@@ -3475,16 +3509,16 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Smoke drifts slowly upward
-        this.velocity.y = -random(0.3, 0.8);
-        this.velocity.x = random(-0.3, 0.3);
+        this.velocity.y = -randomFloat(0.3, 0.8);
+        this.velocity.x = randomFloat(-0.3, 0.3);
 
-        this.size = random(8, 20);
+        this.size = randomFloat(8, 20);
         this.life = 1.0;
-        this.decay = random(0.005, 0.015);  // Lasts longer
+        this.decay = randomFloat(0.005, 0.015);  // Lasts longer
 
         // Swirl effect
-        this.angle = random(0, Math.PI * 2);
-        this.swirl = random(-0.02, 0.02);
+        this.angle = randomFloat(0, Math.PI * 2);
+        this.swirl = randomFloat(-0.02, 0.02);
     }
 
     update(): boolean {
@@ -3529,17 +3563,17 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Sparkles burst outward
-        const angle = random(0, Math.PI * 2);
-        const speed = random(2, 5);
+        const angle = randomFloat(0, Math.PI * 2);
+        const speed = randomFloat(2, 5);
         this.velocity.x = Math.cos(angle) * speed;
         this.velocity.y = Math.sin(angle) * speed;
 
-        this.size = random(2, 6);
+        this.size = randomFloat(2, 6);
         this.life = 1.0;
-        this.decay = random(0.03, 0.06);
+        this.decay = randomFloat(0.03, 0.06);
 
         // Random bright color
-        this.hue = random(0, 360);
+        this.hue = randomFloat(0, 360);
 
         // Twinkle effect
         this.twinkle = 0;
@@ -3589,17 +3623,17 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Sparkles burst outward
-        const angle = random(0, Math.PI * 2);
-        const speed = random(2, 5);
+        const angle = randomFloat(0, Math.PI * 2);
+        const speed = randomFloat(2, 5);
         this.velocity.x = Math.cos(angle) * speed;
         this.velocity.y = Math.sin(angle) * speed;
 
-        this.size = random(2, 6);
+        this.size = randomFloat(2, 6);
         this.life = 1.0;
-        this.decay = random(0.03, 0.06);
+        this.decay = randomFloat(0.03, 0.06);
 
         // Random bright color
-        this.hue = random(0, 360);
+        this.hue = randomFloat(0, 360);
     }
 
     update(): boolean {
@@ -3652,10 +3686,10 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Rain falls down with slight wind
-        this.velocity.y = random(5, 10);
-        this.velocity.x = random(-1, 1);  // Wind effect
+        this.velocity.y = randomFloat(5, 10);
+        this.velocity.x = randomFloat(-1, 1);  // Wind effect
 
-        this.length = random(10, 20);
+        this.length = randomFloat(10, 20);
         this.life = 1.0;
         this.decay = 0;  // Doesn't fade until hitting ground
     }
@@ -3690,8 +3724,8 @@ class FireParticle extends Particle {
     createSplash() {
         // Create small splash particles (handled by particle system)
         for (let i = 0; i < 5; i++) {
-            const angle = random(-Math.PI, 0);  // Upward hemisphere
-            const speed = random(1, 3);
+            const angle = randomFloat(-Math.PI, 0);  // Upward hemisphere
+            const speed = randomFloat(1, 3);
             // Emit splash particles...
         }
     }
@@ -3703,10 +3737,10 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Rain falls down with slight wind
-        this.velocity.y = random(5, 10);
-        this.velocity.x = random(-1, 1);  // Wind effect
+        this.velocity.y = randomFloat(5, 10);
+        this.velocity.x = randomFloat(-1, 1);  // Wind effect
 
-        this.length = random(10, 20);
+        this.length = randomFloat(10, 20);
         this.life = 1.0;
         this.decay = 0;  // Doesn't fade until hitting ground
     }
@@ -3741,8 +3775,8 @@ class FireParticle extends Particle {
     createSplash(): void {
         // Create small splash particles (handled by particle system)
         for (let i = 0; i &lt; 5; i++) {
-            const angle = random(-Math.PI, 0);  // Upward hemisphere
-            const speed = random(1, 3);
+            const angle = randomFloat(-Math.PI, 0);  // Upward hemisphere
+            const speed = randomFloat(1, 3);
             // Emit splash particles...
         }
     }
@@ -3752,7 +3786,7 @@ class FireParticle extends Particle {
 
             <h3>Interactive Demo: Particle Effect Showcase</h3>
             <div class="diagram">
-                <canvas id="advancedParticlesDemo" width="800" height="500"></canvas>
+                <canvas id="advancedParticlesDemo" width="800" height="500" role="img" aria-label="Demo: Particle Effect Showcase"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFire">🔥 Fire</button>
@@ -3782,18 +3816,19 @@ class FireParticle extends Particle {
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities -->
     <script src="shared/utils.js"></script>
 
     <!-- Export Demo Feature -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <script src="bundles-intermediate.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 

@@ -32,18 +32,6 @@
 // shared vector before mutating it.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // INLINE COLLISION ROUTINES (this tier's lesson; promoted to engine/ later)
 // =============================================================================
@@ -240,7 +228,7 @@ function pzLaunchBall(ball, vel) {
             + ` · ${ball.vel.y > 5 ? 'accelerating ↓' : 'released'} · fixed 60 Hz`;
     }
 
-    pzLoop(update, render, { step: 1 / 60 }).start();
+    pzLoop(update, render, { canvas, step: 1 / 60 }).start();
 })();
 
 // =============================================================================
@@ -297,7 +285,7 @@ function pzLaunchBall(ball, vel) {
             : `${world.bodies.length} ball(s) · restitution e = ${(+eEl.value).toFixed(2)} (1 = forever, 0 = dead)`;
     }
 
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -376,7 +364,7 @@ function pzLaunchBall(ball, vel) {
         ctx.beginPath(); ctx.arc(anchor.x, anchor.y, 4, 0, Math.PI * 2); ctx.fill();
     }
 
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -457,7 +445,7 @@ function pzLaunchBall(ball, vel) {
         ctx.beginPath(); ctx.arc(anchor.x, anchor.y, 4, 0, Math.PI * 2); ctx.fill();
     }
 
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -534,7 +522,7 @@ function pzLaunchBall(ball, vel) {
         hud.textContent = `${moving} ball(s) moving · total KE ≈ ${(ke / 1000).toFixed(1)}k · drag the cyan cue to break`;
     }
 
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -641,5 +629,5 @@ function pzLaunchBall(ball, vel) {
         else hud.textContent = `${down}/${pins.length} pins down · ${shots} shot(s) left · drag the ball to aim`;
     }
 
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();

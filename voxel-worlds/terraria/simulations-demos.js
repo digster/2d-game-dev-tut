@@ -7,17 +7,6 @@
 // Self-contained per the convention that each <tier>-demos.js stands alone.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + materials.
 // ---------------------------------------------------------------------------
@@ -418,7 +407,7 @@ function surfaceHeight(wx, seed, baseY, amp) {
 
     function loop() {
         if (running && frontier.length) step();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     document.getElementById('btnSimLightStep').addEventListener('click', () => { if (!running) step(); });
@@ -430,7 +419,7 @@ function surfaceHeight(wx, seed, baseY, amp) {
 
     buildCave();
     resetFlood();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -523,11 +512,11 @@ function surfaceHeight(wx, seed, baseY, amp) {
     function loop() {
         if (running) { stepWater(); }
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
     function pour(e) {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left, e.clientY - r.top, TILE);
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x, at.y, TILE);
         for (let dy = 0; dy < 2; dy++)
             for (let dx = 0; dx < 2; dx++)
                 if (world.get(t.x + dx, t.y + dy) === 0) world.set(t.x + dx, t.y + dy, 7);
@@ -537,9 +526,9 @@ function surfaceHeight(wx, seed, baseY, amp) {
         document.getElementById('btnSimFlowRun').textContent = 'Run';
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; pour(e); });
-    canvas.addEventListener('mousemove', (e) => { if (drawing) pour(e); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; pour(e); });
+    canvas.addEventListener('pointermove', (e) => { if (drawing) pour(e); });
+    window.addEventListener('pointerup', () => { drawing = false; });
     document.getElementById('btnSimFlowStep').addEventListener('click', () => { if (!running) stepWater(); });
     document.getElementById('btnSimFlowRun').addEventListener('click', () => {
         running = !running;
@@ -548,7 +537,7 @@ function surfaceHeight(wx, seed, baseY, amp) {
     document.getElementById('btnSimFlowReset').addEventListener('click', reset);
 
     reset();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================

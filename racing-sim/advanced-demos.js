@@ -29,17 +29,6 @@
 // source readable as one consistent track.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette — Advanced gets two more entries (track tarmac/border) for the
 // race demo's surface look. Otherwise identical to Intermediate.
@@ -350,7 +339,7 @@ function attachKeyInputs(canvas) {
     };
     window.addEventListener('keydown', (e) => onKey(e, true));
     window.addEventListener('keyup',   (e) => onKey(e, false));
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
     return () => {
         let throttle = 0;
         if (state.up   && !state.down) throttle = +1;
@@ -362,7 +351,7 @@ function attachKeyInputs(canvas) {
     };
 }
 
-function startFrameLoop(stepFn) {
+function startFrameLoop(canvas, stepFn) {
     let last = performance.now();
     let running = true;
     function frame(now) {
@@ -371,9 +360,9 @@ function startFrameLoop(stepFn) {
         const dt = Math.min(rawDt, MAX_DT);
         last = now;
         stepFn(dt);
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);     // sleeps while the canvas is off-screen
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
     return { stop: () => { running = false; } };
 }
 
@@ -466,15 +455,15 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
         return null;
     }
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        dragging = pickHandle(e.clientX - r.left, e.clientY - r.top);
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        dragging = pickHandle(at.x, at.y);
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const r = canvas.getBoundingClientRect();
-        const mx = clamp(e.clientX - r.left,  20, canvas.width - 20);
-        const my = clamp(e.clientY - r.top,   20, canvas.height - 20);
+        const at = canvasPoint(canvas, e);
+        const mx = clamp(at.x,  20, canvas.width - 20);
+        const my = clamp(at.y,   20, canvas.height - 20);
         const target = segments[dragging.segIdx][dragging.pointKey];
         const dx = mx - target.x, dy = my - target.y;
         target.x = mx; target.y = my;
@@ -486,8 +475,8 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
         }
         render();
     });
-    canvas.addEventListener('mouseup',   () => { dragging = null; });
-    canvas.addEventListener('mouseleave',() => { dragging = null; });
+    canvas.addEventListener('pointerup',   () => { dragging = null; });
+    canvas.addEventListener('pointerleave',() => { dragging = null; });
 
     function render() {
         ctx.fillStyle = RACING_COLORS.asphalt;
@@ -626,9 +615,9 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
     let aimTip = { x: start.x + 160, y: start.y - 90 };
     let launched = false;
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left, my = e.clientY - r.top;
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        const mx = at.x, my = at.y;
         // Begin aiming if click is near the puck (or anywhere when stopped).
         if (Math.hypot(mx - puck.position.x, my - puck.position.y) < 40 || puck.velocity.length() < 1) {
             aiming = true;
@@ -636,13 +625,13 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
             aimTip.x = mx; aimTip.y = my;
         }
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!aiming) return;
-        const r = canvas.getBoundingClientRect();
-        aimTip.x = clamp(e.clientX - r.left, 20, canvas.width - 20);
-        aimTip.y = clamp(e.clientY - r.top,  20, canvas.height - 20);
+        const at = canvasPoint(canvas, e);
+        aimTip.x = clamp(at.x, 20, canvas.width - 20);
+        aimTip.y = clamp(at.y,  20, canvas.height - 20);
     });
-    canvas.addEventListener('mouseup',   () => {
+    canvas.addEventListener('pointerup',   () => {
         if (!aiming) return;
         aiming = false;
         // Launch — velocity in the direction from puck to aimTip, magnitude
@@ -659,7 +648,7 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
         lastImpact = null;
         lastReflectedDir = null;
     });
-    canvas.addEventListener('mouseleave', () => { aiming = false; });
+    canvas.addEventListener('pointerleave', () => { aiming = false; });
 
     function step(dt) {
         if (!launched) return;
@@ -767,7 +756,7 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
         ctx.fillText('orange = reflected velocity direction', 14, canvas.height - 14);
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 
     document.getElementById('btnWallReset')?.addEventListener('click', () => {
         puck.position.x = start.x; puck.position.y = start.y;
@@ -905,7 +894,7 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
     }
 
     let lastAutoTick = 0;
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         if (autoRunning) {
             lastAutoTick += dt;
             if (lastAutoTick > 0.06) {
@@ -942,19 +931,19 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
     let target = { x: 600, y: 220 };
     let draggingTarget = false;
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left, my = e.clientY - r.top;
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        const mx = at.x, my = at.y;
         if (Math.hypot(mx - target.x, my - target.y) < 24) draggingTarget = true;
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!draggingTarget) return;
-        const r = canvas.getBoundingClientRect();
-        target.x = clamp(e.clientX - r.left, 20, canvas.width - 20);
-        target.y = clamp(e.clientY - r.top,  20, canvas.height - 20);
+        const at = canvasPoint(canvas, e);
+        target.x = clamp(at.x, 20, canvas.width - 20);
+        target.y = clamp(at.y,  20, canvas.height - 20);
     });
-    canvas.addEventListener('mouseup',   () => { draggingTarget = false; });
-    canvas.addEventListener('mouseleave',() => { draggingTarget = false; });
+    canvas.addEventListener('pointerup',   () => { draggingTarget = false; });
+    canvas.addEventListener('pointerleave',() => { draggingTarget = false; });
 
     function step(dt) {
         const desired = Math.atan2(target.y - car.position.y, target.x - car.position.x);
@@ -1017,7 +1006,7 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
         ctx.fillText('Drag the cyan target. The red car seeks it using shortest-angle steering.', 14, canvas.height - 14);
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 
     document.getElementById('btnSeekReset')?.addEventListener('click', () => {
         car.reset(180, canvas.height / 2, 0);
@@ -1197,7 +1186,7 @@ function makeOvalTrack(cx, cy, rx, ry, halfWidth, samplesPerSeg = 64, checkpoint
         }
     }
 
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         step(dt);
         render();
         document.getElementById('raceLapPlayer').textContent = String(lapsPlayer);

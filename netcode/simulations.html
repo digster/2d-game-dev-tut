@@ -69,20 +69,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🛰️ Simulations — Everything On</h1>
         <p class="subtitle">The capstone. Every technique from every tier, composable on one scene — plus the budget calculator, the architecture comparison, the interest heatmap, and the replay scrubber that ties the whole track together.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">The whole stack, composable</a></li>
@@ -92,7 +92,7 @@
                 <li><a href="#heatmap">Area-of-interest heatmap</a></li>
                 <li><a href="#replay">Replay scrubber — the determinism payoff</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -139,7 +139,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="masterCanvas" width="780" height="280"></canvas>
+                <canvas id="masterCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280" role="application" aria-label="Demo: Master arena — every technique toggleable"></canvas>
             </div>
 
             <div class="controls">
@@ -276,7 +276,7 @@
             </ul>
 
             <div class="diagram">
-                <canvas id="lvrCanvas" width="780" height="280"></canvas>
+                <canvas id="lvrCanvas" width="780" height="280" role="img" aria-label="Demo: Lockstep vs rollback, side by side"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -319,7 +319,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="heatmapCanvas" width="780" height="420"></canvas>
+                <canvas id="heatmapCanvas" width="780" height="420" role="img" aria-label="Demo: Area-of-interest heatmap"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -368,7 +368,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="replayCanvas" width="780" height="280"></canvas>
+                <canvas id="replayCanvas" width="780" height="280" role="img" aria-label="Demo: Replay scrubber — the determinism payoff"></canvas>
             </div>
 
             <div class="controls">
@@ -501,10 +501,14 @@ function verify(history: Ball[][]): boolean {
                 here are the bridge.
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order. Versioned script tag dodges http.server's aggressive cache. -->
     <script src="../shared/utils.js"></script>

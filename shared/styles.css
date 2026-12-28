@@ -9,6 +9,23 @@
     box-sizing: border-box;
 }
 
+/* Smooth in-page scrolling, unless the visitor asked their system for less motion */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
@@ -118,7 +135,7 @@ p {
 }
 
 .level-advanced {
-    background-color: #ef5350;
+    background-color: #c62828;
     color: #fff;
 }
 
@@ -216,6 +233,8 @@ p {
 }
 
 pre {
+    max-width: 100%;
+    overflow-x: auto;
     margin: 0;
     color: #c9d1d9;
     font-family: 'Courier New', Consolas, Monaco, monospace;
@@ -288,6 +307,20 @@ canvas {
     display: block;
     margin: 20px auto;
     cursor: crosshair;
+    /* Shrink to fit any screen. canvasPoint() in utils.js undoes this scaling for input. */
+    max-width: 100%;
+    height: auto;
+    touch-action: pan-y pinch-zoom;     /* a finger can still scroll past the demo */
+}
+
+/* Demos you drag in: the finger moves the object, not the page */
+canvas[data-drag] {
+    touch-action: none;
+}
+
+svg {
+    max-width: 100%;
+    height: auto;
 }
 
 .diagram {
@@ -333,7 +366,7 @@ button:active {
 
 button.active {
     background-color: #66bb6a;
-    color: white;
+    color: #0a0e27;
     box-shadow: 0 4px 8px rgba(102, 187, 106, 0.4);
 }
 
@@ -367,13 +400,16 @@ li {
 /* Links */
 a {
     color: #29b6f6;
-    text-decoration: none;
     transition: color 0.3s;
+    /* underlined, so links inside text do not rely on colour alone */
+    text-decoration: underline;
+    text-decoration-color: rgba(41, 182, 246, 0.5);
+    text-underline-offset: 3px;
 }
 
 a:hover {
     color: #4fc3f7;
-    text-decoration: underline;
+    text-decoration-color: currentColor;
 }
 
 /* Step Indicators */
@@ -416,6 +452,17 @@ a:hover {
     box-shadow: 0 4px 8px rgba(79, 195, 247, 0.3);
     z-index: 1000;
     transition: all 0.3s;
+    /* it is a <button>: undo the general button styles */
+    padding: 0;
+    border: none;
+    /* hidden until page.js adds .visible, so it cannot be clicked or focused by accident */
+    opacity: 0;
+    visibility: hidden;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
 }
 
 .scroll-to-top:hover {
@@ -464,6 +511,7 @@ a:hover {
 
 .toc a {
     color: #29b6f6;
+    text-decoration: none;          /* a list of links needs no underlines */
     font-size: 1.05em;
     padding: 5px 10px;
     display: inline-block;
@@ -482,17 +530,25 @@ a:hover {
         padding: 10px;
     }
 
+    /* Wide content scrolls inside its own box, so the page itself never moves sideways */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .controls label {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        max-width: 100%;
+    }
+
     h1 {
         font-size: 2em;
     }
 
     .section {
         padding: 20px;
-    }
-
-    canvas {
-        max-width: 100%;
-        height: auto;
     }
 
     .nav {
@@ -527,6 +583,7 @@ a:hover {
     text-align: center;
     font-family: 'Courier New', monospace;
     font-size: 1.1em;
+    overflow-x: auto;
     color: #79c0ff;
     margin: 20px 0;
 }
@@ -535,11 +592,14 @@ a:hover {
    EXPORT DEMO BUTTON STYLES
    =================================== */
 
-/* Make summary a flex container for button positioning */
-details[data-demo-id] > summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/* export-demo.js wraps each exportable <details> so its button can sit on top of the
+   summary row without being nested inside the <summary> itself */
+.export-wrapper {
+    position: relative;
+}
+
+.export-wrapper > details > summary {
+    padding-right: 120px;           /* keep long titles clear of the button */
 }
 
 /* Export button styling - using !important to override global button styles */
@@ -551,7 +611,9 @@ button.export-demo-btn {
     border-radius: 4px !important;
     font-size: 0.8em !important;
     cursor: pointer;
-    margin-left: auto;
+    position: absolute;
+    top: 24px;
+    right: 24px;
     transition: all 0.2s;
     text-transform: none !important;
     letter-spacing: normal !important;
@@ -631,4 +693,85 @@ button.code-tab[data-lang="ts"].active {
 
 .code-pane.active {
     display: block;
+}
+
+/* ===================================
+   ON-SCREEN KEYS (touch-keys.js)
+   A game pad along the bottom edge. The strip itself ignores touches, so only
+   its buttons cover the page.
+   =================================== */
+.touch-keys {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1001;                      /* above the scroll-to-top button */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    pointer-events: none;
+}
+
+.touch-keys[hidden] {
+    display: none;
+}
+
+/* the two would overlap in the bottom right corner */
+body:has(.touch-keys:not([hidden])) .scroll-to-top {
+    visibility: hidden;
+}
+
+.touch-keys-pad {
+    display: grid;
+    grid-template: repeat(2, 52px) / repeat(3, 52px);
+    gap: 4px;
+}
+
+.touch-key-up    { grid-area: 1 / 2; }
+.touch-key-left  { grid-area: 2 / 1; }
+.touch-key-down  { grid-area: 2 / 2; }
+.touch-key-right { grid-area: 2 / 3; }
+
+.touch-keys-actions {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    justify-content: flex-end;
+    gap: 8px;
+    max-width: 45%;
+}
+
+button.touch-key {
+    min-width: 52px;
+    height: 52px;
+    padding: 0 10px;
+    border: 1px solid #4fc3f7;
+    border-radius: 12px;
+    background: rgba(13, 17, 23, 0.8);
+    color: #e0e0e0;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+button.touch-key:active {
+    background: #4fc3f7;
+    color: #0a0e27;
+    transform: none;
+}
+
+/* ===================================
+   TRACK ROADMAPS
+   Number the tier cards. Three tracks teach Expert before Advanced, so the
+   reading order should not depend on what the level names suggest.
+   =================================== */
+.roadmap {
+    counter-reset: step;
+}
+
+/* .roadmap-unordered: cards that are choices, not steps (the two voxel sub-tracks) */
+.roadmap:not(.roadmap-unordered) .tier-card-title::before {
+    counter-increment: step;
+    content: "Step " counter(step) " · ";
+    color: #9e9e9e;
+    font-weight: normal;
 }

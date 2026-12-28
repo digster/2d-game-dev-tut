@@ -14,18 +14,18 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🧪 Simulations — GPU Compute-Style Effects</h1>
         <p class="subtitle">State that lives in float textures and evolves itself every frame — the final tier</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#stateloop">State in a Texture (the sim loop)</a></li>
@@ -42,7 +42,7 @@
                 <li><a href="#dla">DLA / Dendritic Growth</a></li>
                 <li><a href="#playground">Mini-Project: Interactive Fluid Playground</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 New this tier — persistent state &amp; WebGL2 float textures.</strong> Until
@@ -115,7 +115,7 @@ makeSim(canvas, { seed: SIM_HEAD + `…`, step: SIM_HEAD + SIM_LIB + `…`,
   display: DISP_HEAD + `…` }, { info: info });</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="simLoopGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="simLoopGL" width="800" height="450" role="img" aria-label="Demo: State in a Texture (the sim loop)"></canvas></div>
             <div id="simLoopGLInfo" class="info-display">A buffer that reads itself each frame. Drag to splat.</div>
         </div>
 
@@ -147,7 +147,7 @@ makeSim(canvas, { seed: SIM_HEAD + `…`, step: SIM_HEAD + SIM_LIB + `…`,
 step: SIM_HEAD + SIM_LIB + `…8-neighbour count → B3/S23…`</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="lifeGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="lifeGL" width="800" height="450" role="img" aria-label="Demo: Conway's Game of Life"></canvas></div>
             <div class="controls"><button id="btnLifeReseed">Reseed</button></div>
             <div id="lifeGLInfo" class="info-display">Cellular automata on the GPU. Drag to draw cells.</div>
         </div>
@@ -189,7 +189,7 @@ void main() {
 function spec(p) { return { substeps: 12, seed, step: /*…${p.f}/${p.k}…*/, display }; }</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="reactionGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="reactionGL" width="800" height="450" role="img" aria-label="Demo: Reaction-Diffusion (Gray-Scott)"></canvas></div>
             <div class="controls">
                 <button id="btnRDcoral">Coral</button>
                 <button id="btnRDmitosis">Mitosis</button>
@@ -233,7 +233,7 @@ void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// Drawn with gl.POINTS, count = particle texels; additive-blended glow.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="particlesGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="particlesGL" width="800" height="450" role="img" aria-label="Demo: GPU Particles"></canvas></div>
             <div id="particlesGLInfo" class="info-display">65k particles; the texture IS the particle buffer. Drag to attract.</div>
         </div>
 
@@ -275,7 +275,7 @@ void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// substeps: 2 — two advection iterations per frame for stability.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="fluidGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="fluidGL" width="800" height="450" role="img" aria-label="Demo: 2D Fluid / Ink"></canvas></div>
             <div id="fluidGLInfo" class="info-display">Advect velocity + dye, mouse adds force. Drag to stir.</div>
         </div>
 
@@ -323,7 +323,7 @@ void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// Margolus 1×2 block: an atomic, conservative, flicker-free CA gravity.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="sandGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="sandGL" width="800" height="450" role="img" aria-label="Demo: Falling Sand (Margolus CA)"></canvas></div>
             <div class="controls">
                 <button id="btnSandSand">Paint sand</button>
                 <button id="btnSandWall">Paint wall</button>
@@ -362,7 +362,7 @@ step: SIM_HEAD + SIM_LIB + `void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// state texture is the boid buffer; POINT_VERT renders each texel.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="boidsGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="boidsGL" width="800" height="450" role="img" aria-label="Demo: Boids / Flocking"></canvas></div>
             <div class="controls">
                 <button id="btnBoidLoose">Loose</button>
                 <button id="btnBoidTight">Tight</button>
@@ -407,7 +407,7 @@ step: SIM_HEAD + SIM_LIB + `void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// display shades by the height gradient → a moving water-like sheen.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="waveGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="waveGL" width="800" height="450" role="img" aria-label="Demo: Wave Propagation"></canvas></div>
             <div class="controls">
                 <button id="btnWaveSlow">Slow</button>
                 <button id="btnWaveFast">Fast</button>
@@ -476,7 +476,7 @@ step: SIM_HEAD + SIM_LIB + `void main() {
 // makeAgentSim per frame: ① sense+move ② diffuse+decay ③ deposit ④ display.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="slimeGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="slimeGL" width="800" height="450" role="img" aria-label="Demo: Slime Mold (Physarum) — agents that build their own roads"></canvas></div>
             <div class="controls">
                 <button id="btnSlimeExplore">Explore</button>
                 <button id="btnSlimeNetwork">Network</button>
@@ -525,7 +525,7 @@ step: SIM_HEAD + SIM_LIB + `void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// display: density → grey smoke, temperature → a glowing hot core.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="smokeGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="smokeGL" width="800" height="450" role="img" aria-label="Demo: Smoke (semi-Lagrangian fluid)"></canvas></div>
             <div class="controls">
                 <button id="btnSmokeCalm">Calm</button>
                 <button id="btnSmokeWild">Wild</button>
@@ -570,7 +570,7 @@ step: SIM_HEAD + SIM_LIB + `void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// Drawn as gl.POINTS — the vertex shader fetches each node's .xy.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="clothGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="clothGL" width="800" height="450" role="img" aria-label="Demo: GPU Cloth (Verlet)"></canvas></div>
             <div class="controls">
                 <button id="btnClothPin">Pinned</button>
                 <button id="btnClothDrop">Drop</button>
@@ -614,7 +614,7 @@ step: SIM_HEAD + SIM_LIB + `void main() {
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// display: colour frozen cells by radius for a crystalline look.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="dlaGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="dlaGL" width="800" height="450" role="img" aria-label="Demo: DLA / Dendritic Growth"></canvas></div>
             <div class="controls">
                 <button id="btnDlaSlow">Slow</button>
                 <button id="btnDlaFast">Fast</button>
@@ -648,7 +648,7 @@ const sim = makeSim(canvas, { substeps: 2, seed, step: stepFor(DYES.aqua),
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// u_param feeds the velocity damping: 0.990 + u_param * 0.009.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="playgroundGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="playgroundGL" width="800" height="450" role="img" aria-label="Demo: Interactive Fluid Playground"></canvas></div>
             <div class="controls">
                 <button id="btnPgaqua">Aqua</button>
                 <button id="btnPgfire">Fire</button>
@@ -682,9 +682,12 @@ const sim = makeSim(canvas, { substeps: 2, seed, step: stepFor(DYES.aqua),
                 ← Back to the Track Index
             </a>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>
@@ -694,15 +697,5 @@ const sim = makeSim(canvas, { substeps: 2, seed, step: stepFor(DYES.aqua),
     <script src="simulations-demos.js"></script>
     <script src="bundles-simulations.js"></script>
     <script src="../shared/export-demo.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

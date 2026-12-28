@@ -34,15 +34,6 @@
 // world coords) → restore → draw HUD/overlays (screen space).
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---- Camera now lives in engine/camera.js (promoted once the Simulations
 // capstone became its 2nd consumer — the player.js move rule). expert.html loads
 // engine/camera.js before this file, so `Camera` is already global here. ----
@@ -236,7 +227,7 @@ function pfWideLevel(cols, rows, TS) {
         if (smoothVal) smoothVal.textContent = smoothEl.value;
         hud.textContent = `smoothing ${smoothEl.value}ms ${+smoothEl.value === 0 ? '(rigid)' : ''} · deadzone ${dzEl.checked ? 'on' : 'off'} · look-ahead ${laEl.checked ? 'on' : 'off'} · run to scroll`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -284,7 +275,7 @@ function pfWideLevel(cols, rows, TS) {
         if (maxVal) maxVal.textContent = maxEl.value;
         hud.textContent = `add trauma with the buttons (or land hard) · note shake = trauma², so it dies off smoothly`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -323,7 +314,7 @@ function pfWideLevel(cols, rows, TS) {
             ? `parallax ON — layer factors ${PF_PARALLAX.map(l => l.factor).join(' / ')} (far→near). Run and watch the layers separate into depth.`
             : `parallax OFF — every layer moves with the world (factor 1), so the background looks flat & painted-on.`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -363,7 +354,7 @@ function pfWideLevel(cols, rows, TS) {
         ctx.fillText(body.state.toUpperCase(), body.box.cx, body.box.top - 14); ctx.textAlign = 'start';
         hud.textContent = `state → animation clip: the same FSM the controller computes picks the pose; phase advances with dt (and with speed when running)`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -421,7 +412,7 @@ function pfWideLevel(cols, rows, TS) {
             ? `run for dust, land for a puff (bigger drop = bigger puff) · live particles: ${pf.count}`
             : `particles OFF — movement reads flat. Turn them on for the kick-up & impact feedback.`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -507,5 +498,5 @@ function pfWideLevel(cols, rows, TS) {
         hud.textContent = won ? 'cleared! flip the juice off and run it again — same level, totally different feel'
             : `juice: ${on.length ? on.join(', ') : 'none (raw)'} · run right to the flag`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();

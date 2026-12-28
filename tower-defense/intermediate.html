@@ -18,19 +18,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Intermediate — Tower Types &amp; Targeting</h1>
         <p class="subtitle">Placement becomes a puzzle. We make towers data so a "kind" is a row in a table, give them the targeting modes that turn a board into a decision, solve the trig that leads a moving creep, add splash and slow towers, bend the lane into a curve — then defend a choke point with the whole toolkit.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#types">A tower is just data — swapping specs</a></li>
@@ -41,7 +41,7 @@
                 <li><a href="#spline">Smooth spline lanes you can drag</a></li>
                 <li><a href="#mini-project">Mini-Project: "Choke Point"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div id="intro" class="section">
             <span class="level-indicator level-intermediate">INTERMEDIATE</span>
@@ -74,7 +74,7 @@
                 <em>Gun</em>, a long-range hard-hitting slow <em>Sniper</em>, and a short-range
                 spray <em>Rapid</em>. Nothing about the code changes; only the data does.
             </p>
-            <div class="diagram"><canvas id="tdTypesCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdTypesCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: A tower is just data"></canvas></div>
             <div class="controls">
                 <button id="tdTypesGun">Gun</button>
                 <button id="tdTypesSniper">Sniper</button>
@@ -105,7 +105,7 @@ const tower = new TDTower(x, y, TD_TOWER_TYPES.sniper);  // behaviour = data</co
                 doesn't shoot; the reticle shows the creep each mode <em>would</em> pick (HP bars vary so
                 strongest/weakest differ).
             </p>
-            <div class="diagram"><canvas id="tdTargetCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdTargetCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Targeting modes — the strategy slot"></canvas></div>
             <div class="controls">
                 <button id="tdTargetFirst">First</button>
                 <button id="tdTargetLast">Last</button>
@@ -148,7 +148,7 @@ const tower = new TDTower(x, y, TD_TOWER_TYPES.sniper);  // behaviour = data</co
                 aim at <code>P + V·t</code>, and the shot connects. Toggle lead off and drop the shot speed:
                 watch the shots trail behind, and the hit-rate collapse.
             </p>
-            <div class="diagram"><canvas id="tdLeadCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdLeadCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Lead-the-target — the intercept quadratic"></canvas></div>
             <div class="controls">
                 <button id="tdLeadToggle">Lead: OFF</button>
                 <label class="td-slider">Shot speed <input id="tdLeadSpeed" type="range" min="100" max="400" value="210"> <span class="val" id="tdLeadSpeedVal">210 px/s</span></label>
@@ -182,7 +182,7 @@ const aim = new Vector2D(target.x + V.x * t, target.y + V.y * t);</code></pre>
                 waves. It's a tiny change to the hit code: instead of damaging one target, loop the creeps and
                 damage all within range. Toggle splash off and watch the tight cluster sail through.
             </p>
-            <div class="diagram"><canvas id="tdSplashCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdSplashCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Splash towers — one shot, many creeps"></canvas></div>
             <div class="controls">
                 <button id="tdSplashToggle">Splash: ON</button>
                 <label class="td-slider">Blast radius <input id="tdSplashRadius" type="range" min="20" max="70" value="40"> <span class="val" id="tdSplashRadiusVal">40 px</span></label>
@@ -212,7 +212,7 @@ const aim = new Vector2D(target.x + V.x * t, target.y + V.y * t);</code></pre>
                 it hands your gun towers. Below, the teal frost tower chills creeps (they tint and crawl) and
                 the gun downstream cleans up. Tune the slow's strength and duration.
             </p>
-            <div class="diagram"><canvas id="tdSlowCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdSlowCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Frost towers — slow is damage"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Slow to <input id="tdSlowFactor" type="range" min="0.2" max="0.9" step="0.05" value="0.45"> <span class="val" id="tdSlowFactorVal">45% spd</span></label>
                 <label class="td-slider">Duration <input id="tdSlowDur" type="range" min="0.5" max="3" step="0.1" value="1.6"> <span class="val" id="tdSlowDurVal">1.6 s</span></label>
@@ -241,7 +241,7 @@ get curSpeed() { return this.speed * this.slowFactor; }  // crawls while chilled
                 exact same "advance one scalar" trick. <strong>Drag the gold handles</strong> — the lane
                 re-smooths live and the creeps follow.
             </p>
-            <div class="diagram"><canvas id="tdSplineCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdSplineCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Smooth spline lanes you can drag"></canvas></div>
             <div class="controls">
                 <button id="tdSplineReset">↺ Reset Curve</button>
             </div>
@@ -270,7 +270,7 @@ function rebuild() {
                 then start the wave. Frost to chill the tanks, splash for the clusters, a sniper on
                 <em>strongest</em> for the big ones — the mix is the puzzle.
             </p>
-            <div class="diagram"><canvas id="tdChokeCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdChokeCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: &quot;Choke Point&quot;"></canvas></div>
             <div class="controls">
                 <button id="tdChokeGun">Gun ●40</button>
                 <button id="tdChokeSniper">Sniper ●70</button>
@@ -303,14 +303,17 @@ function rebuild() {
                 so your towers become a <strong>maze</strong> that re-routes them, flow fields so a whole crowd
                 streams across open ground, and line-of-sight so a wall can block a shot. <em>(Landing soon.)</em>
             </p>
-            <div class="nav" style="justify-content:center;">
+            <nav class="nav" style="justify-content:center;" aria-label="Next step">
                 <a href="index.html" class="nav-button">← Back to Track Index</a>
                 <a href="advanced.html" class="nav-button">Next: Advanced →</a>
-            </div>
+            </nav>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters. -->
     <script src="../shared/utils.js"></script>
@@ -320,13 +323,5 @@ function rebuild() {
     <script src="engine/world.js"></script>
     <script src="engine/entities.js"></script>
     <script src="intermediate-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

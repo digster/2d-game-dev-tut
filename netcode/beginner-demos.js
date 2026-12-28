@@ -29,18 +29,6 @@
 //   NET_COLORS, MAX_DT, fmtMs, fmtKbps, fmtBytes, formatNumber
 // =============================================================================
 
-(function setupScrollToTop() {
-    // Same scroll-to-top behaviour as every other page in the project.
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Shared palette so all netcode demos read as one visual family. The whole
 // track uses cyan = "client", orange = "server", red = "lost", green = "ok",
@@ -373,9 +361,9 @@ function formatNumber(n) {
         drawRecentEvents(now);
         updateStats();
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -556,9 +544,9 @@ function formatNumber(n) {
 
         els.info.textContent = `tickRate ${tickRate} Hz · period ${(tickPeriod * 1000).toFixed(0)} ms · fps ${fps.toFixed(0)} · gap |sim−ren| = ${Math.abs(currTickPos - renderedX).toFixed(1)} px`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -897,7 +885,7 @@ function formatNumber(n) {
         drawLaneAndPackets(now);
         updateHud();
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

@@ -108,7 +108,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
             + `sim runs at a fixed 60 Hz`;
     }
 
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -174,7 +174,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
                 : '');
     }
 
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -240,7 +240,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
             + `each is pos += vel·dt, culled when it leaves the field`;
     }
 
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -328,7 +328,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
             + ` · hold <b>Shift</b> to see the boxes`;
     }
 
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -400,7 +400,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
             + `grazes = <b style="color:#7CF2C8">${grazes}</b>`;
     }
 
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -512,5 +512,5 @@ function bhFocusHint(ctx, bounds, focused, msg) {
             + ` · score <b style="color:#7CF2C8">${score}</b> (graze = +100)`;
     }
 
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();

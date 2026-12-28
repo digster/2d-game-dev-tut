@@ -12,21 +12,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌲 Simulations — Deep Dives</h1>
         <p class="subtitle">Interactive visualisers for the algorithms behind the gameplay — the noise field itself, the BFS frontier, each water cell's decision.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#caves">Cave-Carving Visualizer</a></li>
@@ -36,7 +36,7 @@
                 <li><a href="#ore">Ore Distribution Generator</a></li>
                 <li><a href="#recap">Sub-Track Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 A different kind of tier:</strong> the four gameplay tiers <em>hid</em> their
@@ -121,7 +121,7 @@ function carveWorms(world, count, length) {
                 becomes the caves.
             </p>
             <div class="diagram">
-                <canvas id="voxSimCaves" width="720" height="396"></canvas>
+                <canvas id="voxSimCaves" width="720" height="396" role="img" aria-label="Demo: Cave-Carving Visualizer"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSimCavesMethod">Method: noise iso-band</button>
@@ -206,7 +206,7 @@ function biomeColor(b: number, blend: number): number[] {
             <h3>Soften the seams</h3>
             <p>Drag <strong>blend</strong> from 0 up — watch the desert/forest/tundra borders dissolve into gradients.</p>
             <div class="diagram">
-                <canvas id="voxSimBiome" width="720" height="360"></canvas>
+                <canvas id="voxSimBiome" width="720" height="360" role="img" aria-label="Demo: Biome Blend Playground"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -298,7 +298,7 @@ function step() {
             <h3>Step the flood</h3>
             <p><strong>Step</strong> advances one ring; <strong>Run</strong> auto-steps. The orange outline is the frontier.</p>
             <div class="diagram">
-                <canvas id="voxSimLight" width="714" height="392"></canvas>
+                <canvas id="voxSimLight" width="714" height="392" role="img" aria-label="Demo: Light-Propagation Stepper"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSimLightStep">Step ring</button>
@@ -327,7 +327,7 @@ function step() {
                 <p>
                     <span style="color:#ffd54f;">Yellow ↓</span> = falling straight down ·
                     <span style="color:#ff9800;">orange</span> = sliding down-diagonally ·
-                    <span style="color:#ef5350;">red</span> = spreading sideways · a white dot = settled.
+                    <span style="color:#ff7673;">red</span> = spreading sideways · a white dot = settled.
                     The colours <em>are</em> the rule precedence: a cell only considers the next rule when
                     the one before it fails.
                 </p>
@@ -376,7 +376,7 @@ function decision(world: TileWorld, x: number, y: number): WaterMove {
             <h3>Watch the decisions</h3>
             <p><strong>Click</strong> to pour water; the arrows show pending moves. <strong>Step</strong> executes one tick.</p>
             <div class="diagram">
-                <canvas id="voxSimFlow" width="715" height="390"></canvas>
+                <canvas id="voxSimFlow" data-drag width="715" height="390" role="img" aria-label="Demo: Liquid-Flow Stepper"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSimFlowStep">Step once</button>
@@ -416,7 +416,7 @@ function decision(world: TileWorld, x: number, y: number): WaterMove {
             <h3>Generate &amp; measure</h3>
             <p>Drag <strong>richness</strong> and watch the histogram bars grow — most strongly in the deep bands.</p>
             <div class="diagram">
-                <canvas id="voxSimOre" width="720" height="396"></canvas>
+                <canvas id="voxSimOre" width="720" height="396" role="img" aria-label="Demo: Ore Distribution Generator"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -476,10 +476,13 @@ function decision(world: TileWorld, x: number, y: number): WaterMove {
                 → Noita Sub-Track
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

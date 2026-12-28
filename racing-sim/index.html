@@ -111,16 +111,16 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏁 Top-Down Racing Sim</h1>
         <p class="subtitle">End-to-end track — build a sim-leaning top-down racing game with real driving math, not arcade shortcuts</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
-            <a href="index.html" class="nav-button active">Track Index</a>
+            <a href="index.html" class="nav-button active" aria-current="page">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner →</a>
-        </div>
+        </nav>
 
         <!-- What we're building -->
         <div class="section">
@@ -341,30 +341,21 @@
             </div>
 
             <div class="key-point">
-                <strong>💡 Iterative build:</strong> This track is being built phase by phase. Tiers marked
-                <em>Coming soon</em> are on the roadmap but not yet written — check back as more land.
+                <strong>🧭 Reading order:</strong> Follow the step numbers. Each step builds on the one before it.
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
 
     <script>
-        // Scroll-to-top behavior. Mirrors the script at the bottom of the root index.html
         // so the button behaves identically on every page in the project.
-        const scrollToTopBtn = document.getElementById('scrollToTop');
 
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
 
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
 
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
 
         // Locked tier cards must not navigate. We intercept the click rather than removing
         // the href so the URL is still visible on hover (helpful for sanity-checking paths).

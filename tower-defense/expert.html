@@ -18,21 +18,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Expert — Ten Thousand Creeps</h1>
         <p class="subtitle">At scale the question changes from "what's the smart move?" to "can it hold 60&nbsp;fps?". We kill the three throughput killers in turn — garbage collection (object pools), cache misses (Struct-of-Arrays), and the O(towers×creeps) targeting blow-up (a spatial hash) — batch the draw calls, and stand up a swarm of thousands on one shared flow field with a live frame-budget meter.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#pool">Object pooling — reuse, don't allocate</a></li>
@@ -42,7 +42,7 @@
                 <li><a href="#flowscale">Scale — thousands on one flow field</a></li>
                 <li><a href="#mini-project">Mini-Project: "Swarm"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div id="intro" class="section">
             <span class="level-indicator level-expert">EXPERT</span>
@@ -75,7 +75,7 @@
                 the counter: in <span style="color:#ef5350;">naive</span> mode "objects ever allocated" climbs
                 forever; <span style="color:#66bb6a;">pooled</span>, it plateaus once the pool is warm.
             </p>
-            <div class="diagram"><canvas id="tdPoolCanvas" class="td-canvas" width="760" height="300"></canvas></div>
+            <div class="diagram"><canvas id="tdPoolCanvas" class="td-canvas" width="760" height="300" role="img" aria-label="Demo: Object pooling — reuse, don't allocate"></canvas></div>
             <div class="controls"><button id="tdPoolToggle">Mode: POOLED</button></div>
             <div class="td-info" id="tdPoolInfo"></div>
             <details class="code-block">
@@ -103,7 +103,7 @@
                 the same N agents below; compare the update time (the gap widens with more fields and bigger N —
                 and SoA is what makes typed-array stores like the swarm's possible at all).
             </p>
-            <div class="diagram"><canvas id="tdSoaCanvas" class="td-canvas" width="760" height="320"></canvas></div>
+            <div class="diagram"><canvas id="tdSoaCanvas" class="td-canvas" width="760" height="320" role="img" aria-label="Demo: Struct-of-Arrays — memory layout matters"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Agents <input id="tdSoaCount" type="range" min="200" max="6000" step="100" value="3000"> <span class="val" id="tdSoaCountVal">3000 agents</span></label>
             </div>
@@ -133,7 +133,7 @@ function remove(i) { const last = --count; x[i] = x[last]; y[i] = y[last]; }</co
                 overlaps. Pick the cell size ≈ the range and a query touches a small, constant patch. The
                 counter shows the pair-tests saved (the highlighted cells are the first tower's query).
             </p>
-            <div class="diagram"><canvas id="tdHashCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdHashCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Spatial hashing — range queries without the blow-up"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Creeps <input id="tdHashCount" type="range" min="100" max="4000" step="100" value="1200"> <span class="val" id="tdHashCountVal">1200 creeps</span></label>
             </div>
@@ -160,7 +160,7 @@ for (const i of near) { /* exact distance check on the few that matter */ }</cod
                 one <code>beginPath</code>, add every creep's arc with <code>moveTo</code>+<code>arc</code>, then a
                 single <code>fill</code>. Toggle the two and watch the render time.
             </p>
-            <div class="diagram"><canvas id="tdBatchCanvas" class="td-canvas" width="760" height="320"></canvas></div>
+            <div class="diagram"><canvas id="tdBatchCanvas" class="td-canvas" width="760" height="320" role="img" aria-label="Demo: Render batching — one path for the crowd"></canvas></div>
             <div class="controls">
                 <button id="tdBatchToggle">Render: BATCHED</button>
                 <label class="td-slider">Dots <input id="tdBatchCount" type="range" min="500" max="12000" step="500" value="4000"> <span class="val" id="tdBatchCountVal">4000 dots</span></label>
@@ -188,7 +188,7 @@ ctx.fill();</code></pre>
                 creep costs a single array lookup per step — so the steer time barely moves as the crowd grows.
                 Crank the spawn rate; the pillars split the stream.
             </p>
-            <div class="diagram"><canvas id="tdFlowScaleCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdFlowScaleCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Scale — thousands on one flow field"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Spawn rate <input id="tdFlowScaleRate" type="range" min="20" max="800" step="10" value="250"> <span class="val" id="tdFlowScaleRateVal">250/s</span></label>
             </div>
@@ -206,7 +206,7 @@ ctx.fill();</code></pre>
                 meter shows the per-frame budget — push the spawn rate up and watch it hold under
                 16.7&nbsp;ms. Click anywhere to add more towers.
             </p>
-            <div class="diagram"><canvas id="tdSwarmCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdSwarmCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: &quot;Swarm&quot;"></canvas></div>
             <div class="controls">
                 <label class="td-slider">Spawn rate <input id="tdSwarmRate" type="range" min="20" max="600" step="10" value="220"> <span class="val" id="tdSwarmRateVal">220/s</span></label>
                 <button id="tdSwarmReset">↺ Reset</button>
@@ -231,14 +231,17 @@ ctx.fill();</code></pre>
                 threat/leak heatmap) over a deterministic seed — culminating in the grand capstone, "The Last
                 Stand". <em>(Landing soon.)</em>
             </p>
-            <div class="nav" style="justify-content:center;">
+            <nav class="nav" style="justify-content:center;" aria-label="Next step">
                 <a href="index.html" class="nav-button">← Back to Track Index</a>
                 <a href="simulations.html" class="nav-button">Next: Simulations →</a>
-            </div>
+            </nav>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters. -->
     <script src="../shared/utils.js"></script>
@@ -249,13 +252,5 @@ ctx.fill();</code></pre>
     <script src="engine/entities.js"></script>
     <script src="engine/nav.js"></script>
     <script src="expert-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

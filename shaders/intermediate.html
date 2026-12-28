@@ -16,21 +16,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎨 Intermediate — Patterns, Noise &amp; Distortion</h1>
         <p class="subtitle">Tile space, fake randomness, build noise &amp; fbm, then warp and distort it into fire</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#tiling">Tiling &amp; Repetition</a></li>
@@ -47,7 +47,7 @@
                 <li><a href="#seamless">Seamless &amp; Looping Patterns</a></li>
                 <li><a href="#fire">Mini-Project: Animated Fire / Smoke</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 Prereq:</strong> this tier assumes the
@@ -146,7 +146,7 @@ document.getElementById('btnTileMany')?.addEventListener('click', (): void =&gt;
             </details>
 
             <div class="diagram">
-                <canvas id="tilingGL" width="800" height="450"></canvas>
+                <canvas id="tilingGL" width="800" height="450" role="img" aria-label="Demo: Tiling &amp; Repetition"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTileFew">Fewer (3)</button>
@@ -234,7 +234,7 @@ const toy = makeShaderToy(canvas, STATIC, { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="randomGL" width="800" height="450"></canvas>
+                <canvas id="randomGL" width="800" height="450" role="img" aria-label="Demo: Randomness: the hash"></canvas>
             </div>
             <div class="controls">
                 <button id="btnRandStatic">Static</button>
@@ -274,7 +274,7 @@ const toy = makeShaderToy(canvas, STATIC, { info: info });</code></pre>
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">// inside the fragment shader:
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">// inside the fragment shader:
 float valueNoise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
@@ -285,7 +285,7 @@ float valueNoise(vec2 p) {
   vec2 u = f * f * (3.0 - 2.0 * f);          // smooth fade
   return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }</code></pre>
-                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">// inside the fragment shader (GLSL is identical across JS/TS):
+                    <pre class="code-pane" data-lang="ts"><code class="language-glsl">// inside the fragment shader (GLSL is identical across JS/TS):
 float valueNoise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
@@ -300,7 +300,7 @@ float valueNoise(vec2 p) {
             </details>
 
             <div class="diagram">
-                <canvas id="valueNoiseGL" width="800" height="450"></canvas>
+                <canvas id="valueNoiseGL" width="800" height="450" role="img" aria-label="Demo: Value Noise"></canvas>
             </div>
             <div class="controls">
                 <button id="btnVNBlocky">Blocky (raw hash)</button>
@@ -402,7 +402,7 @@ const toy = makeShaderToy(canvas, buildFrag(6), { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="fbmGL" width="800" height="450"></canvas>
+                <canvas id="fbmGL" width="800" height="450" role="img" aria-label="Demo: fbm (Fractal Brownian Motion)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFbm1">1 octave</button>
@@ -446,7 +446,7 @@ const toy = makeShaderToy(canvas, buildFrag(6), { info: info });</code></pre>
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">// ... hash(), valueNoise(), fbm() (5 octaves) in the shader ...
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">// ... hash(), valueNoise(), fbm() (5 octaves) in the shader ...
 void main() {
   vec2 uv = gl_FragCoord.xy / u_resolution;
   uv.x *= u_resolution.x / u_resolution.y;
@@ -458,7 +458,7 @@ void main() {
   vec3 col = mix(vec3(0.04,0.10,0.22), vec3(0.45,0.85,0.95), v);
   gl_FragColor = vec4(col, 1.0);
 }</code></pre>
-                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">// ... hash(), valueNoise(), fbm() (5 octaves) in the shader ...
+                    <pre class="code-pane" data-lang="ts"><code class="language-glsl">// ... hash(), valueNoise(), fbm() (5 octaves) in the shader ...
 void main() {
   vec2 uv = gl_FragCoord.xy / u_resolution;
   uv.x *= u_resolution.x / u_resolution.y;
@@ -474,7 +474,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="warpGL" width="800" height="450"></canvas>
+                <canvas id="warpGL" width="800" height="450" role="img" aria-label="Demo: Domain Warping"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWarpOff">Warp off</button>
@@ -515,7 +515,7 @@ void main() {
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">// A "scene" we can see the distortion against:
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">// A "scene" we can see the distortion against:
 vec3 scene(vec2 uv) {
   float stripes = step(0.5, fract(uv.x * 10.0));
   vec3 grad = mix(vec3(0.10,0.20,0.45), vec3(0.95,0.65,0.30), uv.y);
@@ -527,7 +527,7 @@ void main() {
   vec2 off = vec2(sin(uv.y * 40.0 + u_time * 6.0), 0.0) * 0.02;
   gl_FragColor = vec4(scene(uv + off * u_param), 1.0);
 }</code></pre>
-                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">vec3 scene(vec2 uv) {
+                    <pre class="code-pane" data-lang="ts"><code class="language-glsl">vec3 scene(vec2 uv) {
   float stripes = step(0.5, fract(uv.x * 10.0));
   vec3 grad = mix(vec3(0.10,0.20,0.45), vec3(0.95,0.65,0.30), uv.y);
   return mix(grad, grad * 0.45, stripes);
@@ -541,7 +541,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="distortGL" width="800" height="450"></canvas>
+                <canvas id="distortGL" width="800" height="450" role="img" aria-label="Demo: UV Distortion"></canvas>
             </div>
             <div class="controls">
                 <button id="btnDistHeat">Heat haze</button>
@@ -633,7 +633,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="perlinGL" width="800" height="450"></canvas>
+                <canvas id="perlinGL" width="800" height="450" role="img" aria-label="Demo: Gradient (Perlin) Noise"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPerlinSingle">Single octave</button>
@@ -724,7 +724,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="voronoiGL" width="800" height="450"></canvas>
+                <canvas id="voronoiGL" width="800" height="450" role="img" aria-label="Demo: Voronoi / Cellular Noise"></canvas>
             </div>
             <div class="controls">
                 <button id="btnVorDistance">Distance (F1)</button>
@@ -813,7 +813,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="flowGL" width="800" height="450"></canvas>
+                <canvas id="flowGL" width="800" height="450" role="img" aria-label="Demo: Flow &amp; Scrolling"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFlowConveyor">Conveyor</button>
@@ -903,7 +903,7 @@ const toy = makeShaderToy(canvas, buildFrag('rainbow'), { info: info });</code><
             </details>
 
             <div class="diagram">
-                <canvas id="palettesGL" width="800" height="450"></canvas>
+                <canvas id="palettesGL" width="800" height="450" role="img" aria-label="Demo: Cosine Palettes &amp; Colour Spaces"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPalRainbow">Rainbow</button>
@@ -979,7 +979,7 @@ vec4 hexFold(vec2 p){ /* ... s=(1,1.732); nearer of two ... */ }</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="truchetGL" width="800" height="450"></canvas>
+                <canvas id="truchetGL" width="800" height="450" role="img" aria-label="Demo: Truchet Tiles &amp; Hex Grids"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTruArc">Truchet arcs</button>
@@ -1051,7 +1051,7 @@ const HASH = {
             </details>
 
             <div class="diagram">
-                <canvas id="seamlessGL" width="800" height="450"></canvas>
+                <canvas id="seamlessGL" width="800" height="450" role="img" aria-label="Demo: Seamless &amp; Looping Patterns"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSeamShow">Show seam</button>
@@ -1144,7 +1144,7 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info, param: 1.0 });
             </details>
 
             <div class="diagram">
-                <canvas id="fireGL" width="800" height="450"></canvas>
+                <canvas id="fireGL" width="800" height="450" role="img" aria-label="Demo: Animated Fire / Smoke"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFireFire">Fire</button>
@@ -1183,10 +1183,13 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info, param: 1.0 });
             </a>
             <p style="margin-top: 20px;"><em>The Expert tier is live — texture sampling, tint, palette-swap, dissolve, outline, hit-flash, and a fully shaded sprite mini-project.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Shared utilities (loaded for consistency with other pages). -->
     <script src="../shared/utils.js"></script>
@@ -1204,18 +1207,5 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info, param: 1.0 });
     <!-- Shaders-specific bundles for the 📋 Export button. -->
     <script src="bundles-intermediate.js"></script>
     <script src="../shared/export-demo.js"></script>
-
-    <script>
-        // Scroll-to-top behavior. Mirrors every other page in the project.
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

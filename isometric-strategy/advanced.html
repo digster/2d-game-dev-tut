@@ -11,21 +11,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Advanced — Polish, Scale &amp; AI</h1>
         <p class="subtitle">Fog of war, flow fields, 1000-unit performance, save/load, map editor, and a real AI opponent</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#fog-of-war">Fog of War &amp; Line of Sight</a></li>
@@ -37,7 +37,7 @@
                 <li><a href="#ai">AI Opponent: State Machine + Economy</a></li>
                 <li><a href="#stress-test">Stress Test: 500 Units Pathfinding</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- FOG OF WAR -->
@@ -127,7 +127,7 @@ function updateFog(fog: FogGrid, units: Unit[], map: TileMap): void {
             <h3>Drag your unit around to reveal</h3>
             <p>The blue unit has vision radius 4. Drag it across the map and watch the fog peel back; the trail it leaves stays "explored" (dimmed) but enemy units in those tiles aren't drawn.</p>
             <div class="diagram">
-                <canvas id="fogDemo" width="800" height="440"></canvas>
+                <canvas id="fogDemo" data-drag width="800" height="440" role="img" aria-label="Demo: Fog of War &amp; Line of Sight"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFogResetExplore">Reset exploration</button>
@@ -258,7 +258,7 @@ function computeFlowField(
             <h3>Click to set a goal; the field repaints; the swarm follows</h3>
             <p>Cells are color-coded by cost (closer to goal = brighter). Arrows show flow direction. 60 units follow the field.</p>
             <div class="diagram">
-                <canvas id="flowDemo" width="800" height="460"></canvas>
+                <canvas id="flowDemo" width="800" height="460" role="img" aria-label="Demo: Flow Fields for Group Movement"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFlowToggleArrows" class="active">Show flow arrows</button>
@@ -335,7 +335,7 @@ function rebuildBlockedGrid(map: TileMap, buildings: Building[]): Uint8Array {
             <h3>Pathing around a building maze</h3>
             <p>Click anywhere to send the unit on an A* path that routes around the buildings.</p>
             <div class="diagram">
-                <canvas id="multiTileDemo" width="800" height="440"></canvas>
+                <canvas id="multiTileDemo" width="800" height="440" role="img" aria-label="Demo: Multi-Tile Structures &amp; Pathing Around Them"></canvas>
             </div>
             <div id="multiTileDemoInfo" class="info-display">Click a tile to pathfind. Buildings are 2×2 obstacles.</div>
         </div>
@@ -452,7 +452,7 @@ function rebuildBlockedGrid(map: TileMap, buildings: Building[]): Uint8Array {
             <h3>Naive vs spatial: query timings on 300 units</h3>
             <p>The hash buckets are drawn as a faint grid. Hover anywhere to query "units within radius 3"; the readout shows query time for both methods.</p>
             <div class="diagram">
-                <canvas id="spatialHashDemo" width="800" height="440"></canvas>
+                <canvas id="spatialHashDemo" width="800" height="440" role="img" aria-label="Demo: Spatial Hash for Fast Neighbor Queries"></canvas>
             </div>
             <div id="spatialHashDemoInfo" class="info-display">Hover to query. Highlighted = found within radius.</div>
         </div>
@@ -551,7 +551,7 @@ function load(json: string): SaveFile {
             <h3>Round-trip a tiny world</h3>
             <p>Drag units around, place buildings, then save → clear → load. The world should restore exactly.</p>
             <div class="diagram">
-                <canvas id="saveLoadDemo" width="800" height="380"></canvas>
+                <canvas id="saveLoadDemo" data-drag width="800" height="380" role="img" aria-label="Demo: Save / Load via JSON"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSave">💾 Save</button>
@@ -622,8 +622,8 @@ function paintAt(mx, my) {
 document.getElementById('btnEdExport').addEventListener('click', () =&gt; {
     const data = { version: 1, map, buildings };
     const json = JSON.stringify(data);
-    out.innerHTML = \`&lt;code&gt;\${json.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;')}&lt;/code&gt;\`;
-    info.innerHTML = \`Exported \${json.length} bytes of JSON.\`;
+    out.innerHTML = `&lt;code&gt;${json.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;')}&lt;/code&gt;`;
+    info.innerHTML = `Exported ${json.length} bytes of JSON.`;
 });</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">type Brush    = 'grass' | 'water' | 'sand' | 'stone' | 'house' | 'erase';
 type Building = { anchorX: number; anchorY: number; w: number; h: number; kind: string };
@@ -661,15 +661,15 @@ function paintAt(mx: number, my: number): void {
             </details>
 
             <div class="diagram">
-                <canvas id="mapEditorDemo" width="800" height="460"></canvas>
+                <canvas id="mapEditorDemo" data-drag width="800" height="460" role="img" aria-label="Demo: Mini Map Editor"></canvas>
             </div>
             <div class="controls">
-                <button id="btnEdGrass" class="active" style="background-color: #4a7c3a;">🌿 Grass</button>
+                <button id="btnEdGrass" class="active" style="background-color: #4a7c3a; color: #fff;">🌿 Grass</button>
                 <button id="btnEdWater" style="background-color: #3ba0d8;">💧 Water</button>
                 <button id="btnEdSand"  style="background-color: #d7c878;">🏖️ Sand</button>
-                <button id="btnEdStone" style="background-color: #6a6a6a;">🪨 Stone</button>
-                <button id="btnEdHouse" style="background-color: #ab47bc;">🏠 House (2×2)</button>
-                <button id="btnEdErase" style="background-color: #2d3354;">🧽 Erase</button>
+                <button id="btnEdStone" style="background-color: #6a6a6a; color: #fff;">🪨 Stone</button>
+                <button id="btnEdHouse" style="background-color: #ab47bc; color: #fff;">🏠 House (2×2)</button>
+                <button id="btnEdErase" style="background-color: #2d3354; color: #fff;">🧽 Erase</button>
                 <button id="btnEdClear">Clear map</button>
                 <button id="btnEdExport">📤 Export JSON</button>
             </div>
@@ -780,7 +780,7 @@ function tickAI(ai: AI, world: World, dt: number): void {
             <h3>Watch the AI play itself</h3>
             <p>Two AIs running the same state machine compete on a small map. The HUD shows the state and unit count of each.</p>
             <div class="diagram">
-                <canvas id="aiDemo" width="800" height="460"></canvas>
+                <canvas id="aiDemo" width="800" height="460" role="img" aria-label="Demo: AI Opponent: State Machine + Economy"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAiStart">▶ Start / Resume</button>
@@ -893,7 +893,7 @@ class MinHeap {
                 field. Watch the FPS counter — on a modern laptop this stays at 60.
             </p>
             <div class="diagram">
-                <canvas id="stressDemo" width="800" height="500"></canvas>
+                <canvas id="stressDemo" width="800" height="500" role="img" aria-label="Demo: Stress Test: 500 Units Pathfinding"></canvas>
             </div>
             <div class="controls">
                 <button id="btnStressMore">+100 units</button>
@@ -916,10 +916,13 @@ class MinHeap {
             </a>
             <p style="margin-top: 20px;"><em>Simulations tier ships next — track progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

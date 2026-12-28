@@ -26,19 +26,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎮 Intermediate — Game Feel</h1>
         <p class="subtitle">The Beginner jump <em>works</em>. Now we make it feel <em>right</em> — the forgiveness windows and curve tweaks that separate a tech demo from a game you don't want to put down.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What "game feel" actually is</a></li>
@@ -50,7 +50,7 @@
                 <li><a href="#fsm">The player state machine</a></li>
                 <li><a href="#mini-project">Mini-Project: "Feel Lab"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -84,14 +84,14 @@
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump.
             </p>
             <div class="diagram">
-                <canvas id="pfCoyoteCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfCoyoteCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Coyote time"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCoyoteOn" checked> coyote time</label>
-                <span class="pf-slider">window
+                <label class="pf-slider">window
                     <input type="range" id="pfCoyoteMs" min="0" max="200" step="10" value="100">
                     <span class="val" id="pfCoyoteMsVal">100</span> ms
-                </span>
+                </label>
                 <button id="pfCoyoteReset">↻ Reset</button>
             </div>
             <div id="pfCoyoteHud" class="info-display" style="font-family:monospace;">click, then run off the edge…</div>
@@ -129,14 +129,14 @@ if (jumpPressed &amp;&amp; canJump) { vy = -JUMP; coyoteLeft = 0; }</code></pre>
                 just before landing; with buffering on, the player flashes purple while a press is queued.
             </p>
             <div class="diagram">
-                <canvas id="pfBufferCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfBufferCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Jump buffering"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfBufferOn" checked> jump buffer</label>
-                <span class="pf-slider">window
+                <label class="pf-slider">window
                     <input type="range" id="pfBufferMs" min="0" max="250" step="10" value="120">
                     <span class="val" id="pfBufferMsVal">120</span> ms
-                </span>
+                </label>
                 <button id="pfBufferReset">↻ Reset</button>
             </div>
             <div id="pfBufferHud" class="info-display" style="font-family:monospace;">click, then jump &amp; mash before landing…</div>
@@ -176,7 +176,7 @@ if (bufferLeft > 0 &amp;&amp; (onGround || coyoteLeft > 0)) {
                 them. <span class="pf-key">↑</span>/<span class="pf-key">Space</span> to jump.
             </p>
             <div class="diagram">
-                <canvas id="pfVariableCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfVariableCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Variable jump height"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfVariableOn" checked> variable height (release to cut)</label>
@@ -221,21 +221,21 @@ if (vy >= 0) jumping = false;</code></pre>
                 the arc trail; tune the three gravities.
             </p>
             <div class="diagram">
-                <canvas id="pfGravityFeelCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfGravityFeelCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Apex hangtime, asymmetric gravity &amp; fast-fall"></canvas>
             </div>
             <div class="controls">
-                <span class="pf-slider">rise g
+                <label class="pf-slider">rise g
                     <input type="range" id="pfGravRise" min="800" max="2600" step="50" value="1400">
                     <span class="val" id="pfGravRiseVal">1400</span>
-                </span>
-                <span class="pf-slider">fall g
+                </label>
+                <label class="pf-slider">fall g
                     <input type="range" id="pfGravFall" min="800" max="3000" step="50" value="2200">
                     <span class="val" id="pfGravFallVal">2200</span>
-                </span>
-                <span class="pf-slider">apex band
+                </label>
+                <label class="pf-slider">apex band
                     <input type="range" id="pfGravApex" min="0" max="300" step="10" value="130">
                     <span class="val" id="pfGravApexVal">130</span>
-                </span>
+                </label>
                 <button id="pfGravityFeelReset">↻ Reset</button>
             </div>
             <div id="pfGravityFeelHud" class="info-display" style="font-family:monospace;">click, then jump…</div>
@@ -274,7 +274,7 @@ vy = Math.min(vy + g * dt, TERMINAL);</code></pre>
                 roughly and jump; with correction on the player flashes green when it's saved.
             </p>
             <div class="diagram">
-                <canvas id="pfCornerCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfCornerCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Corner correction"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCornerOn" checked> corner correction (±8 px)</label>
@@ -381,7 +381,7 @@ else                state = Math.abs(vx) > 12 ? 'run' : 'idle';</code></pre>
                 <span class="pf-key">↓</span> to fast-fall.
             </p>
             <div class="diagram">
-                <canvas id="pfFeelLabCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfFeelLabCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: &quot;Feel Lab&quot;"></canvas>
             </div>
             <div class="controls">
                 <button id="pfLabRaw">Raw</button>
@@ -413,9 +413,13 @@ else                state = Math.abs(vx) > 12 ? 'run' : 'idle';</code></pre>
                 is the foundation it all bolts onto. <em>(Coming next commit.)</em>
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

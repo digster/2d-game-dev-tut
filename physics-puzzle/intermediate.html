@@ -17,19 +17,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🪢 Intermediate — Ropes &amp; Chains</h1>
         <p class="subtitle">Cut the Rope, from scratch. We switch from velocity physics to <em>position-based</em> Verlet, build a rope out of distance constraints, learn to swing it for momentum, and add the genre's one essential verb: the cut.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Two families of physics — why ropes want Verlet</a></li>
@@ -40,7 +40,7 @@
                 <li><a href="#cut">The cut — sever a constraint</a></li>
                 <li><a href="#mini-project">Mini-Project: "Deliver"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -86,7 +86,7 @@
                 its previous position — same result, but Verlet never names a velocity.
             </p>
             <div class="diagram">
-                <canvas id="pzVerletCanvas" class="pz-canvas" width="640" height="300"></canvas>
+                <canvas id="pzVerletCanvas" class="pz-canvas" width="640" height="300" role="img" aria-label="Demo: Verlet vs Euler — store the previous position"></canvas>
             </div>
             <div class="controls">
                 <button id="pzVerletGust">💨 Gust →</button>
@@ -139,7 +139,7 @@ integrate(gx: number, gy: number, dt: number, damping: number): void {
                 error toward the other (a pinned point doesn't move, so its partner takes the whole correction).
             </p>
             <div class="diagram">
-                <canvas id="pzConstraintCanvas" class="pz-canvas" width="640" height="320"></canvas>
+                <canvas id="pzConstraintCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: The distance constraint — nudge to rest length"></canvas>
             </div>
             <div class="controls">
                 <button id="pzConstraintReset">↻ Reset</button>
@@ -189,13 +189,13 @@ integrate(gx: number, gy: number, dt: number, damping: number): void {
                 rubber-band to steel. Grab any bead to yank it.
             </p>
             <div class="diagram">
-                <canvas id="pzRopeCanvas" class="pz-canvas" width="640" height="320"></canvas>
+                <canvas id="pzRopeCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: Building a rope — iterations are stiffness"></canvas>
             </div>
             <div class="controls">
-                <span class="pz-slider">iterations
+                <label class="pz-slider">iterations
                     <input type="range" id="pzRopeIters" min="1" max="20" step="1" value="2">
                     <span class="val" id="pzRopeItersVal">2</span>
-                </span>
+                </label>
                 <button id="pzRopeReset">↻ Reset</button>
             </div>
             <div id="pzRopeHud" class="info-display" style="font-family:monospace;">drag a bead…</div>
@@ -243,7 +243,7 @@ for (let i = 0; i &lt; N - 1; i++)
                 arc and let the swing do the rest. That timing <em>is</em> the puzzle in Cut the Rope.
             </p>
             <div class="diagram">
-                <canvas id="pzSwingCanvas" class="pz-canvas" width="640" height="320"></canvas>
+                <canvas id="pzSwingCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: Swinging &amp; momentum — timing is everything"></canvas>
             </div>
             <div class="controls">
                 <button id="pzSwingReset">↻ Reset</button>
@@ -267,7 +267,7 @@ for (let i = 0; i &lt; N - 1; i++)
                 flips it. Drop all three into the bowl.
             </p>
             <div class="diagram">
-                <canvas id="pzCutCanvas" class="pz-canvas" width="640" height="340"></canvas>
+                <canvas id="pzCutCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: The cut — sever a constraint"></canvas>
             </div>
             <div class="controls">
                 <button id="pzCutReset">↻ Reset</button>
@@ -317,7 +317,7 @@ function pzCutBlade(constraints, x0, y0, x1, y1) {
                 corrects itself.
             </p>
             <div class="diagram">
-                <canvas id="pzDeliverCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzDeliverCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: &quot;Deliver&quot;"></canvas>
             </div>
             <div class="controls">
                 <button id="pzDeliverReset">↻ Reset</button>
@@ -375,9 +375,12 @@ function pzVerletBlock(p, block) {
                 of a World-of-Goo contraption.
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. This tier is
          position-based (Verlet); the Verlet core lives in engine/constraints.js

@@ -21,19 +21,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌸 Expert — Ten Thousand Bullets</h1>
         <p class="subtitle">A boss fight runs a few hundred bullets — fine on a plain array. Danmaku at Cave density runs <em>thousands</em>, and the naive approach turns to slideshow. This tier makes it scale: object pooling, Struct-of-Arrays, spatial-hash hit detection, culling and batched rendering — 10,000 bullets at 60&nbsp;fps.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Why scale is its own problem</a></li>
@@ -44,7 +44,7 @@
                 <li><a href="#batch">Render batching — one fill, not thousands</a></li>
                 <li><a href="#mini-project">Mini-Project: "Stress Test"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -83,12 +83,12 @@
                 <code>splice</code>. Drag the count up and watch the work-ms meter (top-right) climb and spike —
                 those spikes are the garbage collector.
             </p>
-            <div class="diagram"><canvas id="bhNaiveCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhNaiveCanvas" class="bh-canvas" width="440" height="440" role="img" aria-label="Demo: The problem — allocations &amp; splice"></canvas></div>
             <div class="controls">
-                <span class="bh-slider">bullets
+                <label class="bh-slider">bullets
                     <input type="range" id="bhNaiveN" min="0" max="3500" step="100" value="1500">
                     <span class="val" id="bhNaiveNVal">1500</span>
-                </span>
+                </label>
             </div>
             <div id="bhNaiveHud" class="info-display" style="font-family:monospace;">drag the slider up…</div>
 
@@ -130,12 +130,12 @@
                 <code>Vector2D</code>) integrated in place, and the hot loop allocates <strong>nothing</strong>.
                 Same count as before — watch "new allocations last second" sit at zero, and the meter flatten.
             </p>
-            <div class="diagram"><canvas id="bhPoolCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhPoolCanvas" class="bh-canvas" width="440" height="440" role="img" aria-label="Demo: The object pool — reuse, don't garbage"></canvas></div>
             <div class="controls">
-                <span class="bh-slider">bullets
+                <label class="bh-slider">bullets
                     <input type="range" id="bhPoolN" min="0" max="3500" step="100" value="1500">
                     <span class="val" id="bhPoolNVal">1500</span>
-                </span>
+                </label>
             </div>
             <div id="bhPoolHud" class="info-display" style="font-family:monospace;">drag the slider up…</div>
 
@@ -212,12 +212,12 @@ class BHBulletPool {
                 <text x="220" y="140" style="fill:#66bb6a;">cull = copy last live → slot i, count-- (O(1))</text>
             </svg>
 
-            <div class="diagram"><canvas id="bhSoaCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhSoaCanvas" class="bh-canvas" width="440" height="440" role="img" aria-label="Demo: Struct-of-Arrays — flat Float32Arrays"></canvas></div>
             <div class="controls">
-                <span class="bh-slider">bullets
+                <label class="bh-slider">bullets
                     <input type="range" id="bhSoaN" min="0" max="10000" step="250" value="6000">
                     <span class="val" id="bhSoaNVal">6000</span>
-                </span>
+                </label>
             </div>
             <div id="bhSoaHud" class="info-display" style="font-family:monospace;">drag toward 10,000…</div>
 
@@ -274,7 +274,7 @@ class BHBulletPool {
                 only looks at the 3×3 cells around you — a couple dozen candidates instead of thousands.
                 <strong>Click, move, and toggle the hash</strong> to watch "checks this frame" collapse.
             </p>
-            <div class="diagram"><canvas id="bhHashCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhHashCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="440" height="440" role="application" aria-label="Demo: Spatial hashing — N hit-checks → ~k"></canvas></div>
             <div class="controls">
                 <label class="bh-slider"><input type="checkbox" id="bhHashOn" checked> use spatial hash</label>
             </div>
@@ -332,12 +332,12 @@ class BHBulletPool {
                 arc to <strong>one</strong> path and <code>fill()</code> once (a second pass for the white cores).
                 <strong>Toggle batching</strong> and watch the draw-ms meter.
             </p>
-            <div class="diagram"><canvas id="bhBatchCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhBatchCanvas" class="bh-canvas" width="440" height="440" role="img" aria-label="Demo: Render batching — one fill, not thousands"></canvas></div>
             <div class="controls">
-                <span class="bh-slider">bullets
+                <label class="bh-slider">bullets
                     <input type="range" id="bhBatchN" min="0" max="5000" step="100" value="3000">
                     <span class="val" id="bhBatchNVal">3000</span>
-                </span>
+                </label>
                 <label class="bh-slider"><input type="checkbox" id="bhBatchOn" checked> batched rendering</label>
             </div>
             <div id="bhBatchHud" class="info-display" style="font-family:monospace;">toggle batching…</div>
@@ -387,12 +387,12 @@ ctx.fill();   // one fill for the whole store</code></pre>
                 rendering — with a live fps + work-ms readout. <strong>Click, crank the slider, and dodge.</strong>
                 The meter should stay under the green 60&nbsp;fps line the whole way up.
             </p>
-            <div class="diagram"><canvas id="bhStressCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhStressCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="440" height="440" role="application" aria-label="Demo: &quot;Stress Test&quot;"></canvas></div>
             <div class="controls">
-                <span class="bh-slider">fire rate
+                <label class="bh-slider">fire rate
                     <input type="range" id="bhStressRate" min="1" max="24" step="1" value="12">
                     <span class="val" id="bhStressRateVal">12</span> /arm/frame
-                </span>
+                </label>
             </div>
             <div id="bhStressHud" class="info-display" style="font-family:monospace;">click the playfield and crank it up…</div>
 
@@ -453,9 +453,13 @@ const hash = new BHSpatialHash(36);
                 <em>(Lands in the next iteration.)</em>
             </div>
         </div>
-    </div>
+    </main>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies + engine. (No field.js/emitter.js: this tier builds its own
          stores — that's the lesson.) -->
@@ -464,13 +468,5 @@ const hash = new BHSpatialHash(36);
     <script src="engine/loop.js"></script>
     <script src="engine/render.js"></script>
     <script src="expert-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>
