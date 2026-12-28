@@ -18,20 +18,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎨 Beginner — Shader Foundations</h1>
         <p class="subtitle">From <code>gl_FragColor</code> to your first animated game effect — every pixel, in parallel, on the GPU</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What Is a Shader?</a></li>
@@ -46,7 +46,7 @@
                 <li><a href="#mouse">Interactivity with u_mouse</a></li>
                 <li><a href="#water">Mini-Project: Animated Water Tint</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -80,7 +80,7 @@
                 every pixel of the screen, every frame. Toggle the two mental models:
             </p>
             <div class="diagram">
-                <canvas id="cpuVsGpu" width="800" height="380"></canvas>
+                <canvas id="cpuVsGpu" width="800" height="380" role="img" aria-label="Demo: What Is a Shader?"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPipelineCPU">CPU: one shape at a time</button>
@@ -169,7 +169,7 @@ document.getElementById('btnColTeal')?.addEventListener('click', (): void =&gt; 
             </details>
 
             <div class="diagram">
-                <canvas id="firstGL" width="800" height="450"></canvas>
+                <canvas id="firstGL" width="800" height="450" role="img" aria-label="Demo: Your First Fragment Shader"></canvas>
             </div>
             <div class="controls">
                 <button id="btnColRed">Red</button>
@@ -240,7 +240,7 @@ const toy = makeShaderToy(canvas, RAW, { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="uvGL" width="800" height="450"></canvas>
+                <canvas id="uvGL" width="800" height="450" role="img" aria-label="Demo: UV Coordinates: Where Am I?"></canvas>
             </div>
             <div class="controls">
                 <button id="btnUvRaw">Raw uv</button>
@@ -316,7 +316,7 @@ const toy = makeShaderToy(canvas, CIRCLE, { info: info, param: 0.03 });</code></
             </details>
 
             <div class="diagram">
-                <canvas id="shapingGL" width="800" height="450"></canvas>
+                <canvas id="shapingGL" width="800" height="450" role="img" aria-label="Demo: Shaping Functions"></canvas>
             </div>
             <div class="controls">
                 <button id="btnShapeCircle">Soft circle</button>
@@ -416,7 +416,7 @@ const toy = makeShaderToy(canvas, buildFrag('p = rot(u_time * 0.9) * p;'), { inf
             </details>
 
             <div class="diagram">
-                <canvas id="transformsGL" width="800" height="450"></canvas>
+                <canvas id="transformsGL" width="800" height="450" role="img" aria-label="Demo: 2D Transforms"></canvas>
             </div>
             <div class="controls">
                 <button id="btnXfTranslate">Translate</button>
@@ -506,7 +506,7 @@ const toy = makeShaderToy(canvas, COOLDOWN, { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="polarGL" width="800" height="450"></canvas>
+                <canvas id="polarGL" width="800" height="450" role="img" aria-label="Demo: Polar Coordinates"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPolarRadius">Radius</button>
@@ -608,7 +608,7 @@ const toy = makeShaderToy(canvas, buildFrag('min(c, b)'), { info: info });</code
             </details>
 
             <div class="diagram">
-                <canvas id="sdfCombineGL" width="800" height="450"></canvas>
+                <canvas id="sdfCombineGL" width="800" height="450" role="img" aria-label="Demo: Combining Shapes (SDFs)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSdfUnion">Union</button>
@@ -681,7 +681,7 @@ const toy = makeShaderToy(canvas, LINEAR, { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="colorGL" width="800" height="450"></canvas>
+                <canvas id="colorGL" width="800" height="450" role="img" aria-label="Demo: Color &amp; Gradients"></canvas>
             </div>
             <div class="controls">
                 <button id="btnGradLinear">Linear</button>
@@ -755,7 +755,7 @@ const toy = makeShaderToy(canvas, FRAG, { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="timeGL" width="800" height="450"></canvas>
+                <canvas id="timeGL" width="800" height="450" role="img" aria-label="Demo: Animation with u_time"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTimePause">Pause / Resume</button>
@@ -822,7 +822,7 @@ const toy = makeShaderToy(canvas, SPOT, { info: info });</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="mouseGL" width="800" height="450"></canvas>
+                <canvas id="mouseGL" width="800" height="450" role="img" aria-label="Demo: Interactivity with u_mouse"></canvas>
             </div>
             <div class="controls">
                 <button id="btnMouseSpot">Spotlight</button>
@@ -924,7 +924,7 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info });</code></pre
             </details>
 
             <div class="diagram">
-                <canvas id="waterGL" width="800" height="450"></canvas>
+                <canvas id="waterGL" width="800" height="450" role="img" aria-label="Demo: Animated Water Tint"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWaterCalm">Calm</button>
@@ -962,7 +962,7 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info });</code></pre
             </a>
             <p style="margin-top: 20px;"><em>The Intermediate tier is live — patterns, the hash, value noise, fbm, domain warping, and an animated fire mini-project.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

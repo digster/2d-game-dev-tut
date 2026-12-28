@@ -270,7 +270,7 @@ const DEMO_HTML = {
     fluid: {
         title: "Fluid Simulation Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="fluidDemo" data-drag width="800" height="600" style="border: 1px solid #444;"></canvas>`,
+        canvasTag: `<canvas id="fluidDemo" data-drag width="800" height="600" style="border: 1px solid #444;" role="img" aria-label="Demo: Fluid Simulation"></canvas>`,
         controlsHTML: `<div class="controls" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
     <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
         <strong>Presets:</strong>
@@ -321,7 +321,7 @@ const DEMO_HTML = {
     buoyancy: {
         title: "Buoyancy Simulation Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="buoyancyDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="buoyancyDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Buoyancy"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddBox">Add Box (Floats)</button>
     <button id="btnAddStone">Add Stone (Sinks)</button>
@@ -337,7 +337,7 @@ const DEMO_HTML = {
     risingWater: {
         title: "Rising Water Challenge Demo",
         deps: ["frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="risingWaterDemo" data-keys="ArrowUp ArrowLeft ArrowRight" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="risingWaterDemo" data-keys="ArrowUp ArrowLeft ArrowRight" width="800" height="500" role="application" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Rising Water Mechanics"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnStartRising">Start Water Rising</button>
     <button id="btnStopRising">Stop</button>
@@ -351,7 +351,7 @@ const DEMO_HTML = {
     sph: {
         title: "SPH Water Particles Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="sphDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="sphDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding SPH"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddWater">Add Water Particles</button>
     <button id="btnAddBarrier">Add Barrier (Click Canvas)</button>
@@ -369,7 +369,7 @@ const DEMO_HTML = {
     flowPuzzle: {
         title: "Water Flow Puzzle Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="flowPuzzleDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="flowPuzzleDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Flow Puzzles"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnRelease">Release Water</button>
     <button id="btnAddPlatform">Add Platform (Blocks Water)</button>
@@ -383,12 +383,12 @@ const DEMO_HTML = {
     wind: {
         title: "Wind Field Simulation Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="windCanvas" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="windCanvas" width="800" height="500" role="img" aria-label="Demo: Wind Field Visualization"></canvas>`,
         controlsHTML: `<div class="controls">
     <label>Wind Strength: <span id="windStrengthDisplay">1.0</span></label>
-    <input type="range" id="windStrengthSlider" min="0" max="3" step="0.1" value="1.0">
+    <input type="range" id="windStrengthSlider" aria-label="Wind strength" min="0" max="3" step="0.1" value="1.0">
     <label>Turbulence: <span id="turbulenceDisplay">0.5</span></label>
-    <input type="range" id="turbulenceSlider" min="0" max="2" step="0.1" value="0.5">
+    <input type="range" id="turbulenceSlider" aria-label="Turbulence" min="0" max="2" step="0.1" value="0.5">
     <button id="toggleWindVectors">Toggle Wind Vectors</button>
     <button id="resetWindDemo">Reset</button>
 </div>
@@ -399,10 +399,10 @@ const DEMO_HTML = {
     terrain: {
         title: "Destructible Terrain Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="terrainCanvas" data-drag data-raw-pixels width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="terrainCanvas" data-drag data-raw-pixels width="800" height="500" role="img" aria-label="Demo: Pixel-Based Destructible Terrain"></canvas>`,
         controlsHTML: `<div class="controls">
     <label>Explosion Size: <span id="explosionSizeDisplay">30</span></label>
-    <input type="range" id="explosionSizeSlider" min="10" max="80" step="5" value="30">
+    <input type="range" id="explosionSizeSlider" aria-label="Explosion size" min="10" max="80" step="5" value="30">
     <button id="addBall">Drop Ball</button>
     <button id="resetTerrain">Reset Terrain</button>
 </div>
@@ -413,7 +413,7 @@ const DEMO_HTML = {
     thermal: {
         title: "Fire Spread Simulation Demo",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="thermalCanvas" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="thermalCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Fire Spread &amp; Burning"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="placeMaterial" class="material-wood">Place Wood</button>
     <button id="placeGrass">Place Grass</button>
@@ -2574,16 +2574,14 @@ const materialButtons = {
     water: document.getElementById('placeWater')
 };
 
-function setActiveMaterial(button, material) {
-    // Remove active class from all
-    Object.values(materialButtons).forEach(btn => {
-        btn.style.backgroundColor = '';
-        btn.style.fontWeight = '';
-    });
+// Highlight the chosen tool; exactly one is active at a time
+const igniteButton = document.getElementById('ignite');
+function highlight(chosen) {
+    for (const btn of [...Object.values(materialButtons), igniteButton]) btn.classList.toggle('active', btn === chosen);
+}
 
-    // Set active
-    button.style.backgroundColor = '#2a2a2a';
-    button.style.fontWeight = 'bold';
+function setActiveMaterial(button, material) {
+    highlight(button);
     currentMaterial = material;
     placingMode = 'material';
 }
@@ -2604,15 +2602,9 @@ materialButtons.water.addEventListener('click', () => {
     setActiveMaterial(materialButtons.water, MATERIALS.WATER);
 });
 
-document.getElementById('ignite').addEventListener('click', () => {
+igniteButton.addEventListener('click', () => {
     placingMode = 'fire';
-    // Highlight ignite button
-    Object.values(materialButtons).forEach(btn => {
-        btn.style.backgroundColor = '';
-        btn.style.fontWeight = '';
-    });
-    document.getElementById('ignite').style.backgroundColor = '#2a2a2a';
-    document.getElementById('ignite').style.fontWeight = 'bold';
+    highlight(igniteButton);
 });
 
 document.getElementById('resetThermal').addEventListener('click', () => {

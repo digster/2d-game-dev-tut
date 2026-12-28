@@ -17,19 +17,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>💥 Expert — Destruction &amp; Debris</h1>
         <p class="subtitle">Break things on purpose. Impact thresholds read the impulse we already compute, Voronoi pre-fracture turns a shape into latent shards, a pool keeps debris cheap, a load graph tells you which support to knock out — and dust, shake and hitstop make it all <em>feel</em> violent.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Destruction is built on numbers you already have</a></li>
@@ -40,7 +40,7 @@
                 <li><a href="#juice">Juice — dust, screen shake, hitstop</a></li>
                 <li><a href="#mini-project">Mini-Project: "Demolition"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -80,12 +80,12 @@
                 <strong>shatters</strong> (and puffs dust). Low threshold → a house of cards; high threshold →
                 a fortress. Same wall, same ball — the only variable is how much punishment a block tolerates.
             </p>
-            <div class="diagram"><canvas id="pzImpactCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzImpactCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Impact thresholds — how hard was that hit?"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">break threshold
+                <label class="pz-slider">break threshold
                     <input type="range" id="pzImpactThreshold" min="20" max="400" step="10" value="120">
                     <span class="val" id="pzImpactThresholdVal">120</span>
-                </span>
+                </label>
                 <button id="pzImpactReset">↻ Rebuild wall</button>
             </div>
             <div id="pzImpactHud" class="info-display" style="font-family:monospace;">drag to fling a ball at the wall…</div>
@@ -128,12 +128,12 @@ b.impact += jn;
                 faint lines are the latent cracks, computed before any impact. Click the pane to reveal them as
                 real falling fragments.
             </p>
-            <div class="diagram"><canvas id="pzFractureCanvas" class="pz-canvas" width="640" height="320"></canvas></div>
+            <div class="diagram"><canvas id="pzFractureCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: Voronoi pre-fracture — latent shards"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">shards
+                <label class="pz-slider">shards
                     <input type="range" id="pzFractureN" min="3" max="24" step="1" value="10">
                     <span class="val" id="pzFractureNVal">10</span>
-                </span>
+                </label>
                 <button id="pzFractureReset">↻ Rebuild pane</button>
             </div>
             <div id="pzFractureHud" class="info-display" style="font-family:monospace;">click the pane to shatter it…</div>
@@ -178,12 +178,12 @@ for (const j of otherSeeds) {
                 oldest pieces retired as new ones arrive. Click to drop-and-shatter blocks and watch the active
                 count hold steady at the cap no matter how fast you click.
             </p>
-            <div class="diagram"><canvas id="pzDebrisCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzDebrisCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Debris &amp; pooling — keep it bounded"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">debris cap
+                <label class="pz-slider">debris cap
                     <input type="range" id="pzDebrisCap" min="20" max="160" step="10" value="70">
                     <span class="val" id="pzDebrisCapVal">70</span>
-                </span>
+                </label>
                 <button id="pzDebrisReset">↻ Clear</button>
             </div>
             <div id="pzDebrisHud" class="info-display" style="font-family:monospace;">click to shatter a block…</div>
@@ -205,7 +205,7 @@ for (const j of otherSeeds) {
                 load-bearing</strong> block to remove it, and watch the structure above lose its support and
                 collapse.
             </p>
-            <div class="diagram"><canvas id="pzStressCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzStressCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Structural stress — knock out the keystone"></canvas></div>
             <div class="controls"><button id="pzStressReset">↻ Rebuild</button></div>
             <div id="pzStressHud" class="info-display" style="font-family:monospace;">click a load-bearing block…</div>
 
@@ -244,7 +244,7 @@ b.color = loadColor(t);</code></pre>
                 and a few frames of <strong>hitstop</strong> (freeze the whole sim — the beat that makes an
                 impact land). Toggle each and fling a ball to feel the difference.
             </p>
-            <div class="diagram"><canvas id="pzJuiceCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzJuiceCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Juice — dust, screen shake, hitstop"></canvas></div>
             <div class="controls">
                 <label class="pz-slider"><input type="checkbox" id="pzJuiceDust" checked> dust</label>
                 <label class="pz-slider"><input type="checkbox" id="pzJuiceShake" checked> screen shake</label>
@@ -286,13 +286,13 @@ let trauma = 0, hitstop = 0;</code></pre>
             <span class="level-indicator level-expert">EXPERT</span>
             <h2>🎮 Mini-Project: "Demolition"</h2>
             <p>
-                Everything at once. A tower of blocks — the <span style="color:#b8743b;">orange</span> ones are
+                Everything at once. A tower of blocks — the <span style="color:#d58d50;">orange</span> ones are
                 brittle and <strong>shatter into debris</strong> on a hard enough hit; the gold ones just topple.
                 You get <strong>three wrecking balls</strong> on a slingshot. <strong>Bring the whole tower down
                 below the red line.</strong> Impact thresholds, Voronoi fracture, debris, and juice, all working
                 together.
             </p>
-            <div class="diagram"><canvas id="pzDemolishCanvas" class="pz-canvas" width="640" height="360"></canvas></div>
+            <div class="diagram"><canvas id="pzDemolishCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: &quot;Demolition&quot;"></canvas></div>
             <div class="controls"><button id="pzDemolishReset">↻ Reset</button></div>
             <div id="pzDemolishHud" class="info-display" style="font-family:monospace;">drag from the peg to launch a wrecking ball…</div>
         </div>
@@ -315,7 +315,7 @@ let trauma = 0, hitstop = 0;</code></pre>
                 and the grand capstone <em>"Rube"</em> — every mechanic in one world. <strong>It completes the track.</strong>
             </div>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

@@ -19,7 +19,7 @@
             padding: 10px 14px; color: #c9d1d9; height: 210px; overflow-y: auto; line-height: 1.5;
         }
         .rl-log .you { color: #7CF2C8; } .rl-log .mob { color: #ef5350; }
-        .rl-log .good { color: #66bb6a; } .rl-log .warn { color: #ffa726; } .rl-log .dim { color: #6b7488; }
+        .rl-log .good { color: #66bb6a; } .rl-log .warn { color: #ffa726; } .rl-log .dim { color: #8b94a8; }
         .rl-play-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
         .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
         /* Generation-demo controls read better on their own lines */
@@ -29,19 +29,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏗️ Intermediate — Building the Dungeon</h1>
         <p class="subtitle">Your room was hand-typed. Real roguelikes deal a fresh dungeon every run. Time to generate one — rooms, corridors, BSP, and organic caves — all from a seed.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">From one room to a whole dungeon</a></li>
@@ -52,7 +52,7 @@
                 <li><a href="#populate">Populating &amp; the connectivity guarantee (flood fill)</a></li>
                 <li><a href="#mini-project">Mini-Project: "Explore the Dungeon"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -88,7 +88,7 @@
                 otherwise carve its interior to floor. Crank the attempts slider — past a point, new rooms
                 can't find space and get rejected, so "attempts" and "rooms placed" diverge.
             </p>
-            <div class="diagram"><canvas id="rlRoomsCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlRoomsCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: Placing rooms (and rejecting overlaps)"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlRoomsSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label>Attempts <input type="range" id="rlRoomsAttempts" min="5" max="60" value="24" style="width:160px;"><span class="val" id="rlRoomsAttemptsVal">24</span></label>
@@ -152,7 +152,7 @@ function roomsOverlap(a: Room, b: Room, margin: number): boolean {
                 connection graph to see which centers got wired, and flip the elbow direction to vary the
                 tunnel shapes.
             </p>
-            <div class="diagram"><canvas id="rlCorrCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlCorrCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: Connecting rooms with corridors"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlCorrSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label><input type="checkbox" id="rlCorrGraph" checked> Show connection graph</label>
@@ -216,7 +216,7 @@ function connectRooms(level, rng, rooms, randomElbow) {
                 the recursion and the dungeon is connected by construction. Toggle the partition overlay to
                 see the tree of splits.
             </p>
-            <div class="diagram"><canvas id="rlBspCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlBspCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: BSP partitioning — the structured classic"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlBspSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label>Max depth <input type="range" id="rlBspDepth" min="2" max="6" value="4" style="width:140px;"><span class="val" id="rlBspDepthVal">4</span></label>
@@ -290,7 +290,7 @@ function bspConnect(node: BspNode, level: Level, rng: RogueRng): Room | null {
                 live; add walkers for bigger, branchier caves (but note — extra walkers start at random
                 spots, so they can leave <em>disconnected</em> pockets, which the next demo catches).
             </p>
-            <div class="diagram"><canvas id="rlDrunkCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlDrunkCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: Drunkard's walk — the organic alternative"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlDrunkSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label>Fill % <input type="range" id="rlDrunkFill" min="15" max="55" value="35" style="width:140px;"><span class="val" id="rlDrunkFillVal">35%</span></label>
@@ -351,7 +351,7 @@ function drunkardsWalk(level, rng, { targetFloor }) {
                 isolated pockets light up <span style="color:#ef5350">red</span>. "Keep largest region" walls
                 those pockets off so the floor is guaranteed solvable.
             </p>
-            <div class="diagram"><canvas id="rlPopCanvas" class="rl-canvas" width="700" height="392"></canvas></div>
+            <div class="diagram"><canvas id="rlPopCanvas" class="rl-canvas" width="700" height="392" role="img" aria-label="Demo: Populating &amp; the connectivity guarantee (flood fill)"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlPopSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <label>Generator
@@ -428,7 +428,7 @@ function floodFill(level, sx, sy) {
             </p>
             <div class="rl-play-row">
                 <div class="rl-col" style="min-width:min(440px, 100%);">
-                    <div class="diagram"><canvas id="rlExpCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait &gt;:Stairs" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+                    <div class="diagram"><canvas id="rlExpCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait &gt;:Stairs" class="rl-canvas" width="700" height="420" tabindex="0" role="application" aria-label="Demo: — &quot;Explore the Dungeon&quot;"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlExpSeed" value="1337" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlExpRestart">↻ New game (apply seed)</button>
@@ -474,7 +474,7 @@ function floodFill(level, sx, sy) {
             <a href="advanced.html" class="nav-button" style="font-size: 1.2em; padding: 20px 40px;">Continue to Advanced →</a>
             <p style="margin-top: 20px;"><em>Advanced isn't written yet — coming in the next phase. Track progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

@@ -12,19 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎮 Beginner's Guide to Game Math</h1>
         <p class="subtitle">Master the foundations - Vectors, operations, and basic game systems</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="index.html" class="nav-button">← Home</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Guide</div>
             <ul>
                 <li><a href="#intro">Why Math Matters in Games</a></li>
@@ -35,7 +35,7 @@
                 <li><a href="#game-systems">Building Your First Game System</a></li>
                 <li><a href="#matrices">Matrix Transformations</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRODUCTION -->
         <div id="intro" class="section">
@@ -85,7 +85,7 @@
 
             <h3>Interactive Demo: Understanding Vectors</h3>
             <div class="diagram">
-                <canvas id="vectorBasics" width="800" height="400"></canvas>
+                <canvas id="vectorBasics" width="800" height="400" role="img" aria-label="Demo: Understanding Vectors"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSimpleVector">Show Simple Vector</button>
@@ -483,7 +483,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Play with Vectors!</h3>
             <div class="diagram">
-                <canvas id="vectorPlayground" data-drag width="800" height="500"></canvas>
+                <canvas id="vectorPlayground" data-drag width="800" height="500" role="img" aria-label="Demo: Play with Vectors!"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddObject">Add Moving Object</button>
@@ -635,7 +635,7 @@ player.add(direction);</code></pre>
 
             <h3>Interactive Demo: Normalization</h3>
             <div class="diagram">
-                <canvas id="normalizeDemo" data-keys="w a s d" width="800" height="400"></canvas>
+                <canvas id="normalizeDemo" data-keys="w a s d" width="800" height="400" role="application" aria-label="Demo: Normalization"></canvas>
             </div>
             <div class="controls">
                 <button id="btnToggleNormalize">Toggle Normalization</button>
@@ -711,7 +711,7 @@ if (dotProduct > 0) {
 
             <h3>Interactive Demo: Dot Product</h3>
             <div class="diagram">
-                <canvas id="dotProductDemo" width="800" height="400"></canvas>
+                <canvas id="dotProductDemo" width="800" height="400" role="img" aria-label="Demo: Dot Product"></canvas>
             </div>
             <div id="dotInfo" class="info-display">Move your mouse to see the dot product change</div>
 
@@ -1123,7 +1123,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Advanced Vector Operations</h3>
             <div class="diagram">
-                <canvas id="advancedVectorDemo" width="800" height="500"></canvas>
+                <canvas id="advancedVectorDemo" width="800" height="500" role="img" aria-label="Demo: Advanced Vector Operations"></canvas>
             </div>
             <div class="controls">
                 <button id="btnChaseDemo">Enemy Chase Player</button>
@@ -1667,7 +1667,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Trigonometry in Action</h3>
             <div class="diagram">
-                <canvas id="trigDemo" width="800" height="500"></canvas>
+                <canvas id="trigDemo" width="800" height="500" role="img" aria-label="Demo: Trigonometry in Action"></canvas>
             </div>
             <div class="controls">
                 <button id="btnOrbit">Circular Orbit</button>
@@ -2163,7 +2163,7 @@ class Character {
 
             <h3>Interactive Demo: Advanced Trigonometry</h3>
             <div class="diagram">
-                <canvas id="advancedTrigDemo" width="800" height="500"></canvas>
+                <canvas id="advancedTrigDemo" width="800" height="500" role="img" aria-label="Demo: Advanced Trigonometry"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSpiralDemo">Spiral Motion</button>
@@ -2504,7 +2504,7 @@ class AnimatedObject {
 
             <h3>Interactive Demo: Easing Comparison</h3>
             <div class="diagram">
-                <canvas id="easingDemo" width="800" height="500"></canvas>
+                <canvas id="easingDemo" width="800" height="500" role="img" aria-label="Demo: Easing Comparison"></canvas>
             </div>
             <div class="controls">
                 <button id="btnLinear">Linear</button>
@@ -2607,7 +2607,7 @@ class Player {
 
             <h3>Interactive Demo: Complete Game</h3>
             <div class="diagram">
-                <canvas id="gameDemo" data-keys="w a s d" width="800" height="600"></canvas>
+                <canvas id="gameDemo" data-keys="w a s d" width="800" height="600" role="application" aria-label="Demo: Complete Game"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddEnemy">Add Enemy</button>
@@ -2941,7 +2941,7 @@ class SpiralMissile extends HomingMissile {
 
             <h3>Interactive Demo: Homing Missiles</h3>
             <div class="diagram">
-                <canvas id="homingMissileDemo" width="800" height="600"></canvas>
+                <canvas id="homingMissileDemo" width="800" height="600" role="img" aria-label="Demo: Homing Missiles"></canvas>
             </div>
             <div class="controls">
                 <button id="btnLaunchMissile">Launch Missile</button>
@@ -3088,7 +3088,7 @@ class SpiralMissile extends HomingMissile {
 
             <h3>Interactive Demo: Transformations</h3>
             <div class="diagram">
-                <canvas id="matrixDemo" width="800" height="400"></canvas>
+                <canvas id="matrixDemo" width="800" height="400" role="img" aria-label="Demo: Transformations"></canvas>
             </div>
             <div class="controls">
                 <button id="btnRotate">Rotate</button>
@@ -3110,7 +3110,7 @@ class SpiralMissile extends HomingMissile {
                 Continue to Intermediate →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

@@ -72,20 +72,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🗡️ Roguelike / Dungeon Crawler</h1>
         <p class="subtitle">End-to-end track — build a complete, turn-based, deterministic grid roguelike (NetHack / Brogue / DCSS style) from an empty canvas to a playable, seed-shareable dungeon dive.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
-            <a href="index.html" class="nav-button active">Track Index</a>
+            <a href="index.html" class="nav-button active" aria-current="page">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner →</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
             <a href="expert.html" class="nav-button">Expert →</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- What we're building -->
         <div class="section">
@@ -269,7 +269,7 @@
             </p>
             <div class="info-display" id="scaffoldCheck" style="font-family: monospace;">running…</div>
             <div class="diagram" style="margin-top: 16px;">
-                <canvas id="scaffoldCanvas" width="396" height="220"></canvas>
+                <canvas id="scaffoldCanvas" width="396" height="220" role="img" aria-label="Demo: Scaffold Self-Check"></canvas>
             </div>
             <p style="color:#9e9e9e; font-size:0.9em;">
                 That little room — walls (<code>#</code>), floor (<code>·</code>), down-stairs
@@ -277,7 +277,7 @@
                 same <code>Level</code> + <code>drawGlyphGrid</code> the whole track is built on.
             </p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

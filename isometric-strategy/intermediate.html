@@ -26,21 +26,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Intermediate — Maps, Units &amp; Camera</h1>
         <p class="subtitle">Build a real tile-map data model, draw layers in the right order, pan/zoom the camera, and put a walking unit on the grid</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#tile-map">Tile-Map Data Structure</a></li>
@@ -52,7 +52,7 @@
                 <li><a href="#animation">Sprite-Frame Animation, State Machines &amp; Easing</a></li>
                 <li><a href="#mini-project">Mini-Project: Click-to-Walk</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- TILE-MAP DATA STRUCTURE -->
@@ -187,7 +187,7 @@ map.set(3, 2, 'stone');</code></pre>
             <h3>The map, rendered</h3>
             <p>The TileMap above, drawn with one diamond per cell, color-coded by terrain.</p>
             <div class="diagram">
-                <canvas id="tileMapDemo" width="800" height="380"></canvas>
+                <canvas id="tileMapDemo" width="800" height="380" role="img" aria-label="Demo: Tile-Map Data Structure"></canvas>
             </div>
             <div id="tileMapDemoInfo" class="info-display">12×10 tile map with a river, beaches and a stone outcrop</div>
         </div>
@@ -284,7 +284,7 @@ map.set(3, 2, 'stone');</code></pre>
             <h3>See it pass by pass</h3>
             <p>Toggle each layer on or off to see the contribution of each pass.</p>
             <div class="diagram">
-                <canvas id="layersDemo" width="800" height="420"></canvas>
+                <canvas id="layersDemo" width="800" height="420" role="img" aria-label="Demo: Terrain Layers (Ground / Decoration / Entity)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnLayerGround" class="active">Ground</button>
@@ -379,7 +379,7 @@ for (const it of ordered) {
             </details>
 
             <div class="diagram">
-                <canvas id="depthSortDemo" width="800" height="420"></canvas>
+                <canvas id="depthSortDemo" width="800" height="420" role="img" aria-label="Demo: Depth Sorting (Painter's Algorithm)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSortOn" class="active">Depth sort ON</button>
@@ -471,7 +471,7 @@ for (const it of ordered) {
                 regardless — proof that picking works through the camera transform.
             </p>
             <div class="diagram">
-                <canvas id="cameraDemo" data-drag width="800" height="440" tabindex="0"></canvas>
+                <canvas id="cameraDemo" data-drag width="800" height="440" tabindex="0" role="img" aria-label="Demo: Camera: Pan, Edge-Scroll, Zoom"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCamReset">Reset camera</button>
@@ -587,7 +587,7 @@ for (const it of ordered) {
             <h3>Try it</h3>
             <p>Click anywhere on the grid to set the unit's destination. Watch the fractional tile coords update.</p>
             <div class="diagram">
-                <canvas id="unitDemo" width="800" height="420"></canvas>
+                <canvas id="unitDemo" width="800" height="420" role="img" aria-label="Demo: Spawning Units &amp; Tile-to-Tile Movement"></canvas>
             </div>
             <div id="unitDemoInfo" class="info-display">Click a tile to send the unit there.</div>
         </div>
@@ -643,7 +643,7 @@ function facingFromVelocity(vx: number, vy: number): Direction | null {
             <h3>Visualize the 8 directions</h3>
             <p>Drag the arrow head around. The label shows which of the 8 directions you'd pick.</p>
             <div class="diagram">
-                <canvas id="eightDirDemo" data-drag width="800" height="400"></canvas>
+                <canvas id="eightDirDemo" data-drag width="800" height="400" role="img" aria-label="Demo: 8-Direction Sprite Selection"></canvas>
             </div>
             <div id="eightDirDemoInfo" class="info-display">Drag the arrow head to see which direction wins.</div>
         </div>
@@ -763,7 +763,7 @@ function facingFromVelocity(vx: number, vy: number): Direction | null {
             </details>
 
             <div class="diagram">
-                <canvas id="walkerDemo" width="800" height="320"></canvas>
+                <canvas id="walkerDemo" width="800" height="320" role="img" aria-label="Demo: Sprite-Frame Animation, State Machines &amp; Easing: 1. Sprite-frame cycling"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWalkerPlay" class="active">⏸ Pause</button>
@@ -881,7 +881,7 @@ class AnimationStateMachine&lt;T&gt; {
             </details>
 
             <div class="diagram">
-                <canvas id="stateMachineDemo" width="800" height="340"></canvas>
+                <canvas id="stateMachineDemo" width="800" height="340" role="img" aria-label="Demo: Sprite-Frame Animation, State Machines &amp; Easing: 2. Animation state machine &amp; per-frame events"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSMIdle" class="active">😐 Idle</button>
@@ -943,7 +943,7 @@ const easeInOutCubic: EaseFn = (t) =&gt; t &lt; 0.5
                 each panel shows how the eased value rises over the duration.
             </p>
             <div class="diagram">
-                <canvas id="easingDemo" width="800" height="320"></canvas>
+                <canvas id="easingDemo" width="800" height="320" role="img" aria-label="Demo: Sprite-Frame Animation, State Machines &amp; Easing: 3. Easing curves: snappy &gt; linear"></canvas>
             </div>
             <div class="controls">
                 <button id="btnEasingRestart">▶ Restart</button>
@@ -1060,7 +1060,7 @@ function step(dt: number): void {
             </details>
 
             <div class="diagram">
-                <canvas id="miniProject" data-drag width="800" height="500" tabindex="0"></canvas>
+                <canvas id="miniProject" data-drag width="800" height="500" tabindex="0" role="img" aria-label="Demo: Click-to-Walk"></canvas>
             </div>
             <div class="controls">
                 <button id="btnMiniReset">Reset</button>
@@ -1088,7 +1088,7 @@ function step(dt: number): void {
             </a>
             <p style="margin-top: 20px;"><em>Expert isn't written yet — coming next phase. Track progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

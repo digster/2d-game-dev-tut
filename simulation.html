@@ -12,19 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌊 Simulation Systems</h1>
         <p class="subtitle">Advanced simulation techniques - Fluids, cloth, and realistic effects</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="index.html" class="nav-button">← Home</a>
             <a href="expert.html" class="nav-button">Expert</a>
-            <a href="simulation.html" class="nav-button active">Simulation</a>
-        </div>
+            <a href="simulation.html" class="nav-button active" aria-current="page">Simulation</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Guide</div>
             <ul>
                 <li><a href="#fluid-dynamics">Fluid Dynamics Simulation (Grid-Based)</a></li>
@@ -40,7 +40,7 @@
                 <li><a href="#destructible-terrain">Destructible Terrain</a></li>
                 <li><a href="#thermal-simulation">Thermal Simulation</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- FLUID DYNAMICS -->
         <div id="fluid-dynamics" class="section">
@@ -660,7 +660,7 @@ animate();</code></pre>
                 <strong>🖱️ How to Use:</strong> Click and drag on the canvas below to add fluid and watch it flow! Try different presets and features below.
             </div>
             <div class="diagram">
-                <canvas id="fluidDemo" data-drag width="800" height="600" style="border: 1px solid #444;"></canvas>
+                <canvas id="fluidDemo" data-drag width="800" height="600" style="border: 1px solid #444;" role="img" aria-label="Demo: Fluid Simulation"></canvas>
             </div>
 
             <div class="controls" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
@@ -879,7 +879,7 @@ function applyBuoyancy(object: BuoyantObject, waterLevel: number): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="buoyancyDemo" width="800" height="500"></canvas>
+                    <canvas id="buoyancyDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Buoyancy"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnAddBox">Add Box (Floats)</button>
@@ -999,7 +999,7 @@ function updatePlayer(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="risingWaterDemo" data-keys="ArrowUp ArrowLeft ArrowRight" width="800" height="500"></canvas>
+                    <canvas id="risingWaterDemo" data-keys="ArrowUp ArrowLeft ArrowRight" width="800" height="500" role="application" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Rising Water Mechanics"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnStartRising">Start Water Rising</button>
@@ -1132,7 +1132,7 @@ function updateSPHParticles(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="sphDemo" width="800" height="500"></canvas>
+                    <canvas id="sphDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding SPH"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnAddWater">Add Water Particles</button>
@@ -1254,7 +1254,7 @@ function updateFlowParticles(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="flowPuzzleDemo" width="800" height="500"></canvas>
+                    <canvas id="flowPuzzleDemo" width="800" height="500" role="img" aria-label="Demo: Fluid Dynamics as Game Mechanics: Understanding Flow Puzzles"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnRelease">Release Water</button>
@@ -1628,13 +1628,13 @@ function updateWindParticles(): void {
                 <p>Watch particles flow through a dynamic wind field! Click to create wind gusts.</p>
 
                 <div class="diagram">
-                    <canvas id="windCanvas" width="800" height="500"></canvas>
+                    <canvas id="windCanvas" width="800" height="500" role="img" aria-label="Demo: Wind Field Visualization"></canvas>
                 </div>
                 <div class="controls">
                     <label>Wind Strength: <span id="windStrengthDisplay">1.0</span></label>
-                    <input type="range" id="windStrengthSlider" min="0" max="3" step="0.1" value="1.0">
+                    <input type="range" id="windStrengthSlider" aria-label="Wind strength" min="0" max="3" step="0.1" value="1.0">
                     <label>Turbulence: <span id="turbulenceDisplay">0.5</span></label>
-                    <input type="range" id="turbulenceSlider" min="0" max="2" step="0.1" value="0.5">
+                    <input type="range" id="turbulenceSlider" aria-label="Turbulence" min="0" max="2" step="0.1" value="0.5">
                     <button id="toggleWindVectors">Toggle Wind Vectors</button>
                     <button id="resetWindDemo">Reset</button>
                 </div>
@@ -1949,11 +1949,11 @@ function updateBalls(): void {
                 <p>Click and drag to destroy terrain! Drop balls to see physics interact with the destroyed areas.</p>
 
                 <div class="diagram">
-                    <canvas id="terrainCanvas" data-drag data-raw-pixels width="800" height="500"></canvas>
+                    <canvas id="terrainCanvas" data-drag data-raw-pixels width="800" height="500" role="img" aria-label="Demo: Pixel-Based Destructible Terrain"></canvas>
                 </div>
                 <div class="controls">
                     <label>Explosion Size: <span id="explosionSizeDisplay">30</span></label>
-                    <input type="range" id="explosionSizeSlider" min="10" max="80" step="5" value="30">
+                    <input type="range" id="explosionSizeSlider" aria-label="Explosion size" min="10" max="80" step="5" value="30">
                     <button id="addBall">Drop Ball</button>
                     <button id="resetTerrain">Reset Terrain</button>
                 </div>
@@ -2018,7 +2018,7 @@ function updateBalls(): void {
                 <p>Place materials and ignite fires! Watch realistic fire propagation with particle effects.</p>
 
                 <div class="diagram">
-                    <canvas id="thermalCanvas" data-drag width="800" height="500"></canvas>
+                    <canvas id="thermalCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Fire Spread &amp; Burning"></canvas>
                 </div>
                 <div class="controls">
                     <button id="placeMaterial" class="material-wood">Place Wood</button>
@@ -2228,7 +2228,7 @@ spreadFire(i: number, j: number): void {
     <script src="shared/page.js"></script>
     <script src="shared/canvas-setup.js"></script>
     <script src="shared/touch-keys.js"></script>
-    </div>
+    </main>
 
     <!-- Export Demo Feature -->
     <!-- canvasPoint() and nextFrame() -->
@@ -4426,16 +4426,14 @@ spreadFire(i: number, j: number): void {
                 water: document.getElementById('placeWater')
             };
 
-            function setActiveMaterial(button, material) {
-                // Remove active class from all
-                Object.values(materialButtons).forEach(btn => {
-                    btn.style.backgroundColor = '';
-                    btn.style.fontWeight = '';
-                });
+            // Highlight the chosen tool; exactly one is active at a time
+            const igniteButton = document.getElementById('ignite');
+            function highlight(chosen) {
+                for (const btn of [...Object.values(materialButtons), igniteButton]) btn.classList.toggle('active', btn === chosen);
+            }
 
-                // Set active
-                button.style.backgroundColor = '#2a2a2a';
-                button.style.fontWeight = 'bold';
+            function setActiveMaterial(button, material) {
+                highlight(button);
                 currentMaterial = material;
                 placingMode = 'material';
             }
@@ -4456,15 +4454,9 @@ spreadFire(i: number, j: number): void {
                 setActiveMaterial(materialButtons.water, MATERIALS.WATER);
             });
 
-            document.getElementById('ignite').addEventListener('click', () => {
+            igniteButton.addEventListener('click', () => {
                 placingMode = 'fire';
-                // Highlight ignite button
-                Object.values(materialButtons).forEach(btn => {
-                    btn.style.backgroundColor = '';
-                    btn.style.fontWeight = '';
-                });
-                document.getElementById('ignite').style.backgroundColor = '#2a2a2a';
-                document.getElementById('ignite').style.fontWeight = 'bold';
+                highlight(igniteButton);
             });
 
             document.getElementById('resetThermal').addEventListener('click', () => {

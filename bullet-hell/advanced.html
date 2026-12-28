@@ -16,19 +16,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌸 Advanced — The Boss Fight</h1>
         <p class="subtitle">Patterns become a fight. We give an enemy HP and movement, write its attacks as data-driven <em>spell cards</em>, switch cards at HP thresholds, nest emitters inside bullets, arm the player with a defensive bomb, and tie it together into a scored two-phase duel.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">From a pattern to a fight</a></li>
@@ -39,7 +39,7 @@
                 <li><a href="#bomb">The bomb — clear the screen, on a stock</a></li>
                 <li><a href="#mini-project">Mini-Project: "Spell Card Duel"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -77,7 +77,7 @@
                 hold <span class="bh-key">Z</span> to shoot it down</strong> — the health bar drains as your
                 shots land.
             </p>
-            <div class="diagram"><canvas id="bhBossCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhBossCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: The boss entity — HP, movement, a health bar"></canvas></div>
             <div class="controls"><button id="bhBossReset">↻ Restart</button></div>
             <div id="bhBossHud" class="info-display" style="font-family:monospace;">click the playfield · Z to shoot…</div>
 
@@ -136,7 +136,7 @@
                 ring burst, then a spiral, then an aimed fan, then loops — and it's pure data. <strong>Click and
                 dodge</strong> while it plays itself.
             </p>
-            <div class="diagram"><canvas id="bhScriptCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhScriptCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: Attack scripts — a spell card as data"></canvas></div>
             <div id="bhScriptHud" class="info-display" style="font-family:monospace;">click the playfield…</div>
 
             <details>
@@ -194,7 +194,7 @@ class BHSpellCard {
                 starts clean (and the player gets a breath). <strong>Shoot the bar down past 50%</strong> to
                 trigger phase two.
             </p>
-            <div class="diagram"><canvas id="bhPhaseCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhPhaseCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: Phases — HP thresholds &amp; screen-clear transitions"></canvas></div>
             <div class="controls"><button id="bhPhaseReset">↻ Restart</button></div>
             <div id="bhPhaseHud" class="info-display" style="font-family:monospace;">click the playfield · Z to shoot…</div>
 
@@ -240,7 +240,7 @@ em.step(dt, enemy);</code></pre>
                 bullet that spawns bullets. Add a second emitter <em>orbiting</em> the boss (a turret) and one
                 source produces a layered, composite barrage. <strong>Click and weave.</strong>
             </p>
-            <div class="diagram"><canvas id="bhSubCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhSubCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: Sub-emitters — bullets that spawn bullets"></canvas></div>
             <div id="bhSubHud" class="info-display" style="font-family:monospace;">click the playfield…</div>
 
             <details>
@@ -288,7 +288,7 @@ for (let i = field.bullets.length - 1; i &gt;= 0; i--) {
                 risk/reward dial of the genre: bomb too early and you waste it; too late and you're already dead.
                 <strong>Click, let the spiral fill the screen, then press <span class="bh-key">X</span>.</strong>
             </p>
-            <div class="diagram"><canvas id="bhBombCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhBombCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: The bomb — clear the screen, on a stock"></canvas></div>
             <div class="controls"><button id="bhBombReset">↻ Refill bombs</button></div>
             <div id="bhBombHud" class="info-display" style="font-family:monospace;">click the playfield · X to bomb…</div>
 
@@ -335,7 +335,7 @@ invuln = Math.max(0, invuln - dt);</code></pre>
                 without bombing) for a big bonus. Defeat both phases to win. This is a complete, if compact,
                 bullet-hell boss fight.
             </p>
-            <div class="diagram"><canvas id="bhDuelCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhDuelCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440" role="application" aria-label="Demo: &quot;Spell Card Duel&quot;"></canvas></div>
             <div class="controls"><button id="bhDuelReset">↻ Rematch</button></div>
             <div id="bhDuelHud" class="info-display" style="font-family:monospace;">click the playfield to begin…</div>
 
@@ -392,7 +392,7 @@ function clearPhase(): void { if (!faulted) { score += 10000; captures++; } }
                 iteration.)</em>
             </div>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

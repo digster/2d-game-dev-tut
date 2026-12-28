@@ -12,20 +12,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏁 Beginner — Car Foundations</h1>
         <p class="subtitle">A car is just three numbers — and a parking lot is the smallest game world that proves it.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What is a Top-Down Racing Sim?</a></li>
@@ -36,7 +36,7 @@
                 <li><a href="#drawing-the-car">Drawing a Rotating Car Sprite</a></li>
                 <li><a href="#mini-project">Mini-Project: Parking-Lot Sandbox</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -120,7 +120,7 @@
                 rotating it. Position just slides everything.
             </p>
             <div class="diagram">
-                <canvas id="carStateCanvas" width="800" height="400"></canvas>
+                <canvas id="carStateCanvas" width="800" height="400" role="img" aria-label="Demo: A Car = Position + Heading + Velocity"></canvas>
             </div>
             <div class="controls">
                 <label style="color: #c9d1d9; display: inline-flex; align-items: center; gap: 8px;">
@@ -304,7 +304,7 @@ function update(car: Car, throttle: number, steer: number, dt: number): void {
             </p>
 
             <div class="diagram">
-                <canvas id="kinematicCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="kinematicCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0" role="application" aria-label="Demo: Putting It Together — Drive a Car"></canvas>
             </div>
             <div class="controls">
                 <button id="btnKinematicReset">Reset</button>
@@ -342,7 +342,7 @@ function update(car: Car, throttle: number, steer: number, dt: number): void {
             </p>
 
             <div class="diagram">
-                <canvas id="dtCompareCanvas" width="800" height="420"></canvas>
+                <canvas id="dtCompareCanvas" width="800" height="420" role="img" aria-label="Demo: Why We Multiply by dt"></canvas>
             </div>
             <div class="controls">
                 <button id="btnDtCap30">Cap at 30 fps</button>
@@ -481,7 +481,7 @@ function drawCar(ctx, car, w = 28, h = 14) {
             <code>cos(heading)</code> and <code>sin(heading)</code> give you the "forward" direction —
             shown as the orange arrow.</p>
             <div class="diagram">
-                <canvas id="rotatedCarCanvas" width="800" height="320"></canvas>
+                <canvas id="rotatedCarCanvas" width="800" height="320" role="img" aria-label="Demo: Drawing a Rotating Car Sprite"></canvas>
             </div>
             <div class="controls">
                 <label style="color: #c9d1d9; display: inline-flex; align-items: center; gap: 8px;">
@@ -592,7 +592,7 @@ function stampSkidMarks(car: Car, w: number = 28, h: number = 14): void {
 
             <h3>The sandbox</h3>
             <div class="diagram">
-                <canvas id="parkingLotCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="parkingLotCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0" role="application" aria-label="Demo: Parking-Lot Sandbox"></canvas>
             </div>
             <div class="controls">
                 <button id="btnParkingReset">Reset</button>
@@ -629,7 +629,7 @@ function stampSkidMarks(car: Car, w: number = 28, h: number = 14): void {
             </a>
             <p style="margin-top: 20px;"><em>Intermediate isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

@@ -348,7 +348,7 @@ const DEMO_HTML = {
     lerp: {
         title: "Linear Interpolation (Lerp) Demo",
         deps: ["Vector2D","drawGrid","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="lerpDemo" width="800" height="400"></canvas>`,
+        canvasTag: `<canvas id="lerpDemo" width="800" height="400" role="img" aria-label="Demo: Lerp in Action"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSlowLerp">Slow (t=0.02)</button>
     <button id="btnMediumLerp">Medium (t=0.1)</button>
@@ -360,7 +360,7 @@ const DEMO_HTML = {
     physics: {
         title: "Physics Simulation Demo",
         deps: ["Vector2D","drawVector","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="physicsDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="physicsDemo" width="800" height="500" role="img" aria-label="Demo: Physics Simulation"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddBall">Add Ball</button>
     <button id="btnToggleGravity">Toggle Gravity</button>
@@ -372,7 +372,7 @@ const DEMO_HTML = {
     spaceship: {
         title: "Spaceship Controller Demo",
         deps: ["Vector2D","drawVector","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="spaceshipDemo" width="800" height="600"></canvas>`,
+        canvasTag: `<canvas id="spaceshipDemo" width="800" height="600" role="img" aria-label="Demo: Spaceship with Gravity Wells"></canvas>`,
         controlsHTML: `<div class="controls">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 600px; margin: 0 auto;">
         <button id="btnSpaceshipThrust">🔥 Thrust (W)</button>
@@ -388,7 +388,7 @@ const DEMO_HTML = {
     spring: {
         title: "Spring Physics Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="springDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="springDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Spring Launcher"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnTightSpring">Strong Spring (k=0.2)</button>
     <button id="btnLooseSpring">Weak Spring (k=0.08)</button>
@@ -400,7 +400,7 @@ const DEMO_HTML = {
     verlet: {
         title: "Verlet Physics Demo",
         deps: ["Vector2D","drawGrid","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="verletDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="verletDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Verlet Physics Playground"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddRope">Add Rope</button>
     <button id="btnAddCloth">Create Cloth</button>
@@ -414,7 +414,7 @@ const DEMO_HTML = {
     procedural: {
         title: "Procedural Animation Demo",
         deps: ["Vector2D","drawGrid","clearCanvas","randomFloat","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="proceduralDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="proceduralDemo" width="800" height="500" role="img" aria-label="Demo: Bringing Math to Life"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddButterfly">🦋 Add Butterfly</button>
     <button id="btnAddFish">🐟 Add Fish</button>
@@ -426,7 +426,7 @@ const DEMO_HTML = {
     wave: {
         title: "Wave Simulation Demo",
         deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="waveDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="waveDemo" width="800" height="500" role="img" aria-label="Demo: Wave Playground"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnPhysicalWave">💧 Physical Wave</button>
     <button id="btnStandingWave">🎵 Standing Wave</button>
@@ -439,7 +439,7 @@ const DEMO_HTML = {
     friction: {
         title: "Friction Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="frictionDemo" width="800" height="400"></canvas>`,
+        canvasTag: `<canvas id="frictionDemo" width="800" height="400" role="img" aria-label="Demo: Friction Comparison"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnNoFriction">No Friction</button>
     <button id="btnLowFriction">Low Friction (Ice)</button>
@@ -451,7 +451,7 @@ const DEMO_HTML = {
     collision: {
         title: "Collision Detection Demo",
         deps: ["Vector2D","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="collisionDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="collisionDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Collision Detection"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddCircle">Add Circle</button>
     <button id="btnAddRect">Add Rectangle</button>
@@ -462,7 +462,7 @@ const DEMO_HTML = {
     reflection: {
         title: "Bouncing & Reflection Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="reflectionDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="reflectionDemo" width="800" height="500" role="img" aria-label="Demo: Bouncing Physics"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnPerfectBounce">Perfect Bounce (1.0)</button>
     <button id="btnNormalBounce">Normal Bounce (0.8)</button>
@@ -474,7 +474,7 @@ const DEMO_HTML = {
     raycasting: {
         title: "Raycasting Demo",
         deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="raycastDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="raycastDemo" width="800" height="500" role="img" aria-label="Demo: Raycasting"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddObstacle">Add Obstacle</button>
     <button id="btnClearRaycast">Clear Obstacles</button>
@@ -484,7 +484,7 @@ const DEMO_HTML = {
     particles: {
         title: "Particle System Demo",
         deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="particleDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="particleDemo" width="800" height="500" role="img" aria-label="Demo: Particle Effects"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnExplosion">Explosion</button>
     <button id="btnFountain">Fountain</button>
@@ -495,7 +495,7 @@ const DEMO_HTML = {
     advancedParticles: {
         title: "Advanced Particle Effects Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="advancedParticlesDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="advancedParticlesDemo" width="800" height="500" role="img" aria-label="Demo: Particle Effect Showcase"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnFire">🔥 Fire</button>
     <button id="btnSmoke">💨 Smoke</button>

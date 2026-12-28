@@ -12,22 +12,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🔥 Intermediate — Liquids, Gases, Fire &amp; Reactions</h1>
         <p class="subtitle">Add the materials that make a falling-sand engine come alive — and the rules that let them interact.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#liquids">Liquids &amp; Density</a></li>
@@ -37,7 +37,7 @@
                 <li><a href="#sandbox">Mini-Project: the Full Sandbox</a></li>
                 <li><a href="#recap">Tier Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 One engine, many materials.</strong> The <a href="beginner.html">Beginner tier</a>
@@ -114,7 +114,7 @@ if (tryMove(i, x - d, y,     canSide)) return;</code></pre>
                 <strong>sand</strong> in and it sinks through both to the bottom.
             </p>
             <div class="diagram">
-                <canvas id="noiLiquid" data-drag width="720" height="450"></canvas>
+                <canvas id="noiLiquid" data-drag width="720" height="450" role="img" aria-label="Demo: Liquids &amp; Density"></canvas>
             </div>
             <div class="controls">
                 <button id="btnLiquidWater">💧 Water</button>
@@ -190,7 +190,7 @@ if (tryMove(i, x - d, y,     canG)) return;</code></pre>
             <h3>Watch it rise</h3>
             <p>Paint <strong>smoke</strong> or <strong>steam</strong> low on the canvas — it climbs and gathers under the ceiling.</p>
             <div class="diagram">
-                <canvas id="noiGas" data-drag width="720" height="450"></canvas>
+                <canvas id="noiGas" data-drag width="720" height="450" role="img" aria-label="Demo: Gases: Inverted Gravity"></canvas>
             </div>
             <div class="controls">
                 <button id="btnGasSmoke">💨 Smoke</button>
@@ -282,7 +282,7 @@ function stepFire(grid, aux, W, H, i, x, y) {
                 <strong>oil</strong> on for a faster, fiercer burn.
             </p>
             <div class="diagram">
-                <canvas id="noiFire" data-drag width="720" height="450"></canvas>
+                <canvas id="noiFire" data-drag width="720" height="450" role="img" aria-label="Demo: Fire: Propagation &amp; Fuel"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFireIgnite">🔥 Igniter</button>
@@ -391,7 +391,7 @@ function tryReact(grid: Uint8Array, W: number, H: number,
                 meet, steam hisses up and a stone crust forms.
             </p>
             <div class="diagram">
-                <canvas id="noiReact" data-drag width="720" height="450"></canvas>
+                <canvas id="noiReact" data-drag width="720" height="450" role="img" aria-label="Demo: Material Reactions"></canvas>
             </div>
             <div class="controls">
                 <button id="btnReactWater">💧 Water</button>
@@ -483,7 +483,7 @@ const MAT: Material[] = [
                 Or pour water onto lava. Or bury fire in sand.
             </p>
             <div class="diagram">
-                <canvas id="noiSandbox" data-drag width="720" height="480"></canvas>
+                <canvas id="noiSandbox" data-drag width="720" height="480" role="img" aria-label="Demo: the Full Sandbox"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSbSand">🟡 Sand</button>
@@ -545,7 +545,7 @@ const MAT: Material[] = [
                 Continue to Advanced →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

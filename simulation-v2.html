@@ -11,19 +11,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🔬 Simulation v2 - Advanced Physics</h1>
         <p class="subtitle">Accurate physics simulations using proper numerical methods and algorithms</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="index.html" class="nav-button">← Home</a>
             <a href="simulation.html" class="nav-button">Simulation v1</a>
-            <a href="simulation-v2.html" class="nav-button active">Simulation v2</a>
-        </div>
+            <a href="simulation-v2.html" class="nav-button active" aria-current="page">Simulation v2</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Advanced Simulations</div>
             <p style="text-align: center; color: #9e9e9e; margin-bottom: 20px;">
                 Each simulation uses more accurate physics than basic implementations
@@ -36,7 +36,7 @@
                 <li><a href="#perlin-wind">5. Perlin Noise Wind Field</a> - Curl noise, divergence-free flow</li>
                 <li><a href="#heat-diffusion">6. Heat Diffusion</a> - Heat equation, conductivity, convection</li>
             </ul>
-        </div>
+        </nav>
 
         <!-- Comparison Table -->
         <div class="section">
@@ -116,7 +116,7 @@
             <h3>Interactive Demo</h3>
             <p>Drag the pendulum bobs to set initial positions. Watch how tiny differences create completely different paths!</p>
 
-            <canvas id="pendulumCanvas" data-drag width="800" height="500"></canvas>
+            <canvas id="pendulumCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Interactive Demo"></canvas>
             <div class="controls">
                 <button id="pendulumReset">Reset</button>
                 <button id="pendulumPause">Pause</button>
@@ -410,7 +410,7 @@ function derivatives([θ1, ω1, θ2, ω2]: State): State {
             <h3>Interactive Demo</h3>
             <p>Click to spawn boxes. They tumble realistically when they collide!</p>
 
-            <canvas id="rigidCanvas" width="800" height="500"></canvas>
+            <canvas id="rigidCanvas" width="800" height="500" role="img" aria-label="Demo: Interactive Demo (2)"></canvas>
             <div class="controls">
                 <button id="rigidSpawnBox">Spawn Box</button>
                 <button id="rigidSpawnMany">Spawn 5</button>
@@ -787,7 +787,7 @@ function resolveCollision(bodyA: RigidBody, bodyB: RigidBody, collision: SATResu
             <h3>Interactive Demo</h3>
             <p>Drag the cloth! Right-click to pin/unpin corners. Pull hard to tear it!</p>
 
-            <canvas id="clothCanvas" data-drag width="800" height="500"></canvas>
+            <canvas id="clothCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Interactive Demo (3)"></canvas>
             <div class="controls">
                 <button id="clothReset">Reset</button>
                 <button id="clothWind">Toggle Wind</button>
@@ -1193,7 +1193,7 @@ function updateCloth(
             <h3>Interactive Demo</h3>
             <p>Click to add water! Watch the particles flow with proper fluid behavior.</p>
 
-            <canvas id="sphCanvas" width="800" height="500"></canvas>
+            <canvas id="sphCanvas" width="800" height="500" role="img" aria-label="Demo: Interactive Demo (4)"></canvas>
             <div class="controls">
                 <button id="sphPour">Pour Water</button>
                 <button id="sphReset">Reset</button>
@@ -1567,7 +1567,7 @@ function updateDensities(
             <h3>Interactive Demo</h3>
             <p>Watch particles flow through the wind field. Adjust turbulence and time scale!</p>
 
-            <canvas id="windCanvas" width="800" height="500"></canvas>
+            <canvas id="windCanvas" width="800" height="500" role="img" aria-label="Demo: Interactive Demo (5)"></canvas>
             <div class="controls">
                 <button id="windReset">Reset</button>
                 <button id="windPause">Pause</button>
@@ -1575,8 +1575,8 @@ function updateDensities(
                 <button id="windOctaves">Toggle Octaves</button>
             </div>
             <div class="info-display" id="windInfo">
-                Turbulence: <input type="range" id="windTurbulence" min="1" max="10" value="3" style="width: 100px; vertical-align: middle;">
-                | Time Scale: <input type="range" id="windTimeScale" min="1" max="20" value="5" style="width: 100px; vertical-align: middle;">
+                Turbulence: <input type="range" id="windTurbulence" aria-label="Turbulence" min="1" max="10" value="3" style="width: 100px; vertical-align: middle;">
+                | Time Scale: <input type="range" id="windTimeScale" aria-label="Time scale" min="1" max="20" value="5" style="width: 100px; vertical-align: middle;">
             </div>
 
             <details class="code-block" data-demo-id="perlinWind">
@@ -1946,7 +1946,7 @@ class WindParticle {
             <h3>Interactive Demo</h3>
             <p>Click to add heat sources. Watch heat spread through different materials!</p>
 
-            <canvas id="heatCanvas" data-drag width="800" height="500"></canvas>
+            <canvas id="heatCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Interactive Demo (6)"></canvas>
             <div class="controls">
                 <button id="heatReset">Reset</button>
                 <button id="heatPause">Pause</button>
@@ -2308,7 +2308,7 @@ class CombustibleHeatGrid extends HeatGrid {
             </details>
         </div>
 
-    </div>
+    </main>
 
     <!-- Scroll to Top -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

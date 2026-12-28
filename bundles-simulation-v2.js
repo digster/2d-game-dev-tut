@@ -270,7 +270,7 @@ const DEMO_HTML = {
     doublePendulum: {
         title: "Double Pendulum (Chaos Theory)",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="pendulumCanvas" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="pendulumCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Interactive Demo"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="pendulumReset">Reset</button>
     <button id="pendulumPause">Pause</button>
@@ -286,7 +286,7 @@ const DEMO_HTML = {
     rigidBody: {
         title: "Rigid Body Physics",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="rigidCanvas" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="rigidCanvas" width="800" height="500" role="img" aria-label="Demo: Interactive Demo (2)"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="rigidSpawnBox">Spawn Box</button>
     <button id="rigidSpawnMany">Spawn 5</button>
@@ -300,7 +300,7 @@ const DEMO_HTML = {
     cloth: {
         title: "Cloth Simulation",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="clothCanvas" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="clothCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Interactive Demo (3)"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="clothReset">Reset</button>
     <button id="clothWind">Toggle Wind</button>
@@ -314,7 +314,7 @@ const DEMO_HTML = {
     sphWaterV2: {
         title: "SPH Water Simulation v2",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="sphCanvas" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="sphCanvas" width="800" height="500" role="img" aria-label="Demo: Interactive Demo (4)"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="sphPour">Pour Water</button>
     <button id="sphReset">Reset</button>
@@ -328,7 +328,7 @@ const DEMO_HTML = {
     perlinWind: {
         title: "Perlin Noise Wind Field",
         deps: ["frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="windCanvas" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="windCanvas" width="800" height="500" role="img" aria-label="Demo: Interactive Demo (5)"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="windReset">Reset</button>
     <button id="windPause">Pause</button>
@@ -336,14 +336,14 @@ const DEMO_HTML = {
     <button id="windOctaves">Toggle Octaves</button>
 </div>
 <div class="info-display" id="windInfo">
-    Turbulence: <input type="range" id="windTurbulence" min="1" max="10" value="3" style="width: 100px; vertical-align: middle;">
-    | Time Scale: <input type="range" id="windTimeScale" min="1" max="20" value="5" style="width: 100px; vertical-align: middle;">
+    Turbulence: <input type="range" id="windTurbulence" aria-label="Turbulence" min="1" max="10" value="3" style="width: 100px; vertical-align: middle;">
+    | Time Scale: <input type="range" id="windTimeScale" aria-label="Time scale" min="1" max="20" value="5" style="width: 100px; vertical-align: middle;">
 </div>`
     },
     heatDiffusion: {
         title: "Heat Diffusion Simulation",
         deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="heatCanvas" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="heatCanvas" data-drag width="800" height="500" role="img" aria-label="Demo: Interactive Demo (6)"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="heatReset">Reset</button>
     <button id="heatPause">Pause</button>

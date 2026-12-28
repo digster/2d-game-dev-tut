@@ -348,7 +348,7 @@ const DEMO_HTML = {
     quadtree: {
         title: "QuadTree Spatial Partitioning Demo",
         deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="quadtreeDemo" width="800" height="600"></canvas>`,
+        canvasTag: `<canvas id="quadtreeDemo" width="800" height="600" role="img" aria-label="Demo: QuadTree Visualization"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddMany">Add 100 Objects</button>
     <button id="btnToggleTree">Toggle Tree Visualization</button>
@@ -359,7 +359,7 @@ const DEMO_HTML = {
     pooling: {
         title: "Object Pooling Demo",
         deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="poolingDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="poolingDemo" width="800" height="500" role="img" aria-label="Demo: Object Pooling"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnWithPool">With Pooling</button>
     <button id="btnWithoutPool">Without Pooling</button>
@@ -370,7 +370,7 @@ const DEMO_HTML = {
     noise: {
         title: "Noise Functions Demo",
         deps: ["lerp"],
-        canvasTag: `<canvas id="procgenDemo" data-raw-pixels width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="procgenDemo" data-raw-pixels width="800" height="500" role="img" aria-label="Demo: Procedural Terrain"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnNewSeed">New Random Seed</button>
     <button id="btnTerrain">Generate Terrain</button>
@@ -382,7 +382,7 @@ const DEMO_HTML = {
     procgen: {
         title: "Perlin Noise Terrain Demo",
         deps: ["frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="noiseDemo" data-raw-pixels width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="noiseDemo" data-raw-pixels width="800" height="500" role="img" aria-label="Demo: Terrain Generation"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnNewNoiseSeed">New Seed</button>
     <button id="btnIncreaseScale">Zoom Out</button>
@@ -395,7 +395,7 @@ const DEMO_HTML = {
     tilemap: {
         title: "Tilemap Editor Demo",
         deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="tilemapDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="tilemapDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Tilemap Editor"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnGrass">Paint Grass</button>
     <button id="btnWall">Paint Wall</button>
@@ -408,7 +408,7 @@ const DEMO_HTML = {
     ecs: {
         title: "Entity Component System Demo",
         deps: ["clearCanvas","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="ecsDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="ecsDemo" width="800" height="500" role="img" aria-label="Demo: ECS in Action"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSpawnMoving">Spawn Moving Entity</button>
     <button id="btnSpawnStatic">Spawn Static Entity</button>
@@ -421,7 +421,7 @@ const DEMO_HTML = {
     sound: {
         title: "Sound Propagation Demo",
         deps: ["Vector2D","clearCanvas","clamp","randomFloat","lineIntersection","lineIntersectsRect","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="soundDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="soundDemo" data-keys="w a s d" width="800" height="500" role="application" aria-label="Demo: Sound Propagation"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddSoundSource">Add Sound Source</button>
     <button id="btnAddWall">Add Wall</button>
@@ -433,7 +433,7 @@ const DEMO_HTML = {
     network: {
         title: "Network Interpolation Demo",
         deps: ["Vector2D","clearCanvas","clamp","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="networkDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="networkDemo" data-keys="w a s d" width="800" height="500" role="application" aria-label="Demo: Network Simulation"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddLatency">Add 100ms Latency</button>
     <button id="btnTogglePrediction">Toggle Prediction</button>

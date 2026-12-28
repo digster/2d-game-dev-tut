@@ -12,19 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎮 Advanced Game Math</h1>
         <p class="subtitle">Complex behaviors - AI, curves, pathfinding, and advanced systems</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Guide</div>
             <ul>
                 <li><a href="#steering">Steering Behaviors (AI Movement)</a></li>
@@ -38,7 +38,7 @@
                 <li><a href="#shadows">Shadow Casting & Vision</a></li>
                 <li><a href="#spatial-hash">Spatial Hashing (Optimization)</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- STEERING BEHAVIORS -->
         <div id="steering" class="section">
@@ -203,7 +203,7 @@ class SteeringEntity {
 
             <h3>Interactive Demo: Steering Behaviors</h3>
             <div class="diagram">
-                <canvas id="steeringDemo" width="800" height="500"></canvas>
+                <canvas id="steeringDemo" width="800" height="500" role="img" aria-label="Demo: Steering Behaviors"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSeek" class="active">Seek</button>
@@ -445,7 +445,7 @@ class Quaternion {
 
             <h3>Interactive Demo: Quaternion Rotation</h3>
             <div class="diagram">
-                <canvas id="quaternionDemo" width="800" height="500"></canvas>
+                <canvas id="quaternionDemo" width="800" height="500" role="img" aria-label="Demo: Quaternion Rotation"></canvas>
             </div>
             <div class="controls">
                 <button id="btnRotateX">Rotate X-axis</button>
@@ -561,7 +561,7 @@ function cubicBezier(
 
             <h3>Interactive Demo: Bézier Curves</h3>
             <div class="diagram">
-                <canvas id="bezierDemo" data-drag width="800" height="500"></canvas>
+                <canvas id="bezierDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Bézier Curves"></canvas>
             </div>
             <div class="controls">
                 <button id="btnQuadratic">Quadratic (3 points)</button>
@@ -741,7 +741,7 @@ function heuristic(a: Node, b: Node): number {
 
             <h3>Interactive Demo: A* Pathfinding</h3>
             <div class="diagram">
-                <canvas id="astarDemo" data-drag width="800" height="500"></canvas>
+                <canvas id="astarDemo" data-drag width="800" height="500" role="img" aria-label="Demo: A* Pathfinding"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSetStart">Set Start</button>
@@ -942,7 +942,7 @@ units.forEach(unit => {
 
             <h3>Interactive Demo: Flow Field Visualization</h3>
             <div class="diagram">
-                <canvas id="flowFieldDemo" data-drag width="800" height="500"></canvas>
+                <canvas id="flowFieldDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Flow Field Visualization"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSetGoalFlow">Set Goal</button>
@@ -1048,7 +1048,7 @@ class Entity {
 
             <h3>Interactive Demo: State Machine AI</h3>
             <div class="diagram">
-                <canvas id="stateDemo" data-keys="w a s d" width="800" height="500"></canvas>
+                <canvas id="stateDemo" data-keys="w a s d" width="800" height="500" role="application" aria-label="Demo: State Machine AI"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddEnemy">Add Enemy</button>
@@ -1258,7 +1258,7 @@ function update() {
 
             <h3>Interactive Demo: Behavior Tree Visualization</h3>
             <div class="diagram">
-                <canvas id="behaviorTreeDemo" data-keys="w a s d" width="800" height="500"></canvas>
+                <canvas id="behaviorTreeDemo" data-keys="w a s d" width="800" height="500" role="application" aria-label="Demo: Behavior Tree Visualization"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSpawnEnemy">Spawn Enemy</button>
@@ -1376,7 +1376,7 @@ function update() {
 
             <h3>Interactive Demo: Inverse Kinematics</h3>
             <div class="diagram">
-                <canvas id="ikDemo" width="800" height="500"></canvas>
+                <canvas id="ikDemo" width="800" height="500" role="img" aria-label="Demo: Inverse Kinematics"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddArm">Add Arm</button>
@@ -1518,7 +1518,7 @@ function update() {
 
             <h3>Interactive Demo: Shadow Casting</h3>
             <div class="diagram">
-                <canvas id="shadowDemo" width="800" height="500"></canvas>
+                <canvas id="shadowDemo" width="800" height="500" role="img" aria-label="Demo: Shadow Casting"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddObstacle">Add Obstacle</button>
@@ -1697,7 +1697,7 @@ const nearbyEnemies = spatialHash
 
             <h3>Interactive Demo: Spatial Hash Visualization</h3>
             <div class="diagram">
-                <canvas id="spatialHashDemo" width="800" height="500"></canvas>
+                <canvas id="spatialHashDemo" width="800" height="500" role="img" aria-label="Demo: Spatial Hash Visualization"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAdd100">Add 100 Objects</button>
@@ -1730,7 +1730,7 @@ const nearbyEnemies = spatialHash
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

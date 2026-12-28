@@ -37,21 +37,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏁 Intermediate — Driving Feel</h1>
         <p class="subtitle">Friction, the grip threshold, and the moment your car stops feeling like a hover-disc.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">From Hover-Disc to Car</a></li>
@@ -62,7 +62,7 @@
                 <li><a href="#surfaces">Surface Presets — Tarmac, Gravel, Ice</a></li>
                 <li><a href="#mini-project">Mini-Project: Drift Pad</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -171,7 +171,7 @@ function applyDrag(vForward, surface, dt) {
                 stops fastest.
             </p>
             <div class="diagram">
-                <canvas id="coastdownCanvas" width="800" height="320"></canvas>
+                <canvas id="coastdownCanvas" width="800" height="320" role="img" aria-label="Demo: Friction &amp; Drag"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCoastStart">▶ Release throttle</button>
@@ -279,7 +279,7 @@ function recombine(vForward: number, vLateral: number, basis: Basis): V {
                 with the heading slider and watch the projections re-balance.
             </p>
             <div class="diagram">
-                <canvas id="velocityDecomposeCanvas" data-drag width="800" height="360"></canvas>
+                <canvas id="velocityDecomposeCanvas" data-drag width="800" height="360" role="img" aria-label="Demo: Lateral vs Longitudinal Velocity"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -353,7 +353,7 @@ function recombine(vForward: number, vLateral: number, basis: Basis): V {
                 fully grips; once it overshoots, only the excess survives.
             </p>
             <div class="diagram">
-                <canvas id="gripThresholdCanvas" width="800" height="320"></canvas>
+                <canvas id="gripThresholdCanvas" width="800" height="320" role="img" aria-label="Demo: The Grip Threshold &amp; Onset of Slip"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -410,7 +410,7 @@ function recombine(vForward: number, vLateral: number, basis: Basis): V {
                 Same throttle, same steering input, same surface — but completely different lines.
             </p>
             <div class="diagram">
-                <canvas id="oversteerCanvas" width="800" height="420"></canvas>
+                <canvas id="oversteerCanvas" width="800" height="420" role="img" aria-label="Demo: Oversteer vs Understeer"></canvas>
             </div>
             <div class="controls">
                 <button id="btnOversteerReset">Reset</button>
@@ -521,7 +521,7 @@ const SURFACES: Record&lt;string, Surface&gt; = {
 
             <h3>The pad</h3>
             <div class="diagram">
-                <canvas id="driftPadCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="driftPadCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0" role="application" aria-label="Demo: Drift Pad"></canvas>
             </div>
             <div class="controls">
                 <div class="surface-pick">
@@ -566,7 +566,7 @@ const SURFACES: Record&lt;string, Surface&gt; = {
             </a>
             <p style="margin-top: 20px;"><em>Advanced isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

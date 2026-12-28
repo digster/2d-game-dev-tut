@@ -12,22 +12,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌲 Expert — World Generation &amp; Liquids</h1>
         <p class="subtitle">Stop hand-drawing the world. Grow it from noise — surfaces, biomes, caves, ore — then make it flow and glow.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#noise">Noise: the Terrain Primitive</a></li>
@@ -38,7 +38,7 @@
                 <li><a href="#chunks">Chunked Infinite Worlds</a></li>
                 <li><a href="#recap">Tier Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 Where we left off:</strong> the <a href="intermediate.html">Intermediate tier</a> let the
@@ -141,7 +141,7 @@ function fbm2D(x: number, y: number, seed: number, octaves: number): number {
                 accumulate.
             </p>
             <div class="diagram">
-                <canvas id="voxNoise" width="720" height="300"></canvas>
+                <canvas id="voxNoise" width="720" height="300" role="img" aria-label="Demo: Noise: the Terrain Primitive"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -250,7 +250,7 @@ function generateTile(wx: number, wy: number, seed: number,
             <h3>Generate a world</h3>
             <p>Change the seed for a whole new world; raise the amplitude for more dramatic hills.</p>
             <div class="diagram">
-                <canvas id="voxWorldgen" width="720" height="396"></canvas>
+                <canvas id="voxWorldgen" width="720" height="396" role="img" aria-label="Demo: Surface Heightmaps &amp; Biomes"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -304,7 +304,7 @@ function generateTile(wx: number, wy: number, seed: number,
                 Widen the cave band to hollow out more of the rock; toggle ore to see depth-graded veins.
             </p>
             <div class="diagram">
-                <canvas id="voxCaves" width="720" height="396"></canvas>
+                <canvas id="voxCaves" width="720" height="396" role="img" aria-label="Demo: Caves &amp; Ore Veins"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -422,7 +422,7 @@ function stepWater(world) {
                 side past it and the water spills into the other. <strong>Step</strong> advances one tick.
             </p>
             <div class="diagram">
-                <canvas id="voxWater" data-drag width="720" height="396"></canvas>
+                <canvas id="voxWater" data-drag width="720" height="396" role="img" aria-label="Demo: Cellular-Automaton Liquids"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWaterStep">Step once</button>
@@ -552,7 +552,7 @@ function computeLight(world, light) {
                 remove it.
             </p>
             <div class="diagram">
-                <canvas id="voxLight" width="720" height="396"></canvas>
+                <canvas id="voxLight" width="720" height="396" role="img" aria-label="Demo: Tile Lighting (Flood Fill)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnLightClear">Clear torches</button>
@@ -667,7 +667,7 @@ class ChunkedWorld {
                 already cached.
             </p>
             <div class="diagram">
-                <canvas id="voxChunks" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="760" height="420" tabindex="0"></canvas>
+                <canvas id="voxChunks" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="760" height="420" tabindex="0" role="application" aria-label="Demo: Chunked Infinite Worlds"></canvas>
             </div>
             <div class="controls">
                 <label><input type="checkbox" id="voxChunksGrid" checked> Show chunk grid</label>
@@ -721,7 +721,7 @@ class ChunkedWorld {
                 Continue to Advanced →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

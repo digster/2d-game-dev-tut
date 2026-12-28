@@ -352,7 +352,7 @@ const DEMO_HTML = {
     steering: {
         title: "Steering Behaviors Demo",
         deps: ["Vector2D","clearCanvas","map","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="steeringDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="steeringDemo" width="800" height="500" role="img" aria-label="Demo: Steering Behaviors"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSeek" class="active">Seek</button>
     <button id="btnArrive">Arrive</button>
@@ -368,7 +368,7 @@ const DEMO_HTML = {
     quaternion: {
         title: "Quaternion Rotation Demo",
         deps: ["frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="quaternionDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="quaternionDemo" width="800" height="500" role="img" aria-label="Demo: Quaternion Rotation"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnRotateX">Rotate X-axis</button>
     <button id="btnRotateY">Rotate Y-axis</button>
@@ -380,7 +380,7 @@ const DEMO_HTML = {
     bezier: {
         title: "Bézier Curves Demo",
         deps: ["Vector2D","drawGrid","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="bezierDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="bezierDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Bézier Curves"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnQuadratic">Quadratic (3 points)</button>
     <button id="btnCubic">Cubic (4 points)</button>
@@ -391,7 +391,7 @@ const DEMO_HTML = {
     astar: {
         title: "A* Pathfinding Demo",
         deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="astarDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="astarDemo" data-drag width="800" height="500" role="img" aria-label="Demo: A* Pathfinding"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSetStart">Set Start</button>
     <button id="btnSetGoal">Set Goal</button>
@@ -404,7 +404,7 @@ const DEMO_HTML = {
     flowField: {
         title: "Flow Field Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="flowFieldDemo" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="flowFieldDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Flow Field Visualization"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSetGoalFlow">Set Goal</button>
     <button id="btnDrawObstacles">Draw Obstacles</button>
@@ -417,7 +417,7 @@ const DEMO_HTML = {
     state: {
         title: "State Machine Demo",
         deps: ["Vector2D","clearCanvas","clamp","randomFloat","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="stateDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="stateDemo" data-keys="w a s d" width="800" height="500" role="application" aria-label="Demo: State Machine AI"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddEnemy">Add Enemy</button>
     <button id="btnResetStates">Reset</button>
@@ -427,7 +427,7 @@ const DEMO_HTML = {
     behaviorTree: {
         title: "Behavior Tree Demo",
         deps: ["Vector2D","clearCanvas","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="behaviorTreeDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="behaviorTreeDemo" data-keys="w a s d" width="800" height="500" role="application" aria-label="Demo: Behavior Tree Visualization"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSpawnEnemy">Spawn Enemy</button>
     <button id="btnToggleTree">Show Tree</button>
@@ -439,7 +439,7 @@ const DEMO_HTML = {
     ik: {
         title: "Inverse Kinematics Demo",
         deps: ["Vector2D","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="ikDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="ikDemo" width="800" height="500" role="img" aria-label="Demo: Inverse Kinematics"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddArm">Add Arm</button>
     <button id="btnToggleConstraints">Toggle Constraints</button>
@@ -450,7 +450,7 @@ const DEMO_HTML = {
     shadow: {
         title: "Raycasting Shadows Demo",
         deps: ["Vector2D","randomFloat","lineIntersection","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="shadowDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="shadowDemo" width="800" height="500" role="img" aria-label="Demo: Shadow Casting"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddObstacle">Add Obstacle</button>
     <button id="btnClearObstacles">Clear Obstacles</button>
@@ -461,7 +461,7 @@ const DEMO_HTML = {
     spatialHash: {
         title: "Spatial Hash Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="spatialHashDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="spatialHashDemo" width="800" height="500" role="img" aria-label="Demo: Spatial Hash Visualization"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAdd100">Add 100 Objects</button>
     <button id="btnToggleGrid">Toggle Grid</button>

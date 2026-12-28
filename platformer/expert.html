@@ -19,19 +19,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎬 Expert — Camera, Parallax &amp; Juice</h1>
         <p class="subtitle">The level just got bigger than the screen. Now it needs a camera that follows kindly — and a coat of "juice" that makes every jump, landing, and dash <em>land</em>.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="advanced.html" class="nav-button">← Advanced</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">Juice: the feedback layer</a></li>
@@ -42,7 +42,7 @@
                 <li><a href="#particles">Particles — dust &amp; landing puffs</a></li>
                 <li><a href="#mini-project">Mini-Project: "Juice Lab"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -82,12 +82,12 @@
                 <strong>look-ahead</strong> biases the view toward the way you face so you see what's coming.
                 <span class="pf-key">←</span> <span class="pf-key">→</span> run, <span class="pf-key">↑</span> jump.
             </p>
-            <div class="diagram"><canvas id="pfCameraCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfCameraCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: The follow camera"></canvas></div>
             <div class="controls">
-                <span class="pf-slider">smoothing
+                <label class="pf-slider">smoothing
                     <input type="range" id="pfCamSmooth" min="0" max="400" step="10" value="110">
                     <span class="val" id="pfCamSmoothVal">110</span> ms
-                </span>
+                </label>
                 <label class="pf-slider"><input type="checkbox" id="pfCamDeadzone" checked> deadzone</label>
                 <label class="pf-slider"><input type="checkbox" id="pfCamLook" checked> look-ahead</label>
                 <button id="pfCameraReset">↻ Reset</button>
@@ -143,14 +143,14 @@
                 decays linearly so it always settles. Hit the buttons (or land a hard fall) and watch the
                 trauma bar and the shake.
             </p>
-            <div class="diagram"><canvas id="pfShakeCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfShakeCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0" role="application" aria-label="Demo: Screen shake (the trauma model)"></canvas></div>
             <div class="controls">
                 <button id="pfShakeSmall">+ small trauma</button>
                 <button id="pfShakeBig">+ big trauma</button>
-                <span class="pf-slider">max offset
+                <label class="pf-slider">max offset
                     <input type="range" id="pfShakeMax" min="4" max="24" step="1" value="12">
                     <span class="val" id="pfShakeMaxVal">12</span> px
-                </span>
+                </label>
                 <button id="pfShakeReset">↻ Reset</button>
             </div>
             <div id="pfShakeHud" class="info-display" style="font-family:monospace;">click, then add trauma…</div>
@@ -194,7 +194,7 @@ updateShake(dt: number, maxOffset = 12, decay = 1.5): void {
                 speed. Far layers barely move (small factor), near layers move almost with the world. Toggle
                 it off and the same art moves all together — flat and painted-on. Run to feel the difference.
             </p>
-            <div class="diagram"><canvas id="pfParallaxCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfParallaxCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Parallax scrolling"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfParallaxOn" checked> parallax depth</label>
                 <button id="pfParallaxReset">↻ Reset</button>
@@ -240,7 +240,7 @@ for (const L of LAYERS) {
                 a pose, and a <code>phase</code> advances limbs over time (faster the faster you run). Move and
                 jump and watch the procedural figure react.
             </p>
-            <div class="diagram"><canvas id="pfAnimCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfAnimCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0" role="application" aria-label="Demo: Animation from the state machine"></canvas></div>
             <div class="controls"><button id="pfAnimReset">↻ Reset</button></div>
             <div id="pfAnimHud" class="info-display" style="font-family:monospace;">click, then move &amp; jump…</div>
             <details>
@@ -282,7 +282,7 @@ function drawCharacter(state: PlayerState, phase: number, facing: number) {
                 A handful of fading rectangles sells weight and speed. Kick up dust behind your feet while
                 running; burst a puff on landing, scaled by how hard you hit. Run and jump around.
             </p>
-            <div class="diagram"><canvas id="pfParticlesCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfParticlesCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0" role="application" aria-label="Demo: Particles — dust &amp; landing puffs"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfParticlesOn" checked> particles</label>
                 <button id="pfParticlesReset">↻ Reset</button>
@@ -335,7 +335,7 @@ draw(ctx: CanvasRenderingContext2D): void {
                 <span class="pf-key">←</span> <span class="pf-key">→</span> run,
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump, hold <span class="pf-key">↓</span> fast-fall.
             </p>
-            <div class="diagram"><canvas id="pfJuiceCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfJuiceCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: &quot;Juice Lab&quot;"></canvas></div>
             <div class="controls">
                 <button id="pfJuiceAllOn">All on</button>
                 <button id="pfJuiceAllOff">All off</button>
@@ -372,7 +372,7 @@ draw(ctx: CanvasRenderingContext2D): void {
                 caching — then the grand capstone, <em>Summit</em>, the complete platformer. <em>(Coming next commit.)</em>
             </div>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

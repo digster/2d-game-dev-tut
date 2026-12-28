@@ -73,21 +73,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Tower Defense</h1>
         <p class="subtitle">End-to-end track — build a Kingdom Rush / Bloons-style tower defense from one lane and one tower up to a balanced, multi-wave game: data-driven towers with first/last/strongest/lead targeting, enemies that re-route around your towers (A*), crowds that flow across an open field (flow fields), line-of-sight towers, thousands of creeps at 60&nbsp;fps, and a balancing dashboard. This is where the Fundamentals' flow fields and pathfinding stop being demos and become the <em>gameplay</em>.</p>
 
         <!-- Navigation. Tiers land iteratively — links appear here as each tier
              ships. For now only Home + this index exist. -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
-            <a href="index.html" class="nav-button active">Track Index</a>
+            <a href="index.html" class="nav-button active" aria-current="page">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner →</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
             <a href="expert.html" class="nav-button">Expert →</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- What we're building -->
         <div class="section">
@@ -277,7 +277,7 @@
             </p>
             <div class="info-display" id="scaffoldCheck" style="font-family: monospace;">running…</div>
             <div class="diagram" style="margin-top: 16px;">
-                <canvas id="scaffoldCanvas" width="480" height="320"></canvas>
+                <canvas id="scaffoldCanvas" width="480" height="320" role="img" aria-label="Demo: Scaffold Self-Check"></canvas>
             </div>
             <p style="color:#9e9e9e; font-size:0.9em;">
                 That little scene — a tile map with a sandy lane, two towers (one with its range ring and its
@@ -287,7 +287,7 @@
                 pathfinding and combat are deliberately <em>not</em> in the engine — they're the tiers' lessons.
             </p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

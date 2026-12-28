@@ -11,21 +11,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Expert — Gameplay Systems</h1>
         <p class="subtitle">The RTS loop: select, command, pathfind, build, gather, fight</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#selection">Selection: Single, Drag-Box, Type-Select</a></li>
@@ -37,7 +37,7 @@
                 <li><a href="#combat">Basic Combat (HP, Range, Damage)</a></li>
                 <li><a href="#skirmish">Mini-Project: Tiny Skirmish</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- SELECTION -->
@@ -135,7 +135,7 @@ class Selection {
                 Double-click a unit to grab all of the same type. <strong>Shift+click</strong> on a unit adds/removes from the selection.
             </p>
             <div class="diagram">
-                <canvas id="selectionDemo" data-drag width="800" height="420"></canvas>
+                <canvas id="selectionDemo" data-drag width="800" height="420" role="img" aria-label="Demo: Selection: Single, Drag-Box, Type-Select"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSelClear">Clear selection</button>
@@ -219,7 +219,7 @@ function tickUnit(unit: Unit, dt: number): void {
             <h3>Try it</h3>
             <p>Left-click to select. Right-click to move. <strong>Shift+right-click</strong> to queue waypoints. Watch the dotted line trail show queued orders.</p>
             <div class="diagram">
-                <canvas id="commandsDemo" width="800" height="420"></canvas>
+                <canvas id="commandsDemo" width="800" height="420" role="img" aria-label="Demo: Commands &amp; Command Queue"></canvas>
             </div>
             <div id="commandsDemoInfo" class="info-display">Select a unit, then right-click to move. Hold Shift to queue.</div>
         </div>
@@ -340,7 +340,7 @@ function aStar(
                 <strong>Yellow cells</strong> = visited (closed set), <strong>orange</strong> = path.
             </p>
             <div class="diagram">
-                <canvas id="pathfindingDemo" width="800" height="440"></canvas>
+                <canvas id="pathfindingDemo" width="800" height="440" role="img" aria-label="Demo: A* Pathfinding on the Grid"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPathClear">Clear path / reset unit</button>
@@ -411,7 +411,7 @@ function canPlaceBuilding(
                 stone, or overlapping). Click to place.
             </p>
             <div class="diagram">
-                <canvas id="buildingDemo" width="800" height="440"></canvas>
+                <canvas id="buildingDemo" width="800" height="440" role="img" aria-label="Demo: Building Placement (Multi-Tile)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnBuild2x2" class="active">🏠 House (2×2)</button>
@@ -513,7 +513,7 @@ function tickWorker(w: Worker, dt: number, world: { resources: number }): void {
             <h3>The loop in motion</h3>
             <p>Two workers, a tree (resource), and a stockpile (drop-off). Watch the wood tally climb.</p>
             <div class="diagram">
-                <canvas id="gatheringDemo" width="800" height="420"></canvas>
+                <canvas id="gatheringDemo" width="800" height="420" role="img" aria-label="Demo: Resource Gathering Loop"></canvas>
             </div>
             <div class="controls">
                 <button id="btnGatherFaster">Speed up workers</button>
@@ -591,7 +591,7 @@ function tickProductionBuilding(b: ProductionBuilding, dt: number, world: World)
             <h3>Train units from the barracks</h3>
             <p>Click "Train" to add to the queue. Spawned units walk to the rally point.</p>
             <div class="diagram">
-                <canvas id="productionDemo" width="800" height="420"></canvas>
+                <canvas id="productionDemo" width="800" height="420" role="img" aria-label="Demo: Production Buildings with a Queue"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTrainSoldier">⚔️ Train Soldier (2s)</button>
@@ -669,7 +669,7 @@ function tickCombat(unit: CombatUnit, dt: number, enemies: CombatUnit[]): void {
                 melee (range 1, fast cooldown) and who's ranged (range 3, slow cooldown).
             </p>
             <div class="diagram">
-                <canvas id="combatDemo" width="800" height="380"></canvas>
+                <canvas id="combatDemo" width="800" height="380" role="img" aria-label="Demo: Basic Combat (HP, Range, Damage)"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCombatStart">▶ Start fight</button>
@@ -842,7 +842,7 @@ function tickUnit(u: Unit, dt: number): void {
             </details>
 
             <div class="diagram">
-                <canvas id="skirmishDemo" data-drag width="800" height="500" tabindex="0"></canvas>
+                <canvas id="skirmishDemo" data-drag width="800" height="500" tabindex="0" role="img" aria-label="Demo: Tiny Skirmish"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSkirmishStart">▶ Start / Resume</button>
@@ -871,7 +871,7 @@ function tickUnit(u: Unit, dt: number): void {
             </a>
             <p style="margin-top: 20px;"><em>Advanced isn't written yet — coming next phase. Track progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

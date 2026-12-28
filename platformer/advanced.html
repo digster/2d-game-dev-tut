@@ -19,19 +19,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🧗 Advanced — Abilities &amp; Moving Geometry</h1>
         <p class="subtitle">A bigger moveset and the trickier collision cases. Walls you climb, platforms you drop through, ground that tilts, and geometry that moves under your feet.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">A controller worth promoting</a></li>
@@ -42,7 +42,7 @@
                 <li><a href="#moving">Moving platforms &amp; conveyors</a></li>
                 <li><a href="#mini-project">Mini-Project: the Gauntlet</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -82,13 +82,13 @@
                 <span class="pf-key">←</span> <span class="pf-key">→</span> move,
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump.
             </p>
-            <div class="diagram"><canvas id="pfWallCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfWallCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Wall-slide &amp; wall-jump"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfWallOn" checked> wall abilities</label>
-                <span class="pf-slider">slide speed
+                <label class="pf-slider">slide speed
                     <input type="range" id="pfWallSlide" min="40" max="200" step="10" value="90">
                     <span class="val" id="pfWallSlideVal">90</span> px/s
-                </span>
+                </label>
                 <button id="pfWallReset">↻ Reset</button>
             </div>
             <div id="pfWallHud" class="info-display" style="font-family:monospace;">click, then climb the shaft…</div>
@@ -136,13 +136,13 @@ if (jumpPressed &amp;&amp; onWall !== 0) {
                 wall</strong> — so you get exactly one mid-air dash, the Celeste rule. The bar shows when it's
                 ready.
             </p>
-            <div class="diagram"><canvas id="pfDashCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfDashCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Dash"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfDashOn" checked> dash</label>
-                <span class="pf-slider">dash speed
+                <label class="pf-slider">dash speed
                     <input type="range" id="pfDashSpeed" min="350" max="800" step="10" value="560">
                     <span class="val" id="pfDashSpeedVal">560</span> px/s
-                </span>
+                </label>
                 <button id="pfDashReset">↻ Reset</button>
             </div>
             <div id="pfDashHud" class="info-display" style="font-family:monospace;">click, then dash across the gaps…</div>
@@ -186,7 +186,7 @@ if (onGround || wallSliding) canDash = true;</code></pre>
                 through the wooden platforms from below; land on top of them coming down; hold
                 <span class="pf-key">↓</span> and press jump to drop through the one you're standing on.
             </p>
-            <div class="diagram"><canvas id="pfOneWayCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfOneWayCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: One-way platforms"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfOneWayOn" checked> one-way solidity</label>
                 <button id="pfOneWayReset">↻ Reset</button>
@@ -230,7 +230,7 @@ if (vy >= 0 &amp;&amp; !dropThrough &amp;&amp; tileAtFeet === ONE_WAY) {
                 surface under my centre?". Walk <span class="pf-key">←</span> <span class="pf-key">→</span>
                 over the hill — your feet stay glued to the ramp going up <em>and</em> down.
             </p>
-            <div class="diagram"><canvas id="pfSlopeCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfSlopeCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Slopes"></canvas></div>
             <div class="controls"><button id="pfSlopeReset">↻ Reset</button></div>
             <div id="pfSlopeHud" class="info-display" style="font-family:monospace;">click, then walk over the hill…</div>
             <details>
@@ -283,7 +283,7 @@ if (surfaceY !== null) {
                 resolving collisions. Ride the orange platform across, the green lift up, and the blue
                 conveyor belt (which drags you sideways) to the goal ledge.
             </p>
-            <div class="diagram"><canvas id="pfMovingCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfMovingCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0" role="application" aria-label="Demo: Moving platforms &amp; conveyors"></canvas></div>
             <div class="controls"><button id="pfMovingReset">↻ Reset</button></div>
             <div id="pfMovingHud" class="info-display" style="font-family:monospace;">click, then ride to the right ledge…</div>
             <details>
@@ -328,7 +328,7 @@ if (riding) {
                 jump (into walls to wall-jump), <span class="pf-key">X</span> dash,
                 <span class="pf-key">↓</span>+jump to drop through.
             </p>
-            <div class="diagram"><canvas id="pfGauntletCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="448" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfGauntletCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="448" tabindex="0" role="application" aria-label="Demo: the Gauntlet"></canvas></div>
             <div class="controls"><button id="pfGauntletReset">↻ Reset</button></div>
             <div id="pfGauntletHud" class="info-display" style="font-family:monospace;">click, then climb to the flag…</div>
         </div>
@@ -351,7 +351,7 @@ if (riding) {
                 that makes hits land. <em>(Coming next commit.)</em>
             </div>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

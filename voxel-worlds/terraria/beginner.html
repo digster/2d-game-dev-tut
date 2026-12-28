@@ -13,21 +13,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌲 Beginner — Tile Foundations</h1>
         <p class="subtitle">Tile coords, flat-array storage, viewport culling, and a layered foreground/background world — the substrate every 2D voxel game is built on.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What is a 2D Voxel World?</a></li>
@@ -39,7 +39,7 @@
                 <li><a href="#layers">Foreground vs Background Walls</a></li>
                 <li><a href="#recap">Tier Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -73,7 +73,7 @@
                 player change <em>anything</em>.
             </p>
             <div class="diagram">
-                <canvas id="voxIntro" width="800" height="320"></canvas>
+                <canvas id="voxIntro" width="800" height="320" role="img" aria-label="Demo: What is a 2D Voxel World?"></canvas>
             </div>
             <div id="voxIntroInfo" class="info-display">Left: sprites floating over a backdrop. Right: every cell stores a tile ID.</div>
 
@@ -187,7 +187,7 @@ function screenToTile(
             <h3>See it in action</h3>
             <p>Hover the canvas — the highlighted tile follows your cursor and the live coord readout shows what the math is doing. Drag the slider to change tile size; the math stays the same, only the resolution changes.</p>
             <div class="diagram">
-                <canvas id="voxTileCoords" width="720" height="360"></canvas>
+                <canvas id="voxTileCoords" width="720" height="360" role="img" aria-label="Demo: Tile Coordinates ↔ Screen Pixels"></canvas>
             </div>
             <div class="controls">
                 <label style="display: inline-flex; align-items: center; gap: 8px;">
@@ -330,7 +330,7 @@ class TileWorld {
                 <code>index = y × W + x</code> just walks the bytes in row-major order.
             </p>
             <div class="diagram">
-                <canvas id="voxFlatArray" width="720" height="380"></canvas>
+                <canvas id="voxFlatArray" width="720" height="380" role="img" aria-label="Demo: Tile Data Structures"></canvas>
             </div>
             <div class="controls">
                 <label style="display: inline-flex; align-items: center; gap: 8px;">
@@ -471,7 +471,7 @@ function renderWorld(
                 Toggle the overlays to see the render layers in isolation.
             </p>
             <div class="diagram">
-                <canvas id="voxDrawGrid" width="720" height="360"></canvas>
+                <canvas id="voxDrawGrid" width="720" height="360" role="img" aria-label="Demo: Drawing a Tile Grid"></canvas>
             </div>
             <div class="controls">
                 <button id="btnDrawGridFill" class="active">Show fill</button>
@@ -603,7 +603,7 @@ function jitterColor(
                 how each cheap layer adds visual depth — and how dragging the seed re-shuffles the noise.
             </p>
             <div class="diagram">
-                <canvas id="voxPalette" width="720" height="360"></canvas>
+                <canvas id="voxPalette" width="720" height="360" role="img" aria-label="Demo: Procedural Textures (No Image Assets)"></canvas>
             </div>
             <div class="controls">
                 <label><input type="checkbox" id="voxPaletteJitter" checked> Per-tile jitter</label>
@@ -734,7 +734,7 @@ function updateCamera(camera, keys, speed, world, tile, viewportW, viewportH) {
                 drawn — the "tiles drawn" counter stays roughly constant as you pan.
             </p>
             <div class="diagram">
-                <canvas id="voxCamera" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="720" height="400" tabindex="0"></canvas>
+                <canvas id="voxCamera" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="720" height="400" tabindex="0" role="application" aria-label="Demo: Camera &amp; Viewport Culling"></canvas>
             </div>
             <div class="controls">
                 <label style="display: inline-flex; align-items: center; gap: 8px;">
@@ -851,7 +851,7 @@ function drawWallTile(
                 shown — giving the world a real sense of being underground rather than floating in sky.
             </p>
             <div class="diagram">
-                <canvas id="voxLayers" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="720" height="400" tabindex="0"></canvas>
+                <canvas id="voxLayers" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="720" height="400" tabindex="0" role="application" aria-label="Demo: Foreground vs Background Walls"></canvas>
             </div>
             <div class="controls">
                 <label><input type="radio" name="voxLayersMode" value="fg" id="voxLayersFg"> Foreground only</label>
@@ -910,7 +910,7 @@ function drawWallTile(
                 Continue to Intermediate →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

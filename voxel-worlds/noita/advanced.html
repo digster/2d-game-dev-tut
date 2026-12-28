@@ -11,21 +11,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🔥 Advanced — Performance, Material Library &amp; Sandbox</h1>
         <p class="subtitle">Make the engine fast and extensible: only simulate cells that need it, and turn materials into a proper library.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
-        </div>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#chunks">Sleeping Chunks: Skip the Settled World</a></li>
@@ -34,7 +34,7 @@
                 <li><a href="#capstone">Mini-Project: a Performant Sandbox</a></li>
                 <li><a href="#recap">Tier &amp; Sub-Track Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 Two problems to solve.</strong> The
@@ -138,7 +138,7 @@ function wakeAt(w: World, x: number, y: number): void {
                 regardless and compare FPS.
             </p>
             <div class="diagram">
-                <canvas id="noiAdvChunks" data-drag width="720" height="420"></canvas>
+                <canvas id="noiAdvChunks" data-drag width="720" height="420" role="img" aria-label="Demo: Sleeping Chunks: Skip the Settled World"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAdvChunksForce">Chunked: ON</button>
@@ -244,7 +244,7 @@ function registerReaction(a: number, b: number, ra: number, rb: number): void {
                 engine edit. Pour it on the stone and watch the registry pay off.
             </p>
             <div class="diagram">
-                <canvas id="noiAdvLibrary" data-drag width="720" height="450"></canvas>
+                <canvas id="noiAdvLibrary" data-drag width="720" height="450" role="img" aria-label="Demo: A Material Library"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAdvLibAcid">🟢 Acid</button>
@@ -286,7 +286,7 @@ function registerReaction(a: number, b: number, ra: number, rb: number): void {
                 change the rules underneath the running simulation.
             </p>
             <div class="diagram">
-                <canvas id="noiAdvTune" data-drag width="720" height="450"></canvas>
+                <canvas id="noiAdvTune" data-drag width="720" height="450" role="img" aria-label="Demo: Live Rule Tuning"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -376,7 +376,7 @@ requestAnimationFrame(frame);</code></pre>
             <h3>Build whatever you like</h3>
             <p>Eight paintable materials, one chunked engine, 75,600 cells running at full speed.</p>
             <div class="diagram">
-                <canvas id="noiAdvSandbox" data-drag width="720" height="420"></canvas>
+                <canvas id="noiAdvSandbox" data-drag width="720" height="420" role="img" aria-label="Demo: a Performant Sandbox"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAdvSbSand">🟡 Sand</button>
@@ -438,7 +438,7 @@ requestAnimationFrame(frame);</code></pre>
                 ← Voxel Worlds Track Index
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

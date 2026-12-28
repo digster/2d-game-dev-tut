@@ -12,22 +12,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌲 Advanced — Persistence, AI &amp; Lighting Polish</h1>
         <p class="subtitle">Make the generated world durable, populated, and fast — save it, hunt the player through it, cycle day into night, and render it all at speed.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../../index.html" class="nav-button">← Home</a>
             <a href="../index.html" class="nav-button">← Voxel Worlds</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#persistence">Save &amp; Load with RLE Compression</a></li>
@@ -37,7 +37,7 @@
                 <li><a href="#capstone">Mini-Project: A Living World</a></li>
                 <li><a href="#recap">Tier Recap</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 Where we left off:</strong> the <a href="expert.html">Expert tier</a> grew a whole
@@ -142,7 +142,7 @@ function rleDecode(rle: number[], length: number): Uint8Array {
                 The save also survives a full page reload — it's in <code>localStorage</code>.
             </p>
             <div class="diagram">
-                <canvas id="voxPersist" data-drag width="720" height="360"></canvas>
+                <canvas id="voxPersist" data-drag width="720" height="360" role="img" aria-label="Demo: Save &amp; Load with RLE Compression"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPersistSave">💾 Save</button>
@@ -298,7 +298,7 @@ function aStar(world: TileWorld, start: Pt, goal: Pt):
                 — the path re-plans the instant the grid changes.
             </p>
             <div class="diagram">
-                <canvas id="voxPathfind" data-drag width="720" height="400"></canvas>
+                <canvas id="voxPathfind" data-drag width="720" height="400" role="img" aria-label="Demo: A* on a Destructible Grid"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPathfindReset">🎲 New world</button>
@@ -348,7 +348,7 @@ function aStar(world: TileWorld, start: Pt, goal: Pt):
                 matter the hour.
             </p>
             <div class="diagram">
-                <canvas id="voxDayNight" width="720" height="396"></canvas>
+                <canvas id="voxDayNight" width="720" height="396" role="img" aria-label="Demo: Day/Night Cycle &amp; Weather"></canvas>
             </div>
             <div class="controls">
                 <label style="display:inline-flex;align-items:center;gap:6px;">
@@ -445,7 +445,7 @@ function setTile(x: number, y: number, id: number): void {
                 tile.
             </p>
             <div class="diagram">
-                <canvas id="voxPerf" width="760" height="420"></canvas>
+                <canvas id="voxPerf" width="760" height="420" role="img" aria-label="Demo: Offscreen-Canvas Tile Caching"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPerfToggle">Caching: ON</button>
@@ -494,7 +494,7 @@ function setTile(x: number, y: number, id: number): void {
                 off, or carve an escape.
             </p>
             <div class="diagram">
-                <canvas id="voxCapstone" data-keys="ArrowLeft ArrowRight Space:Jump" data-drag width="760" height="440" tabindex="0"></canvas>
+                <canvas id="voxCapstone" data-keys="ArrowLeft ArrowRight Space:Jump" data-drag width="760" height="440" tabindex="0" role="application" aria-label="Demo: A Living World"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCapstoneReset">🎲 New world</button>
@@ -548,7 +548,7 @@ function setTile(x: number, y: number, id: number): void {
                 Continue to Simulations →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

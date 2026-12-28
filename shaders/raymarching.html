@@ -13,19 +13,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🔮 Raymarching, 3D &amp; Fractals</h1>
         <p class="subtitle">Turn one fragment shader into a renderer — sphere-trace SDFs, light them, and dive into fractals</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="raymarching.html" class="nav-button active">Raymarching</a>
+            <a href="raymarching.html" class="nav-button active" aria-current="page">Raymarching</a>
             <a href="stylization.html" class="nav-button">Stylization →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#march">The Raymarch Loop</a></li>
@@ -37,7 +37,7 @@
                 <li><a href="#domainrep">Repeated Worlds (domain repetition)</a></li>
                 <li><a href="#scene3d">Mini-Project: Raymarched Scene</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 The leap:</strong> every other tier shades 2D. Here the fragment shader is a
@@ -85,7 +85,7 @@ for (int i = 0; i &lt; ${steps}; i++) {           // bound MUST be constant
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// camera ro/rd are built by the shared RM_CAM kit; mouse = orbit.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="marchGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="marchGL" width="800" height="450" role="img" aria-label="Demo: The Raymarch Loop"></canvas></div>
             <div class="controls">
                 <button id="btnMarch32">32 steps</button>
                 <button id="btnMarch64">64 steps</button>
@@ -118,7 +118,7 @@ for (int i = 0; i &lt; ${steps}; i++) {           // bound MUST be constant
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// normals via central differences of map() (e.xyy swizzle trick).</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="sdf3dGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="sdf3dGL" width="800" height="450" role="img" aria-label="Demo: SDF Primitives &amp; Smooth-Min"></canvas></div>
             <div class="controls">
                 <button id="btnSdfUnion">Union</button>
                 <button id="btnSdfSmooth">Smooth-min</button>
@@ -149,7 +149,7 @@ sh = min(sh, 10.0 * h / st);   // h = SDF, st = distance travelled</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// hard shadow is the same loop without that running-minimum.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="lighting3dGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="lighting3dGL" width="800" height="450" role="img" aria-label="Demo: Normals, Diffuse &amp; Soft Shadows"></canvas></div>
             <div class="controls">
                 <button id="btnLitHard">Hard shadows</button>
                 <button id="btnLitSoft">Soft shadows</button>
@@ -182,7 +182,7 @@ occ = clamp(1.0 - 1.6 * o, 0.0, 1.0);</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// fog: mix(col, sky, 1.0 - exp(-k * t * t)).</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="aoGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="aoGL" width="800" height="450" role="img" aria-label="Demo: Ambient Occlusion &amp; Fog"></canvas></div>
             <div class="controls">
                 <button id="btnAoNone">No AO</button>
                 <button id="btnAoOn">AO on</button>
@@ -217,7 +217,7 @@ float sm = it + 1.0 - log2(0.5 * log2(dot(z,z)));  // smooth colour</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// Julia: z starts at the pixel, cc is the (mouse-driven) constant.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="mandelbrotGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="mandelbrotGL" width="800" height="450" role="img" aria-label="Demo: Mandelbrot &amp; Julia"></canvas></div>
             <div class="controls">
                 <button id="btnMbSet">Mandelbrot</button>
                 <button id="btnMbJulia">Julia</button>
@@ -251,7 +251,7 @@ return 0.5 * log(r) * r / dr;                // the DE</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// P (power) and DE iterations are constants → rebuild on change.</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="mandelbulbGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="mandelbulbGL" width="800" height="450" role="img" aria-label="Demo: Mandelbulb (3D fractal)"></canvas></div>
             <div class="controls">
                 <button id="btnBulbP8">Power 8</button>
                 <button id="btnBulbP4">Power 4</button>
@@ -284,7 +284,7 @@ return 0.5 * log(r) * r / dr;                // the DE</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// mirror variant: vec3 q = abs(mod(p, 4.0) - 2.0) - 1.0;</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="domainrepGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="domainrepGL" width="800" height="450" role="img" aria-label="Demo: Repeated Worlds (Domain Repetition)"></canvas></div>
             <div class="controls">
                 <button id="btnDrRepeat">Repeat</button>
                 <button id="btnDrMirror">Mirror</button>
@@ -316,7 +316,7 @@ col = pow(col, vec3(0.4545));                         // gamma</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// presets swap the cosine palette (crystal / lava / ice).</code></pre>
                 </div>
             </details>
-            <div class="diagram"><canvas id="scene3dGL" width="800" height="450"></canvas></div>
+            <div class="diagram"><canvas id="scene3dGL" width="800" height="450" role="img" aria-label="Demo: Raymarched Scene"></canvas></div>
             <div class="controls">
                 <button id="btnSc3Crystal">Crystal</button>
                 <button id="btnSc3Lava">Lava</button>
@@ -346,7 +346,7 @@ col = pow(col, vec3(0.4545));                         // gamma</code></pre>
                 Continue to Stylization →
             </a>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

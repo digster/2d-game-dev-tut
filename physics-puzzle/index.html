@@ -71,20 +71,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎯 Physics Puzzle</h1>
         <p class="subtitle">End-to-end track — build the physics behind Angry Birds, Cut the Rope and World of Goo from one falling circle up to a complete chain-reaction puzzle game, one mechanic at a time.</p>
 
         <!-- Navigation. Only Beginner is live; the rest land tier-by-tier. -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
-            <a href="index.html" class="nav-button active">Track Index</a>
+            <a href="index.html" class="nav-button active" aria-current="page">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner →</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
             <a href="expert.html" class="nav-button">Expert →</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- What we're building -->
         <div class="section">
@@ -260,7 +260,7 @@
             </p>
             <div class="info-display" id="scaffoldCheck" style="font-family: monospace;">running…</div>
             <div class="diagram" style="margin-top: 16px;">
-                <canvas id="scaffoldCanvas" width="416" height="240"></canvas>
+                <canvas id="scaffoldCanvas" width="416" height="240" role="img" aria-label="Demo: Scaffold Self-Check"></canvas>
             </div>
             <p style="color:#9e9e9e; font-size:0.9em;">
                 That little scene — an arena, and the cyan ball resting on the floor after falling — is the
@@ -268,7 +268,7 @@
                 that stops the ball) is the Beginner tier's first lesson.
             </p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

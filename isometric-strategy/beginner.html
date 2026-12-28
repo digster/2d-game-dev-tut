@@ -12,20 +12,20 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Beginner — Isometric Foundations</h1>
         <p class="subtitle">Three projections compared, the diamond-tile math, and your first paint-the-grid editor</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What is an Isometric Game?</a></li>
@@ -36,7 +36,7 @@
                 <li><a href="#picking">Picking a Tile From a Mouse Click</a></li>
                 <li><a href="#paint-grid">Mini-Project: Paint-the-Grid Editor</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -66,7 +66,7 @@
             <h3>Compare three camera styles</h3>
             <p>The same scene — a player, a tree, and a building — drawn three different ways. Click each button.</p>
             <div class="diagram">
-                <canvas id="cameraCompare" width="800" height="380"></canvas>
+                <canvas id="cameraCompare" width="800" height="380" role="img" aria-label="Demo: What is an Isometric Game?"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCamTopDown">Top-down</button>
@@ -133,7 +133,7 @@
                 identical at a glance — the real difference shows up when you zoom in on the pixel slope.
             </p>
             <div class="diagram">
-                <canvas id="projectionCompare" width="800" height="400"></canvas>
+                <canvas id="projectionCompare" width="800" height="400" role="img" aria-label="Demo: Three Projection Variants Compared"></canvas>
             </div>
             <div class="controls">
                 <button id="btnProjTrue">True Iso (30°)</button>
@@ -178,7 +178,7 @@
             </div>
 
             <div class="diagram">
-                <canvas id="tileAnatomy" width="500" height="240"></canvas>
+                <canvas id="tileAnatomy" width="500" height="240" role="img" aria-label="Demo: Why We Pick Diamond 2:1"></canvas>
             </div>
             <div id="tileAnatomyInfo" class="info-display">A single 64×32 diamond tile, labeled</div>
         </div>
@@ -332,7 +332,7 @@ function isoToCart(
                 the iso formula. The label shows both cartesian (cx, cy) and screen (sx, sy) values.
             </p>
             <div class="diagram">
-                <canvas id="mathDemo" width="800" height="380"></canvas>
+                <canvas id="mathDemo" width="800" height="380" role="img" aria-label="Demo: Cartesian ↔ Isometric Coordinate Math"></canvas>
             </div>
             <div class="controls">
                 <button id="btnMathStepX">Step +1 in cartX</button>
@@ -435,7 +435,7 @@ function drawIsoTile(
 
             <p>Adjust the controls below to see how grid size and tile dimensions interact:</p>
             <div class="diagram">
-                <canvas id="gridDemo" width="800" height="420"></canvas>
+                <canvas id="gridDemo" width="800" height="420" role="img" aria-label="Demo: Drawing Tiles &amp; Grids"></canvas>
             </div>
             <div class="controls">
                 <button id="btnGridShrink">Smaller tiles (32×16)</button>
@@ -483,7 +483,7 @@ function drawIsoTile(
     return { x: Math.floor(cart.x), y: Math.floor(cart.y) };
 }
 
-// Inside a mousemove handler:
+// Inside a pointermove handler (canvasPoint is in shared/utils.js):
 canvas.addEventListener('pointermove', (e) =&gt; {
     const at = canvasPoint(canvas, e);
     const tile = pickTileFromMouse(
@@ -505,12 +505,12 @@ canvas.addEventListener('pointermove', (e) =&gt; {
     return { x: Math.floor(cart.x), y: Math.floor(cart.y) };
 }
 
-// Inside a mousemove handler:
+// Inside a pointermove handler (canvasPoint is in shared/utils.js):
 canvas.addEventListener('pointermove', (e: MouseEvent) =&gt; {
-    const rect: DOMRect = canvas.getBoundingClientRect();
+    const at = canvasPoint(canvas, e);
     const tile = pickTileFromMouse(
-        e.clientX - rect.left,
-        e.clientY - rect.top,
+        at.x,
+        at.y,
         originX, originY, tileW, tileH
     );
     console.log('Hovering tile', tile.x, tile.y);
@@ -521,7 +521,7 @@ canvas.addEventListener('pointermove', (e: MouseEvent) =&gt; {
             <h3>Try it</h3>
             <p>Move your mouse over the grid. The tile under the cursor lights up; the label shows its (cx, cy).</p>
             <div class="diagram">
-                <canvas id="pickDemo" width="800" height="420"></canvas>
+                <canvas id="pickDemo" width="800" height="420" role="img" aria-label="Demo: Picking a Tile From a Mouse Click"></canvas>
             </div>
             <div id="pickDemoInfo" class="info-display">Hover over a tile to see its cartesian coordinates</div>
 
@@ -622,13 +622,13 @@ function paintAt(mouseX: number, mouseY: number): void {
 
 canvas.addEventListener('pointerdown', (e: MouseEvent) =&gt; {
     isPainting = true;
-    const r: DOMRect = canvas.getBoundingClientRect();
-    paintAt(e.clientX - r.left, e.clientY - r.top);
+    const at = canvasPoint(canvas, e);
+    paintAt(at.x, at.y);
 });
 canvas.addEventListener('pointermove', (e: MouseEvent) =&gt; {
     if (!isPainting) return;
-    const r: DOMRect = canvas.getBoundingClientRect();
-    paintAt(e.clientX - r.left, e.clientY - r.top);
+    const at = canvasPoint(canvas, e);
+    paintAt(at.x, at.y);
 });
 canvas.addEventListener('pointerup',    () =&gt; { isPainting = false; });
 canvas.addEventListener('pointerleave', () =&gt; { isPainting = false; });</code></pre>
@@ -637,14 +637,14 @@ canvas.addEventListener('pointerleave', () =&gt; { isPainting = false; });</code
 
             <h3>The editor</h3>
             <div class="diagram">
-                <canvas id="paintGrid" data-drag width="800" height="460"></canvas>
+                <canvas id="paintGrid" data-drag width="800" height="460" role="img" aria-label="Demo: Paint-the-Grid Editor"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPaintGrass" class="active" style="background-color: #66bb6a;">🌿 Grass</button>
                 <button id="btnPaintWater" style="background-color: #4fc3f7;">💧 Water</button>
                 <button id="btnPaintSand"  style="background-color: #d7c878;">🏖️ Sand</button>
                 <button id="btnPaintStone" style="background-color: #8a8a8a;">🪨 Stone</button>
-                <button id="btnPaintErase" style="background-color: #2d3354;">🧽 Erase</button>
+                <button id="btnPaintErase" style="background-color: #2d3354; color: #fff;">🧽 Erase</button>
                 <button id="btnPaintClear">Clear all</button>
             </div>
             <div id="paintGridInfo" class="info-display">Click and drag to paint. Pick a color above.</div>
@@ -676,7 +676,7 @@ canvas.addEventListener('pointerleave', () =&gt; { isPainting = false; });</code
             </a>
             <p style="margin-top: 20px;"><em>Intermediate isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

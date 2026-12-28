@@ -419,7 +419,7 @@ const DEMO_HTML = {
     vectorBasics: {
         title: "Vector Basics Demo",
         deps: ["Vector2D","drawVector","drawGrid","clearCanvas"],
-        canvasTag: `<canvas id="vectorBasics" width="800" height="400"></canvas>`,
+        canvasTag: `<canvas id="vectorBasics" width="800" height="400" role="img" aria-label="Demo: Understanding Vectors"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSimpleVector">Show Simple Vector</button>
     <button id="btnPlayerVector">Player Movement Example</button>
@@ -430,7 +430,7 @@ const DEMO_HTML = {
     vectorPlayground: {
         title: "Vector Playground Demo",
         deps: ["Vector2D","drawVector","drawGrid","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="vectorPlayground" data-drag width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="vectorPlayground" data-drag width="800" height="500" role="img" aria-label="Demo: Play with Vectors!"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddObject">Add Moving Object</button>
     <button id="btnClearObjects">Clear All</button>
@@ -439,7 +439,7 @@ const DEMO_HTML = {
     normalize: {
         title: "Vector Normalization Demo",
         deps: ["Vector2D","drawGrid","clearCanvas","clamp","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="normalizeDemo" data-keys="w a s d" width="800" height="400"></canvas>`,
+        canvasTag: `<canvas id="normalizeDemo" data-keys="w a s d" width="800" height="400" role="application" aria-label="Demo: Normalization"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnToggleNormalize">Toggle Normalization</button>
 </div>
@@ -448,13 +448,13 @@ const DEMO_HTML = {
     dotProduct: {
         title: "Dot Product Demo",
         deps: ["Vector2D","drawVector","drawGrid","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="dotProductDemo" width="800" height="400"></canvas>`,
+        canvasTag: `<canvas id="dotProductDemo" width="800" height="400" role="img" aria-label="Demo: Dot Product"></canvas>`,
         controlsHTML: `<div id="dotInfo" class="info-display">Move your mouse to see the dot product change</div>`
     },
     advancedVector: {
         title: "Advanced Vector Operations Demo",
         deps: ["Vector2D","drawVector","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="advancedVectorDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="advancedVectorDemo" width="800" height="500" role="img" aria-label="Demo: Advanced Vector Operations"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnChaseDemo">Enemy Chase Player</button>
     <button id="btnCrossDemo">Cross Product (Turning)</button>
@@ -466,7 +466,7 @@ const DEMO_HTML = {
     trig: {
         title: "Trigonometry Demo",
         deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="trigDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="trigDemo" width="800" height="500" role="img" aria-label="Demo: Trigonometry in Action"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnOrbit">Circular Orbit</button>
     <button id="btnWave">Wave Motion</button>
@@ -478,7 +478,7 @@ const DEMO_HTML = {
     advancedTrig: {
         title: "Advanced Trigonometry Demo",
         deps: ["Vector2D","drawVector","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="advancedTrigDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="advancedTrigDemo" width="800" height="500" role="img" aria-label="Demo: Advanced Trigonometry"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSpiralDemo">Spiral Motion</button>
     <button id="btnPendulumDemo">Pendulum</button>
@@ -491,7 +491,7 @@ const DEMO_HTML = {
     easing: {
         title: "Easing Functions Demo",
         deps: ["clearCanvas","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="easingDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="easingDemo" width="800" height="500" role="img" aria-label="Demo: Easing Comparison"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnLinear">Linear</button>
     <button id="btnEaseIn">Ease In</button>
@@ -506,7 +506,7 @@ const DEMO_HTML = {
     game: {
         title: "Simple Game Demo",
         deps: ["Vector2D","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="gameDemo" data-keys="w a s d" width="800" height="600"></canvas>`,
+        canvasTag: `<canvas id="gameDemo" data-keys="w a s d" width="800" height="600" role="application" aria-label="Demo: Complete Game"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddEnemy">Add Enemy</button>
     <button id="btnResetGame">Reset Game</button>
@@ -516,7 +516,7 @@ const DEMO_HTML = {
     homingMissile: {
         title: "Homing Missile Demo",
         deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="homingMissileDemo" width="800" height="600"></canvas>`,
+        canvasTag: `<canvas id="homingMissileDemo" width="800" height="600" role="img" aria-label="Demo: Homing Missiles"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnLaunchMissile">Launch Missile</button>
     <button id="btnTogglePredictive">Toggle Predictive</button>
@@ -528,7 +528,7 @@ const DEMO_HTML = {
     matrix: {
         title: "Matrix Transformations Demo",
         deps: ["Vector2D","Matrix2D","drawGrid","clearCanvas","frameSchedulers","nextFrame"],
-        canvasTag: `<canvas id="matrixDemo" width="800" height="400"></canvas>`,
+        canvasTag: `<canvas id="matrixDemo" width="800" height="400" role="img" aria-label="Demo: Transformations"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnRotate">Rotate</button>
     <button id="btnScale">Scale</button>

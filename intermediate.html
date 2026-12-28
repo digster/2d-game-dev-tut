@@ -12,19 +12,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎮 Intermediate Game Math</h1>
         <p class="subtitle">Core systems - Physics, collision detection, and visual effects</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="beginner.html" class="nav-button">← Beginner</a>
-            <a href="intermediate.html" class="nav-button active">Intermediate</a>
+            <a href="intermediate.html" class="nav-button active" aria-current="page">Intermediate</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Guide</div>
             <ul>
                 <li><a href="#lerp">Linear Interpolation (Lerp)</a></li>
@@ -41,7 +41,7 @@
                 <li><a href="#particles">Particle Systems</a></li>
                 <li><a href="#advanced-particles">Advanced Particle Effects</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- LINEAR INTERPOLATION -->
         <div id="lerp" class="section">
@@ -129,7 +129,7 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
 
             <h3>Interactive Demo: Lerp in Action</h3>
             <div class="diagram">
-                <canvas id="lerpDemo" width="800" height="400"></canvas>
+                <canvas id="lerpDemo" width="800" height="400" role="img" aria-label="Demo: Lerp in Action"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSlowLerp">Slow (t=0.02)</button>
@@ -401,7 +401,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Physics Simulation</h3>
             <div class="diagram">
-                <canvas id="physicsDemo" width="800" height="500"></canvas>
+                <canvas id="physicsDemo" width="800" height="500" role="img" aria-label="Demo: Physics Simulation"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddBall">Add Ball</button>
@@ -833,7 +833,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Spaceship with Gravity Wells</h3>
             <div class="diagram">
-                <canvas id="spaceshipDemo" width="800" height="600"></canvas>
+                <canvas id="spaceshipDemo" width="800" height="600" role="img" aria-label="Demo: Spaceship with Gravity Wells"></canvas>
             </div>
             <div class="controls">
                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 600px; margin: 0 auto;">
@@ -1112,7 +1112,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Spring Launcher</h3>
             <div class="diagram">
-                <canvas id="springDemo" data-drag width="800" height="500"></canvas>
+                <canvas id="springDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Spring Launcher"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTightSpring">Strong Spring (k=0.2)</button>
@@ -1792,7 +1792,7 @@ animate();</code></pre>
                 Experiment with ropes, cloth, and ragdolls! Drag points, enable wind, and try cut mode to see how constraints work.
             </p>
             <div class="diagram">
-                <canvas id="verletDemo" data-drag width="800" height="500"></canvas>
+                <canvas id="verletDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Verlet Physics Playground"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddRope">Add Rope</button>
@@ -2198,7 +2198,7 @@ animate();</code></pre>
             <h3>Interactive Demo: Bringing Math to Life</h3>
             <p>Combine everything! Use curves for paths, noise for variation, and easing for natural motion. This creates dynamic, procedural animations that feel alive and unique every time.</p>
             <div class="diagram">
-                <canvas id="proceduralDemo" width="800" height="500"></canvas>
+                <canvas id="proceduralDemo" width="800" height="500" role="img" aria-label="Demo: Bringing Math to Life"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddButterfly">🦋 Add Butterfly</button>
@@ -2514,7 +2514,7 @@ class WaveField {
             <h3>Interactive Demo: Wave Playground</h3>
             <p>Experiment with different wave types! Click to create disturbances in the physical simulation, or watch mathematical waves travel and interfere.</p>
             <div class="diagram">
-                <canvas id="waveDemo" width="800" height="500"></canvas>
+                <canvas id="waveDemo" width="800" height="500" role="img" aria-label="Demo: Wave Playground"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPhysicalWave">💧 Physical Wave</button>
@@ -2714,7 +2714,7 @@ function update(player: MovablePlayer, currentSurface: SurfaceName): void {
 
             <h3>Interactive Demo: Friction Comparison</h3>
             <div class="diagram">
-                <canvas id="frictionDemo" width="800" height="400"></canvas>
+                <canvas id="frictionDemo" width="800" height="400" role="img" aria-label="Demo: Friction Comparison"></canvas>
             </div>
             <div class="controls">
                 <button id="btnNoFriction">No Friction</button>
@@ -2809,7 +2809,7 @@ function circleVsRect(
 
             <h3>Interactive Demo: Collision Detection</h3>
             <div class="diagram">
-                <canvas id="collisionDemo" data-drag width="800" height="500"></canvas>
+                <canvas id="collisionDemo" data-drag width="800" height="500" role="img" aria-label="Demo: Collision Detection"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddCircle">Add Circle</button>
@@ -3069,7 +3069,7 @@ class Ball {
 
             <h3>Interactive Demo: Bouncing Physics</h3>
             <div class="diagram">
-                <canvas id="reflectionDemo" width="800" height="500"></canvas>
+                <canvas id="reflectionDemo" width="800" height="500" role="img" aria-label="Demo: Bouncing Physics"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPerfectBounce">Perfect Bounce (1.0)</button>
@@ -3175,7 +3175,7 @@ class Ball {
 
             <h3>Interactive Demo: Raycasting</h3>
             <div class="diagram">
-                <canvas id="raycastDemo" width="800" height="500"></canvas>
+                <canvas id="raycastDemo" width="800" height="500" role="img" aria-label="Demo: Raycasting"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddObstacle">Add Obstacle</button>
@@ -3311,7 +3311,7 @@ class ParticleSystem {
 
             <h3>Interactive Demo: Particle Effects</h3>
             <div class="diagram">
-                <canvas id="particleDemo" width="800" height="500"></canvas>
+                <canvas id="particleDemo" width="800" height="500" role="img" aria-label="Demo: Particle Effects"></canvas>
             </div>
             <div class="controls">
                 <button id="btnExplosion">Explosion</button>
@@ -3786,7 +3786,7 @@ class FireParticle extends Particle {
 
             <h3>Interactive Demo: Particle Effect Showcase</h3>
             <div class="diagram">
-                <canvas id="advancedParticlesDemo" width="800" height="500"></canvas>
+                <canvas id="advancedParticlesDemo" width="800" height="500" role="img" aria-label="Demo: Particle Effect Showcase"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFire">🔥 Fire</button>
@@ -3816,7 +3816,7 @@ class FireParticle extends Particle {
                 </a>
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

@@ -73,21 +73,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🌸 Bullet Hell / Danmaku</h1>
         <p class="subtitle">End-to-end track — build a Touhou/Cave-style danmaku shooter from one ship dodging one bullet up to a complete, deterministic, replayable stage with a pooled 10,000-bullet field and a scripted multi-phase boss. Patterns are polar equations animated over time — the most math-beautiful 2D genre there is.</p>
 
         <!-- Navigation. Tiers land iteratively — links appear here as each tier
              ships. For now only Home + this index exist. -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
-            <a href="index.html" class="nav-button active">Track Index</a>
+            <a href="index.html" class="nav-button active" aria-current="page">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner →</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
             <a href="advanced.html" class="nav-button">Advanced →</a>
             <a href="expert.html" class="nav-button">Expert →</a>
             <a href="simulations.html" class="nav-button">Simulations →</a>
-        </div>
+        </nav>
 
         <!-- What we're building -->
         <div class="section">
@@ -274,7 +274,7 @@
             </p>
             <div class="info-display" id="scaffoldCheck" style="font-family: monospace;">running…</div>
             <div class="diagram" style="margin-top: 16px;">
-                <canvas id="scaffoldCanvas" width="420" height="300"></canvas>
+                <canvas id="scaffoldCanvas" width="420" height="300" role="img" aria-label="Demo: Scaffold Self-Check"></canvas>
             </div>
             <p style="color:#9e9e9e; font-size:0.9em;">
                 That little scene — a portrait playfield, a parallax starfield, the cyan ship with
@@ -284,7 +284,7 @@
                 deliberately <em>not</em> in the engine.
             </p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

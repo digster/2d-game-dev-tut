@@ -135,7 +135,7 @@ p {
 }
 
 .level-advanced {
-    background-color: #ef5350;
+    background-color: #c62828;
     color: #fff;
 }
 
@@ -366,7 +366,7 @@ button:active {
 
 button.active {
     background-color: #66bb6a;
-    color: white;
+    color: #0a0e27;
     box-shadow: 0 4px 8px rgba(102, 187, 106, 0.4);
 }
 
@@ -400,13 +400,16 @@ li {
 /* Links */
 a {
     color: #29b6f6;
-    text-decoration: none;
     transition: color 0.3s;
+    /* underlined, so links inside text do not rely on colour alone */
+    text-decoration: underline;
+    text-decoration-color: rgba(41, 182, 246, 0.5);
+    text-underline-offset: 3px;
 }
 
 a:hover {
     color: #4fc3f7;
-    text-decoration: underline;
+    text-decoration-color: currentColor;
 }
 
 /* Step Indicators */

@@ -23,20 +23,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎯 Beginner — Launch &amp; Land</h1>
         <p class="subtitle">An Angry-Birds in miniature. We build a physics World, drop a ball into it, make it bounce, fling it with a slingshot, predict where it lands, and finish by knocking a stack of pins off a ledge.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
-            <a href="beginner.html" class="nav-button active">Beginner</a>
+            <a href="beginner.html" class="nav-button active" aria-current="page">Beginner</a>
             <a href="intermediate.html" class="nav-button">Intermediate →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What a physics puzzle really is (a world + bodies + collision)</a></li>
@@ -47,7 +47,7 @@
                 <li><a href="#collide">Circle–circle collision — trading momentum</a></li>
                 <li><a href="#mini-project">Mini-Project: "Knock-Down"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -120,13 +120,13 @@
                 <em>accelerating</em>: the gaps between ghosts grow each step. Drag the gravity slider.
             </p>
             <div class="diagram">
-                <canvas id="pzWorldCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzWorldCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: The World &amp; gravity"></canvas>
             </div>
             <div class="controls">
-                <span class="pz-slider">gravity
+                <label class="pz-slider">gravity
                     <input type="range" id="pzWorldG" min="200" max="3000" step="50" value="1400">
                     <span class="val" id="pzWorldGVal">1400</span> px/s²
-                </span>
+                </label>
                 <label class="pz-slider"><input type="checkbox" id="pzWorldTrail" checked> show trail</label>
                 <button id="pzWorldDrop">↻ Drop again</button>
             </div>
@@ -184,17 +184,17 @@ pzLoop((dt: number) => world.step(dt), render).start();</code></pre>
                 watch the bounces grow or die.
             </p>
             <div class="diagram">
-                <canvas id="pzBounceCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzBounceCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: Walls, ground &amp; restitution — the bounce"></canvas>
             </div>
             <div class="controls">
-                <span class="pz-slider">restitution
+                <label class="pz-slider">restitution
                     <input type="range" id="pzBounceE" min="0" max="1" step="0.05" value="0.7">
                     <span class="val" id="pzBounceEVal">0.70</span>
-                </span>
-                <span class="pz-slider">gravity
+                </label>
+                <label class="pz-slider">gravity
                     <input type="range" id="pzBounceG" min="200" max="2600" step="50" value="1400">
                     <span class="val" id="pzBounceGVal">1400</span>
-                </span>
+                </label>
                 <button id="pzBounceClear">↻ Clear</button>
             </div>
             <div id="pzBounceHud" class="info-display" style="font-family:monospace;">click to toss a ball…</div>
@@ -248,13 +248,13 @@ function update(dt) { world.step(dt); for (const b of world.bodies) pzResolveSta
                 pull back toward the anchor. It's a one-shot kick, not a held force.
             </p>
             <div class="diagram">
-                <canvas id="pzSlingCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzSlingCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: The slingshot — drag to aim, release to launch"></canvas>
             </div>
             <div class="controls">
-                <span class="pz-slider">power
+                <label class="pz-slider">power
                     <input type="range" id="pzSlingPower" min="3" max="14" step="0.5" value="8">
                     <span class="val" id="pzSlingPowerVal">8.0</span>
-                </span>
+                </label>
                 <button id="pzSlingReset">↻ Reset</button>
             </div>
             <div id="pzSlingHud" class="info-display" style="font-family:monospace;">drag the ball back &amp; release…</div>
@@ -315,13 +315,13 @@ function update(dt: number): void {
                 preview and the real flight agree to the pixel.
             </p>
             <div class="diagram">
-                <canvas id="pzPredictCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzPredictCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: Trajectory prediction — running the sim ahead"></canvas>
             </div>
             <div class="controls">
-                <span class="pz-slider">preview steps
+                <label class="pz-slider">preview steps
                     <input type="range" id="pzPredictSteps" min="20" max="160" step="10" value="90">
                     <span class="val" id="pzPredictStepsVal">90</span>
-                </span>
+                </label>
                 <label class="pz-slider"><input type="checkbox" id="pzPredictShow" checked> show preview</label>
                 <button id="pzPredictReset">↻ Reset</button>
             </div>
@@ -386,13 +386,13 @@ function predict(launchVel, steps) {
                 Heavier balls shove lighter ones, not the reverse. Drag to launch the cyan cue ball.
             </p>
             <div class="diagram">
-                <canvas id="pzCollideCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzCollideCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: Circle–circle collision — trading momentum"></canvas>
             </div>
             <div class="controls">
-                <span class="pz-slider">restitution
+                <label class="pz-slider">restitution
                     <input type="range" id="pzCollideE" min="0" max="1" step="0.05" value="0.85">
                     <span class="val" id="pzCollideEVal">0.85</span>
-                </span>
+                </label>
                 <button id="pzCollideReset">↻ Re-rack</button>
             </div>
             <div id="pzCollideHud" class="info-display" style="font-family:monospace;">drag the cyan ball to break the rack…</div>
@@ -473,7 +473,7 @@ function predict(launchVel, steps) {
                 the stack; a clever bank shot off a wall can clean up a straggler.
             </p>
             <div class="diagram">
-                <canvas id="pzKnockCanvas" class="pz-canvas" width="640" height="360"></canvas>
+                <canvas id="pzKnockCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: &quot;Knock-Down&quot;"></canvas>
             </div>
             <div class="controls">
                 <button id="pzKnockReset">↻ New rack</button>
@@ -544,7 +544,7 @@ function predict(launchVel, steps) {
                 genre's signature verb: cutting it at the right moment to swing a payload home (Cut the Rope).
             </div>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

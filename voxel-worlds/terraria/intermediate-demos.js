@@ -456,7 +456,7 @@ function buildDiggerWorld(W, H) {
 
         const m = VOX_MATERIALS[selected];
         info.innerHTML =
-            `Selected: <strong style="color:${m.color}">${m.name}</strong> · ` +
+            `Selected: <span style="color:${m.color}" aria-hidden="true">■</span> <strong>${m.name}</strong> · ` +
             `Left-click mines · right-click places` +
             (lastAction ? ` · <em>${lastAction}</em>` : '');
     }
@@ -760,7 +760,7 @@ function buildDiggerWorld(W, H) {
         }
         const m = VOX_MATERIALS[selected];
         info.innerHTML =
-            `Selected: <strong style="color:${m.color}">${m.name}</strong> · ` +
+            `Selected: <span style="color:${m.color}" aria-hidden="true">■</span> <strong>${m.name}</strong> · ` +
             `player tile (${pt.x}, ${pt.y}) · onGround ${player.onGround}`;
     }
 

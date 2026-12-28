@@ -16,21 +16,21 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-glsl.min.js"></script>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎨 Expert — Textures &amp; Sprite Shaders</h1>
         <p class="subtitle">Sample a texture, then write the material shaders 2D games actually ship</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="expert.html" class="nav-button active">Expert</a>
+            <a href="expert.html" class="nav-button active" aria-current="page">Expert</a>
             <a href="raymarching.html" class="nav-button">Raymarching →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#sampling">Sampling a Texture</a></li>
@@ -46,7 +46,7 @@
                 <li><a href="#stylize">Stylized Sprite: ASCII &amp; Oil</a></li>
                 <li><a href="#shaded-sprite">Mini-Project: Fully Shaded Sprite</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div class="key-point">
             <strong>💡 New this tier — textures.</strong> Up to now every pixel's colour was
@@ -119,7 +119,7 @@ const toy = makeShaderToy(canvas, FIT, { info: info, sprite: drawSprite });</cod
             </details>
 
             <div class="diagram">
-                <canvas id="sampleGL" width="800" height="450"></canvas>
+                <canvas id="sampleGL" width="800" height="450" role="img" aria-label="Demo: Sampling a Texture"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSampFit">Fitted</button>
@@ -179,7 +179,7 @@ toy.setFrag(buildFrag('vec3(1.0, 0.35, 0.35)'));</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="tintGL" width="800" height="450"></canvas>
+                <canvas id="tintGL" width="800" height="450" role="img" aria-label="Demo: Tinting &amp; Multiply"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTintNone">None</button>
@@ -246,7 +246,7 @@ toy.setFrag(buildFrag('vec3(1.0, 0.35, 0.35)'));</code></pre>
             </details>
 
             <div class="diagram">
-                <canvas id="paletteGL" width="800" height="450"></canvas>
+                <canvas id="paletteGL" width="800" height="450" role="img" aria-label="Demo: Palette Swap"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPalOrig">Original</button>
@@ -334,7 +334,7 @@ function buildFrag(progressExpr) {
             </details>
 
             <div class="diagram">
-                <canvas id="dissolveGL" width="800" height="450"></canvas>
+                <canvas id="dissolveGL" width="800" height="450" role="img" aria-label="Demo: Dissolve &amp; Burn"></canvas>
             </div>
             <div class="controls">
                 <button id="btnDis0">0%</button>
@@ -407,7 +407,7 @@ float silhouette(vec2 s) {
             </details>
 
             <div class="diagram">
-                <canvas id="outlineGL" width="800" height="450"></canvas>
+                <canvas id="outlineGL" width="800" height="450" role="img" aria-label="Demo: Outline / Rim"></canvas>
             </div>
             <div class="controls">
                 <button id="btnOutOff">No outline</button>
@@ -478,7 +478,7 @@ canvas.addEventListener('click', (): void =&gt; toy.setFrag(FLASH));</code></pre
             </details>
 
             <div class="diagram">
-                <canvas id="hitflashGL" width="800" height="450"></canvas>
+                <canvas id="hitflashGL" width="800" height="450" role="img" aria-label="Demo: Hit-Flash &amp; Invincibility Blink"></canvas>
             </div>
             <div class="controls">
                 <button id="btnHitFlash">Hit flash</button>
@@ -568,7 +568,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="normalmapGL" width="800" height="450"></canvas>
+                <canvas id="normalmapGL" width="800" height="450" role="img" aria-label="Demo: 2D Normal-Map Lighting"></canvas>
             </div>
             <div class="controls">
                 <button id="btnNmLit">Lit</button>
@@ -685,7 +685,7 @@ const toy = makeShaderToy(canvas, buildFrag('8.0'),
             </details>
 
             <div class="diagram">
-                <canvas id="spritesheetGL" width="800" height="450"></canvas>
+                <canvas id="spritesheetGL" width="800" height="450" role="img" aria-label="Demo: Sprite-Sheet Animation"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSheetSlow">Slow (4 fps)</button>
@@ -767,7 +767,7 @@ void main() {
             </details>
 
             <div class="diagram">
-                <canvas id="ditherGL" width="800" height="450"></canvas>
+                <canvas id="ditherGL" width="800" height="450" role="img" aria-label="Demo: Dither / Posterize / 1-bit"></canvas>
             </div>
             <div class="controls">
                 <button id="btnDitPosterize">Posterize</button>
@@ -847,7 +847,7 @@ const toy = makeShaderToy(canvas, buildFrag('hatch'),
             </details>
 
             <div class="diagram">
-                <canvas id="hatchGL" width="800" height="450"></canvas>
+                <canvas id="hatchGL" width="800" height="450" role="img" aria-label="Demo: Cross-Hatch &amp; Halftone Shading"></canvas>
             </div>
             <div class="controls">
                 <button id="btnHatchHatch">Cross-hatch</button>
@@ -921,7 +921,7 @@ function buildFrag(mode: StyMode, cs: number, k: number): string { /* ... */ }</
             </details>
 
             <div class="diagram">
-                <canvas id="stylizeGL" width="800" height="450"></canvas>
+                <canvas id="stylizeGL" width="800" height="450" role="img" aria-label="Demo: Stylized Sprite: ASCII &amp; Oil Paint"></canvas>
             </div>
             <div class="controls">
                 <button id="btnStyNormal">Normal</button>
@@ -1007,7 +1007,7 @@ ${outlineBlock}
             </details>
 
             <div class="diagram">
-                <canvas id="spriteGL" width="800" height="450"></canvas>
+                <canvas id="spriteGL" width="800" height="450" role="img" aria-label="Demo: Fully Shaded Sprite"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSprPalette">Palette</button>
@@ -1045,7 +1045,7 @@ ${outlineBlock}
             </a>
             <p style="margin-top: 20px;"><em>The Raymarching tier is live — sphere-traced SDFs, soft shadows, AO, fog, and Mandelbrot/Mandelbulb fractals.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

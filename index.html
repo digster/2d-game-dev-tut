@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="shared/styles.css">
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🎮 Game Development Math Guide</h1>
         <p class="subtitle">From absolute beginner to expert - Learn the math that powers your favorite games</p>
 
@@ -37,7 +37,7 @@
                 Select your level below. Each guide builds on the previous one, but you can jump to any section.
             </p>
 
-            <div class="nav">
+            <nav class="nav" aria-label="Learning path">
                 <a href="beginner.html" class="nav-button">
                     <span class="level-indicator level-beginner">BEGINNER</span>
                     <div style="margin-top: 10px;">Start Here</div>
@@ -62,7 +62,7 @@
                     <span class="level-indicator level-expert">SIMULATION V2</span>
                     <div style="margin-top: 10px;">Accurate Physics</div>
                 </a>
-            </div>
+            </nav>
         </div>
 
         <!-- Tracks (end-to-end tutorials — both game-genre and cross-cutting systems) -->
@@ -79,7 +79,7 @@
                 systems tracks (like netcode) build the cross-cutting machinery games share.
             </p>
 
-            <div class="nav">
+            <nav class="nav" aria-label="Tracks">
                 <a href="isometric-strategy/index.html" class="nav-button">
                     <span class="level-indicator level-expert">RTS</span>
                     <div style="margin-top: 10px;">Isometric Strategy<br><span style="font-weight: normal; font-size: 0.85em; color: #9e9e9e;">AoE2 / Red Alert 2 style</span></div>
@@ -121,11 +121,11 @@
                     <div style="margin-top: 10px;">Tower Defense<br><span style="font-weight: normal; font-size: 0.85em; color: #9e9e9e;">Kingdom Rush / Bloons style — paths, targeting &amp; flow fields — all 5 tiers</span></div>
                 </a>
                 <!-- Future tracks drop in here as more nav-buttons. -->
-            </div>
+            </nav>
         </div>
 
         <!-- Complete Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📖 Complete Table of Contents</div>
             <p style="text-align: center; color: #9e9e9e; margin-bottom: 30px;">
                 All topics covered in this guide
@@ -359,7 +359,7 @@
                     </li>
                 </ul>
             </div>
-        </div>
+        </nav>
 
         <!-- Quick Tips Section -->
         <div class="section">
@@ -430,7 +430,7 @@
                 Start Learning →
             </a>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>

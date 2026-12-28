@@ -17,20 +17,20 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏰 Advanced — Mazing, Flow Fields &amp; Sight</h1>
         <p class="subtitle">The creeps get a brain. We give them A* so your towers become a maze that re-routes them, a connectivity guard so you can't wall the goal off, flow fields so a whole crowd streams across open ground, and line-of-sight so a wall is real cover — then build a maze-TD where the route you carve is the strategy.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="beginner.html" class="nav-button">Beginner</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#astar">A* pathfinding — the shortest route on a grid</a></li>
@@ -40,7 +40,7 @@
                 <li><a href="#crowd">The open field — one field, a whole crowd</a></li>
                 <li><a href="#mini-project">Mini-Project: "Build Your Maze"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <div id="intro" class="section">
             <span class="level-indicator level-advanced">ADVANCED</span>
@@ -81,7 +81,7 @@
                 guaranteed shortest). <strong>Drag to paint walls</strong> and watch the route bend around them;
                 wall it off completely and A* returns <code>null</code>.
             </p>
-            <div class="diagram"><canvas id="tdAstarCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdAstarCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: A* — the shortest route on a grid"></canvas></div>
             <div class="controls"><button id="tdAstarClear">↺ Clear Walls</button></div>
             <details class="code-block">
                 <summary>📝 Show the code: A* on a grid</summary>
@@ -109,7 +109,7 @@
                 if a route still exists, and refuse the build if it doesn't. Click to place; try to seal the
                 goal and watch it reject you.
             </p>
-            <div class="diagram"><canvas id="tdMazeCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdMazeCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Maze TD — towers are the walls"></canvas></div>
             <div class="controls"><button id="tdMazeClear">↺ Clear Towers</button></div>
             <details class="code-block">
                 <summary>📝 Show the code: the connectivity guard</summary>
@@ -132,10 +132,10 @@ function tdBlocksPath(grid, col, row, start, goal) {
                 A tower with a creep in range still shouldn't fire <em>through a wall</em>. Line-of-sight is a
                 <strong>raycast</strong>: march the segment from tower to target and fail the instant it crosses
                 a wall cell. Below, the sight line glows <span style="color:#66bb6a;">green</span> when clear and
-                <span style="color:#ef5350;">red</span> when blocked — and the tower only fires on green.
+                <span style="color:#ff7673;">red</span> when blocked — and the tower only fires on green.
                 <strong>Drag a wall</strong> between the tower and the lane.
             </p>
-            <div class="diagram"><canvas id="tdLosCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdLosCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Line-of-sight — a wall blocks the shot"></canvas></div>
             <div class="controls"><button id="tdLosClear">↺ Clear Walls</button></div>
             <details class="code-block">
                 <summary>📝 Show the code: tdLineOfSight</summary>
@@ -163,7 +163,7 @@ function tdLineOfSight(grid, ax, ay, bx, by) {
                 walks — no per-creep search at all. <strong>Drag to paint walls</strong> and watch the whole
                 field re-flow around them.
             </p>
-            <div class="diagram"><canvas id="tdFlowCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdFlowCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: Flow fields — one sweep, every cell knows the way"></canvas></div>
             <div class="controls">
                 <button id="tdFlowClear">↺ Clear Walls</button>
                 <button id="tdFlowToggle">Showing: Heatmap + Arrows</button>
@@ -193,7 +193,7 @@ for (let frontier = [goal]; frontier.length; frontier = next) {
                 hundreds and it stays smooth, because adding a creep costs a single array lookup per step.
                 <strong>Paint walls</strong> to split the stream into channels.
             </p>
-            <div class="diagram"><canvas id="tdCrowdCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdCrowdCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: The open field — one field, a whole crowd"></canvas></div>
             <div class="controls">
                 <button id="tdCrowdClear">↺ Clear Walls</button>
                 <label class="td-slider">Spawn rate <input id="tdCrowdRate" type="range" min="2" max="40" value="14"> <span class="val" id="tdCrowdRateVal">14/s</span></label>
@@ -221,7 +221,7 @@ function tdStepFlowCreep(c, field, grid, dt) {
                 as long as possible in your fire — but the connectivity guard won't let you seal the goal. Place,
                 then start the wave; creeps A*-re-route through whatever maze you've built.
             </p>
-            <div class="diagram"><canvas id="tdMazeProjectCanvas" class="td-canvas" width="760" height="360"></canvas></div>
+            <div class="diagram"><canvas id="tdMazeProjectCanvas" class="td-canvas" width="760" height="360" role="img" aria-label="Demo: &quot;Build Your Maze&quot;"></canvas></div>
             <div class="controls">
                 <button id="tdMazeStart">▶ Start Wave</button>
                 <button id="tdMazeReset">↺ Reset</button>
@@ -245,12 +245,12 @@ function tdStepFlowCreep(c, field, grid, dt) {
                 spatial hash so a tower doesn't test every creep — and promote A*/flow-field/LOS into
                 <code>engine/nav.js</code>. <em>(Landing soon.)</em>
             </p>
-            <div class="nav" style="justify-content:center;">
+            <nav class="nav" style="justify-content:center;" aria-label="Next step">
                 <a href="index.html" class="nav-button">← Back to Track Index</a>
                 <a href="expert.html" class="nav-button">Next: Expert →</a>
-            </div>
+            </nav>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

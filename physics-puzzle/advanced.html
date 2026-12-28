@@ -17,19 +17,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>⚙️ Advanced — Rigid Bodies &amp; Joints</h1>
         <p class="subtitle">The big one: rotation. Convex shapes that spin, stack, lean and topple — SAT collision with contact manifolds, impulse resolution with friction, and breakable joints. The physics of a World-of-Goo contraption.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">From a point to a body — what rotation adds</a></li>
@@ -40,7 +40,7 @@
                 <li><a href="#joint">Joints — pin two bodies, and break the pin</a></li>
                 <li><a href="#mini-project">Mini-Project: "Contraption"</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- INTRO -->
         <div id="intro" class="section">
@@ -88,7 +88,7 @@
                 <strong>corner</strong> and the same impulse also spins it. That difference — the offset from
                 the centre of mass — is the torque, and it feeds a whole second integrator for the angle.
             </p>
-            <div class="diagram"><canvas id="pzRotateCanvas" class="pz-canvas" width="640" height="320"></canvas></div>
+            <div class="diagram"><canvas id="pzRotateCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: The second integrator — angle &amp; torque"></canvas></div>
             <div class="controls"><button id="pzRotateReset">↻ Reset</button></div>
             <div id="pzRotateHud" class="info-display" style="font-family:monospace;">drag from a corner to spin it…</div>
 
@@ -136,7 +136,7 @@ applyImpulse(imx, imy, rx, ry) {
                 <strong>least</strong> overlap is the collision normal (the shortest push to separate them).
                 Drag the cyan box into the pentagon to see the normal and contact points SAT finds.
             </p>
-            <div class="diagram"><canvas id="pzSatCanvas" class="pz-canvas" width="640" height="320"></canvas></div>
+            <div class="diagram"><canvas id="pzSatCanvas" class="pz-canvas" width="640" height="320" role="img" aria-label="Demo: SAT — the axis of least overlap"></canvas></div>
             <div class="controls"><button id="pzSatReset">↻ Reset box</button></div>
             <div id="pzSatHud" class="info-display" style="font-family:monospace;">drag the box into the pentagon…</div>
 
@@ -181,12 +181,12 @@ function pzPolyVsPoly(A: PZRigidBody, B: PZRigidBody): Manifold | null {
                 <em>and</em> spins it — it tips, rolls, and settles, exactly like a real block. Crank
                 restitution up for a bouncy rubber feel, down for dead thuds.
             </p>
-            <div class="diagram"><canvas id="pzImpulseCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzImpulseCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Impulse with rotation — r × J"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">restitution
+                <label class="pz-slider">restitution
                     <input type="range" id="pzImpulseE" min="0" max="0.9" step="0.05" value="0.15">
                     <span class="val" id="pzImpulseEVal">0.15</span>
-                </span>
+                </label>
                 <button id="pzImpulseReset">↻ Clear</button>
             </div>
             <div id="pzImpulseHud" class="info-display" style="font-family:monospace;">click to drop a box…</div>
@@ -209,12 +209,12 @@ function pzPolyVsPoly(A: PZRigidBody, B: PZRigidBody): Manifold | null {
                 into itself. Drag from the left to fling a ball at the tower; drop friction to watch it slither
                 apart.
             </p>
-            <div class="diagram"><canvas id="pzStackCanvas" class="pz-canvas" width="640" height="360"></canvas></div>
+            <div class="diagram"><canvas id="pzStackCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: Friction &amp; correction — boxes that rest &amp; stack"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">friction
+                <label class="pz-slider">friction
                     <input type="range" id="pzStackFriction" min="0" max="1" step="0.05" value="0.5">
                     <span class="val" id="pzStackFrictionVal">0.50</span>
-                </span>
+                </label>
                 <button id="pzStackReset">↻ Rebuild stack</button>
             </div>
             <div id="pzStackHud" class="info-display" style="font-family:monospace;">drag from the left to fling a ball…</div>
@@ -255,12 +255,12 @@ jt = clamp(jt, -mu * jn, mu * jn);</code></pre>
                 joint a <strong>break threshold</strong> and you get destructible contraptions: yank the chain
                 hard, or lower the break force, and a joint snaps. Drag the chain to swing it.
             </p>
-            <div class="diagram"><canvas id="pzJointCanvas" class="pz-canvas" width="640" height="340"></canvas></div>
+            <div class="diagram"><canvas id="pzJointCanvas" class="pz-canvas" width="640" height="340" role="img" aria-label="Demo: Joints — pin two bodies, and break the pin"></canvas></div>
             <div class="controls">
-                <span class="pz-slider">break force
+                <label class="pz-slider">break force
                     <input type="range" id="pzJointBreak" min="400" max="9000" step="100" value="9000">
                     <span class="val" id="pzJointBreakVal">∞</span>
-                </span>
+                </label>
                 <button id="pzJointReset">↻ Rebuild chain</button>
             </div>
             <div id="pzJointHud" class="info-display" style="font-family:monospace;">drag the chain to swing it…</div>
@@ -300,7 +300,7 @@ const k22 = ma + mb + ia*ra.x*ra.x + ib*rb.x*rb.x;
                 drop it onto the left end</strong> — the plank whips around the pivot and flings the ball up
                 into the gold goal. Rigid bodies, a joint, friction, and collision, all at once.
             </p>
-            <div class="diagram"><canvas id="pzContraptionCanvas" class="pz-canvas" width="640" height="360"></canvas></div>
+            <div class="diagram"><canvas id="pzContraptionCanvas" class="pz-canvas" width="640" height="360" role="img" aria-label="Demo: &quot;Contraption&quot;"></canvas></div>
             <div class="controls"><button id="pzContraptionReset">↻ Reset</button></div>
             <div id="pzContraptionHud" class="info-display" style="font-family:monospace;">drop the weight on the see-saw…</div>
         </div>
@@ -323,7 +323,7 @@ const k22 = ma + mb + ia*ra.x*ra.x + ib*rb.x*rb.x;
                 (Voronoi) shards, pooled debris, structural collapse, and the juice that sells it.
             </div>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

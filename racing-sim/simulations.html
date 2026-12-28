@@ -23,18 +23,18 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🏁 Simulations — Deep Dives</h1>
         <p class="subtitle">Standalone toys for the racing physics the gameplay didn't need but the sim purist will look for.</p>
 
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="expert.html" class="nav-button">← Expert</a>
-            <a href="simulations.html" class="nav-button active">Simulations</a>
-        </div>
+            <a href="simulations.html" class="nav-button active" aria-current="page">Simulations</a>
+        </nav>
 
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">What a "Sims Tier" Is For</a></li>
@@ -45,7 +45,7 @@
                 <li><a href="#gg-diagram">Live g-g Diagram &amp; Telemetry Traces</a></li>
                 <li><a href="#procgen-track">Procedural Track Generator</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -145,7 +145,7 @@
                 Cross the circle's edge and you're sliding — the dot turns red.
             </p>
             <div class="diagram">
-                <canvas id="frictionCircleCanvas" data-drag width="800" height="420"></canvas>
+                <canvas id="frictionCircleCanvas" data-drag width="800" height="420" role="img" aria-label="Demo: Slip Ratio vs Slip Angle &amp; the Friction Circle"></canvas>
             </div>
             <div id="frictionCircleCanvasInfo" class="info-display">Drag the dot. Combined force must fit inside the circle.</div>
         </div>
@@ -184,7 +184,7 @@
                 the grip-multiplier dot moves along the bell curve.
             </p>
             <div class="diagram">
-                <canvas id="tireHeatCanvas" width="800" height="380"></canvas>
+                <canvas id="tireHeatCanvas" width="800" height="380" role="img" aria-label="Demo: Tire Heat &amp; Wear"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTireAggressive">🔥 Aggressive driving</button>
@@ -231,7 +231,7 @@
                 quadruples downforce.
             </p>
             <div class="diagram">
-                <canvas id="aeroCanvas" width="800" height="360"></canvas>
+                <canvas id="aeroCanvas" width="800" height="360" role="img" aria-label="Demo: Aerodynamic Downforce"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -290,7 +290,7 @@
                 each bump, and how critically-damped settings feel calm.
             </p>
             <div class="diagram">
-                <canvas id="suspensionCanvas" width="800" height="320"></canvas>
+                <canvas id="suspensionCanvas" width="800" height="320" role="img" aria-label="Demo: Suspension as Spring + Damper"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -342,7 +342,7 @@
                 traces below show speed and the two accel components over time.
             </p>
             <div class="diagram">
-                <canvas id="ggCanvas" width="800" height="520" tabindex="0"></canvas>
+                <canvas id="ggCanvas" width="800" height="520" tabindex="0" role="img" aria-label="Demo: Live g-g Diagram &amp; Telemetry Traces"></canvas>
             </div>
             <div class="controls">
                 <button id="btnGgReset">Reset</button>
@@ -388,7 +388,7 @@
                 drivable.
             </p>
             <div class="diagram">
-                <canvas id="procgenCanvas" width="800" height="500"></canvas>
+                <canvas id="procgenCanvas" width="800" height="500" role="img" aria-label="Demo: Procedural Track Generator"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -424,7 +424,7 @@
             </a>
             <p style="margin-top: 20px;"><em>Want more? The <a href="../index.html">Fundamentals guide</a> has the math underneath everything we built here — vectors, trig, splines, springs, state machines, all live as their own pages.</em></p>
         </div>
-    </div>
+    </main>
 
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 

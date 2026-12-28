@@ -100,21 +100,21 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <main class="container">
         <h1>🛰️ Advanced — Reconciliation, Lag Comp, Compression</h1>
         <p class="subtitle">Hide every visible artefact the Intermediate tier left behind, then shrink your bytes-per-second to something a real network can afford.</p>
 
         <!-- Navigation -->
-        <div class="nav">
+        <nav class="nav" aria-label="Guide pages">
             <a href="../index.html" class="nav-button">← Home</a>
             <a href="index.html" class="nav-button">Track Index</a>
             <a href="intermediate.html" class="nav-button">← Intermediate</a>
-            <a href="advanced.html" class="nav-button active">Advanced</a>
+            <a href="advanced.html" class="nav-button active" aria-current="page">Advanced</a>
             <a href="expert.html" class="nav-button">Expert →</a>
-        </div>
+        </nav>
 
         <!-- Table of Contents -->
-        <div class="toc">
+        <nav class="toc" aria-label="Table of contents">
             <div class="toc-title">📚 Topics in This Tier</div>
             <ul>
                 <li><a href="#intro">From "playable" to "polished"</a></li>
@@ -124,7 +124,7 @@
                 <li><a href="#quantization">Quantization — float → int16</a></li>
                 <li><a href="#mini-project">Mini-Project: 2-player shooter</a></li>
             </ul>
-        </div>
+        </nav>
 
         <!-- ============================================ -->
         <!-- INTRO -->
@@ -187,7 +187,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="reconCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280"></canvas>
+                <canvas id="reconCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280" role="application" aria-label="Demo: Server reconciliation — replay buffered inputs"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="reconPad">
@@ -341,7 +341,7 @@ function onSnapshot(snap: Snapshot, ackTick: number): void {
             server's stored history (= the rewind buffer).</p>
 
             <div class="diagram">
-                <canvas id="lagCompCanvas" width="780" height="280"></canvas>
+                <canvas id="lagCompCanvas" width="780" height="280" role="img" aria-label="Demo: Lag compensation — hit-check in the past"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -462,7 +462,7 @@ function onSnapshot(snap: Snapshot, ackTick: number): void {
             </p>
 
             <div class="diagram">
-                <canvas id="quantCanvas" width="780" height="280"></canvas>
+                <canvas id="quantCanvas" width="780" height="280" role="img" aria-label="Demo: Quantization — float → int16"></canvas>
             </div>
 
             <div class="controls">
@@ -555,7 +555,7 @@ function dequantize(q: number, range: number, bits: number): number {
             </ul>
 
             <div class="diagram">
-                <canvas id="shooterCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280"></canvas>
+                <canvas id="shooterCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280" role="application" aria-label="Demo: — 2-player shooter"></canvas>
             </div>
 
             <div class="controls">
@@ -650,7 +650,7 @@ function dequantize(q: number, range: number, bits: number): number {
             </a>
             <p style="margin-top: 20px;"><em>Expert isn't written yet — coming in the next phase. Track your progress on the <a href="index.html">track index</a>.</em></p>
         </div>
-    </div>
+    </main>
 
     <!-- Scroll to Top Button -->
     <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
