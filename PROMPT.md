@@ -1538,3 +1538,10 @@ would freeze it: left as its direct-pos drag (it never double-stepped). Verified
 Analysis only; no lesson code changed. Audited all pages in a real browser and executed the displayed
 snippets. Findings with file/line references and a suggested order are in memory/2026-12-28.md;
 recurring pitfalls are in the new LEARNINGS.md.
+
+# 2026-12-28 (pass 2) — Fix everything from the analysis
+
+"Okay, work on everything."
+
+Fixed all audit findings: lessons in every copy, exports, touch/tablet/144 Hz/off-screen/high-resolution
+behaviour, accessibility, reading order and docs, with tests and CI. Details in memory/2026-12-28.md.
