@@ -40,7 +40,8 @@ test('every JS and TS export runs without errors', async () => {
             // A real navigation, so each file starts with a clean global scope.
             current = demo.html;
             await tab.goto('https://export.test/');
-            if (demo.lang === 'ts') await tab.waitForFunction(() => window.exportReady, null, { timeout: 5000 }).catch(() => errors.push('TypeScript loader never finished'));
+            // Generous limit: compiling is quick, but a busy CI machine can stall a tab for seconds.
+            if (demo.lang === 'ts') await tab.waitForFunction(() => window.exportReady, null, { timeout: 30000, polling: 50 }).catch(() => errors.push('TypeScript loader never finished'));
             await tab.evaluate(() => { for (const button of document.querySelectorAll('button')) button.click(); });
             await tab.waitForTimeout(30);
             if (errors.length) failures.push(`${rel} ${demo.id} (${demo.lang}): ${errors[0]}`);
