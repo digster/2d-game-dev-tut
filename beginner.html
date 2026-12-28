@@ -94,7 +94,7 @@
             </div>
             <div id="vectorInfo" class="info-display"></div>
 
-            <details class="code-block" data-demo-id="vectorBasics" data-deps="vector2d,clearCanvas,drawGrid,drawVector">
+            <details class="code-block" data-demo-id="vectorBasics">
                 <summary>📝 Click to see: Vector Basics Demo Code</summary>
                 <pre><code class="language-javascript">// ===================================
 // VECTOR BASICS - Interactive Examples
@@ -355,7 +355,7 @@ if (distance &lt; 10) {  // Hit radius = 10 pixels
                 </div>
             </details>
 
-            <details class="code-block" data-demo-id="vectorPlayground" data-deps="vector2d,clearCanvas,drawGrid,drawVector,clamp,randomFloat">
+            <details class="code-block" data-demo-id="vectorPlayground">
                 <summary>📖 Complete Code: Vector Playground</summary>
                 <pre><code class="language-javascript">// ===================================
 // VECTOR PLAYGROUND - Complete Implementation
@@ -503,7 +503,7 @@ animate();</code></pre>
                 <p><strong>Solution:</strong> Normalize the vector (make it length = 1), then multiply by desired speed.</p>
             </div>
 
-            <details data-demo-id="normalize" data-deps="vector2d,clearCanvas,drawGrid,clamp">
+            <details data-demo-id="normalize">
                 <summary>📝 Click to see: Normalization Code</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -604,7 +604,7 @@ player.add(direction);</code></pre>
                 </ul>
             </div>
 
-            <details data-demo-id="dotProduct" data-deps="vector2d,clearCanvas,drawGrid,drawVector">
+            <details data-demo-id="dotProduct">
                 <summary>📝 Click to see: Dot Product Code</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -974,7 +974,7 @@ velocity.multiply(0.8);  // 80% of original speed
                 </div>
             </details>
 
-            <details class="code-block" data-demo-id="advancedVector" data-deps="vector2d,clearCanvas,drawVector">
+            <details class="code-block" data-demo-id="advancedVector">
                 <summary>📖 Complete Code: Advanced Vector Operations</summary>
                 <pre><code class="language-javascript">// ===================================
 // ADVANCED VECTOR OPERATIONS - Complete Implementation
@@ -1232,7 +1232,7 @@ animate();</code></pre>
                 <p>This is the foundation of rotation in games!</p>
             </div>
 
-            <details data-demo-id="trig" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="trig">
                 <summary>📝 Click to see: Trigonometry Functions Explained</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2127,7 +2127,7 @@ class Character {
             <div id="advTrigInfo" class="info-display">Explore advanced trigonometry patterns!</div>
 
             <h3>Practical Game System: Radar/Minimap</h3>
-            <details data-demo-id="advancedTrig" data-deps="vector2d,clearCanvas,drawVector">
+            <details data-demo-id="advancedTrig">
                 <summary>📝 Click to see: Complete Radar System</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2279,7 +2279,7 @@ class Radar {
                 </ul>
             </div>
 
-            <details data-demo-id="easing" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="easing">
                 <summary>📝 Click to see: Common Easing Functions</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2482,7 +2482,7 @@ class AnimatedObject {
             <p>Let's put it all together and create a simple game with a player, enemies, and projectiles!</p>
 
             <h3>Complete Game Loop</h3>
-            <details data-demo-id="game" data-deps="vector2d,clearCanvas,clamp,randomFloat">
+            <details data-demo-id="game">
                 <summary>📝 Click to see: Complete Game Code</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2592,7 +2592,7 @@ class Player {
                 </ul>
             </div>
 
-            <details data-demo-id="homingMissile" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="homingMissile">
                 <summary>📝 Click to see: Homing Missile Class</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2935,7 +2935,7 @@ class SpiralMissile extends HomingMissile {
                 </ul>
             </div>
 
-            <details data-demo-id="matrix" data-deps="vector2d,matrix2d,clearCanvas,drawGrid">
+            <details data-demo-id="matrix">
                 <summary>📝 Click to see: Matrix2D Class</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3071,9 +3071,7 @@ class SpiralMissile extends HomingMissile {
     <script src="shared/utils.js"></script>
 
     <!-- Export Demo Feature -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <script src="bundles-beginner.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 

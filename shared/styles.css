@@ -535,11 +535,14 @@ a:hover {
    EXPORT DEMO BUTTON STYLES
    =================================== */
 
-/* Make summary a flex container for button positioning */
-details[data-demo-id] > summary {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/* export-demo.js wraps each exportable <details> so its button can sit on top of the
+   summary row without being nested inside the <summary> itself */
+.export-wrapper {
+    position: relative;
+}
+
+.export-wrapper > details > summary {
+    padding-right: 120px;           /* keep long titles clear of the button */
 }
 
 /* Export button styling - using !important to override global button styles */
@@ -551,7 +554,9 @@ button.export-demo-btn {
     border-radius: 4px !important;
     font-size: 0.8em !important;
     cursor: pointer;
-    margin-left: auto;
+    position: absolute;
+    top: 24px;
+    right: 24px;
     transition: all 0.2s;
     text-transform: none !important;
     letter-spacing: normal !important;

@@ -19,7 +19,7 @@ const snippetWith = (page, pattern) => {
 };
 
 test('Matrix2D composes in canvas order (same as ctx.translate / rotate / scale)', () => {
-    eachCopy('Matrix2D', 4, ({ where, code }) => {
+    eachCopy('Matrix2D', 3, ({ where, code }) => {
         // Evaluated in a function scope so it can shadow the utils.js class.
         const run = (ops) => sandbox(utils)(`(() => { ${code};
             const m = new Matrix2D(); ${ops}
@@ -58,7 +58,7 @@ test('projectile helper launches upward and lands on the target', () => {
 });
 
 test('Verlet constraint pulls both ends, and works when one end is pinned', () => {
-    eachCopy('Constraint', 4, ({ where, code }) => {
+    eachCopy('Constraint', 3, ({ where, code }) => {
         const run = (pinned) => sandbox(utils, code)(`(() => {
             const a = { position: new Vector2D(0, 0), pinned: ${pinned} }, b = { position: new Vector2D(20, 0), pinned: false };
             const c = new Constraint(a, b, 10);
@@ -81,7 +81,7 @@ test('circle bounce conserves momentum and separates both circles', () => {
     const report = '[a.velocity.x, b.velocity.x, a.position.x, b.position.x]';
     eachCopy('bounceCircles', 2, ({ where, code }) => check(where, sandbox(utils, code)(
         `(() => { const a = ${body(0, 5)}, b = ${body(18, -5)}; bounceCircles(a, b, 0.9); return ${report}; })()`)));
-    eachCopy('BouncingBall', 2, ({ where, code }) => check(where, sandbox(utils, 'var bounciness = 0.9;', code)(
+    eachCopy('BouncingBall', 1, ({ where, code }) => check(where, sandbox(utils, 'var bounciness = 0.9;', code)(
         `(() => { const a = Object.assign(Object.create(BouncingBall.prototype), ${body(0, 5)});
                   const b = Object.assign(Object.create(BouncingBall.prototype), ${body(18, -5)});
                   a.bounceOff(b); return ${report}; })()`)));
@@ -100,7 +100,7 @@ test('gravity accelerates every mass equally', () => {
             near(fall(10), fall(1), 1e-6, `${where} mass 10 vs mass 1`);
         }
     }
-    assert.ok(checked >= 5, `checked ${checked} copies`);
+    assert.ok(checked >= 4, `checked ${checked} copies`);
     for (const { where, code } of fundamentalsSources()) {
         assert.doesNotMatch(code, /(entity|ball)\.applyForce\(gravity\)/, `${where}: use applyGravity so mass cancels out`);
     }
@@ -108,7 +108,7 @@ test('gravity accelerates every mass equally', () => {
 
 test('rays only hit what is in front of them', () => {
     const cases = [[300, true], [100, false], [205, true]];     // ahead, behind, origin inside
-    eachCopy('rayIntersectsCircle', 2, ({ where, code }) => {
+    eachCopy('rayIntersectsCircle', 1, ({ where, code }) => {
         for (const [x, hit] of cases) assert.equal(sandbox(utils, code)(
             `rayIntersectsCircle(new Vector2D(200, 0), new Vector2D(1, 0), new Vector2D(${x}, 0), 10)`), hit, `${where} circle at ${x}`);
     });
@@ -189,7 +189,7 @@ test('noise generator stays in 0..1 and Perlin uses a true permutation', () => {
         assert.ok(low >= 0 && high <= 1, `${where}: range ${low}..${high}`);
         assert.ok(low < 0.1 && high > 0.9, `${where}: uses the whole range, got ${low}..${high}`);
     });
-    eachCopy('PerlinNoise', 4, ({ where, code }) => {
+    eachCopy('PerlinNoise', 3, ({ where, code }) => {
         const distinct = sandbox(utils, code)('(() => { const n = new PerlinNoise(); return new Set((n.p ?? n.perm ?? n.permutation).slice(0, 256)).size; })()');
         assert.equal(distinct, 256, `${where}: every value 0..255 appears once`);
     });

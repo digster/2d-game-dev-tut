@@ -57,7 +57,7 @@
                 </ul>
             </div>
 
-            <details data-demo-id="steering" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="steering">
                 <summary>📝 Click to see: Steering Behavior Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -240,7 +240,7 @@ class SteeringEntity {
                 <p>A quaternion has 4 components: <code>(x, y, z, w)</code> where w is the "real" part.</p>
             </div>
 
-            <details data-demo-id="quaternion" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="quaternion">
                 <summary>📝 Click to see: Quaternion Implementation (Simplified)</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -477,7 +477,7 @@ class Quaternion {
                 <p>A quadratic Bézier curve has 3 points: start, control point, and end.</p>
             </div>
 
-            <details data-demo-id="bezier" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="bezier">
                 <summary>📝 Click to see: Bézier Curve Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -602,7 +602,7 @@ function cubicBezier(
                 </ul>
             </div>
 
-            <details data-demo-id="astar" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="astar">
                 <summary>📝 Click to see: A* Implementation (Simplified)</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -776,7 +776,7 @@ function heuristic(a: Node, b: Node): number {
                 <p><strong>How it works:</strong> Run pathfinding ONCE from the goal to create a vector field. Each unit simply follows the arrow in its current grid cell!</p>
             </div>
 
-            <details data-demo-id="flowField" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="flowField">
                 <summary>📝 Click to see: Flow Field Implementation</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class FlowField {
@@ -975,7 +975,7 @@ units.forEach(unit => {
                 </ul>
             </div>
 
-            <details data-demo-id="state" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="state">
                 <summary>📝 Click to see: State Machine Implementation</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class State {
@@ -1095,7 +1095,7 @@ class Entity {
                 </ul>
             </div>
 
-            <details data-demo-id="behaviorTree" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="behaviorTree">
                 <summary>📝 Click to see: Behavior Tree Implementation</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">// Base Node class
@@ -1294,7 +1294,7 @@ function update() {
                 </ul>
             </div>
 
-            <details data-demo-id="ik" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="ik">
                 <summary>📝 Click to see: Two-Joint IK Implementation (Arm/Leg)</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class TwoJointIK {
@@ -1413,7 +1413,7 @@ function update() {
                 </ul>
             </div>
 
-            <details data-demo-id="shadow" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="shadow">
                 <summary>📝 Click to see: Raycasting Shadow Implementation</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class ShadowCaster {
@@ -1551,7 +1551,7 @@ function update() {
                 </ul>
             </div>
 
-            <details data-demo-id="spatialHash" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="spatialHash">
                 <summary>📝 Click to see: Spatial Hash Implementation</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class SpatialHash {
@@ -1739,9 +1739,7 @@ const nearbyEnemies = spatialHash
     <script src="shared/utils.js"></script>
 
     <!-- Export Demo Feature -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <script src="bundles-advanced.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 

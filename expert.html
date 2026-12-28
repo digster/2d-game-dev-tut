@@ -57,7 +57,7 @@
                 <p><strong>QuadTree</strong> recursively divides 2D space into four quadrants. Each quadrant can be further divided if it contains too many objects.</p>
             </div>
 
-            <details data-demo-id="quadtree" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="quadtree">
                 <summary>📝 Click to see: QuadTree Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -491,7 +491,7 @@ animate();</code></pre>
                 <p>Instead of creating/destroying objects, reuse them! Create a "pool" of objects at startup, then activate/deactivate them as needed.</p>
             </div>
 
-            <details data-demo-id="pooling" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="pooling">
                 <summary>📝 Click to see: Object Pool Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -824,7 +824,7 @@ animate();</code></pre>
                 <p><strong>Perlin Noise</strong> creates smooth, natural-looking randomness - perfect for terrain!</p>
             </div>
 
-            <details data-demo-id="noise" data-deps="clearCanvas">
+            <details data-demo-id="noise">
                 <summary>📝 Click to see: Simple Noise Function</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -985,7 +985,7 @@ class NoiseGenerator {
                 </ul>
             </div>
 
-            <details data-demo-id="procgen" data-deps="clearCanvas">
+            <details data-demo-id="procgen">
                 <summary>📝 Click to see: Perlin Noise Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1301,7 +1301,7 @@ class TerrainGenerator {
                 </ul>
             </div>
 
-            <details data-demo-id="tilemap" data-deps="clearCanvas">
+            <details data-demo-id="tilemap">
                 <summary>📝 Click to see: Tilemap Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1477,7 +1477,7 @@ class Tilemap {
                 </ul>
             </div>
 
-            <details data-demo-id="ecs" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="ecs">
                 <summary>📝 Click to see: ECS Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1896,7 +1896,7 @@ entity.addComponent(new Frozen(5));</code></pre>
                 </ul>
             </div>
 
-            <details data-demo-id="sound" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="sound">
                 <summary>📝 Click to see: Sound Propagation System</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2174,7 +2174,7 @@ class AudioManager {
                 </ul>
             </div>
 
-            <details data-demo-id="network" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="network">
                 <summary>📝 Click to see: Network Interpolation System</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2819,9 +2819,7 @@ requestAnimationFrame(gameLoop);</code></pre>
     <script src="shared/utils.js"></script>
 
     <!-- Export Demo Feature -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <script src="bundles-expert.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 

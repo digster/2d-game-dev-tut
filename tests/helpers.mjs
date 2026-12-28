@@ -1,9 +1,9 @@
 // Shared helpers for the test suite.
 //
-// The site keeps several copies of most demos: the live `*-demos.js`, the JS and TS
-// snippets shown on the page, and the export bundles. A fix that reaches only one copy
-// is the most common bug here, so these helpers collect EVERY copy of a named class or
-// function and let a test assert the same behaviour on all of them.
+// Most demos exist more than once: the live `*-demos.js` plus the JS and TS snippets shown
+// on the page. A fix that reaches only one copy is the most common bug here, so these
+// helpers collect EVERY copy of a named class or function and let a test assert the same
+// behaviour on all of them.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -71,9 +71,8 @@ export function fundamentalsSources() {
         for (const m of read(page).matchAll(/<script>([\s\S]*?)<\/script>/g)) out.push({ where: `${page} inline script`, code: m[1] });
         if (fs.existsSync(path.join(ROOT, `${name}-demos.js`))) out.push({ where: `${name}-demos.js`, code: read(`${name}-demos.js`) });
     }
-    const evaluate = sandbox(read('shared/dependency-bundles.js'), read('shared/demo-bundles.js'));
-    for (const [id, code] of Object.entries(evaluate('DEPENDENCY_BUNDLES'))) out.push({ where: `dependency-bundles.js ${id}`, code });
-    for (const [id, code] of Object.entries(evaluate('DEMO_CODE'))) out.push({ where: `demo-bundles.js ${id}`, code });
+    // Export bundles are generated from the live code (see bundles.test.mjs), so they need no
+    // checks of their own here.
     out.push({ where: 'shared/utils.js', code: utils });
     return out;
 }

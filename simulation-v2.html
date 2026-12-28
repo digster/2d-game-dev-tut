@@ -234,7 +234,7 @@ function derivatives([θ1, ω1, θ2, ω2]: State): State {
                 </div>
             </details>
 
-            <details class="code-block" data-demo-id="doublePendulum" data-deps="clearCanvas">
+            <details class="code-block" data-demo-id="doublePendulum">
                 <summary>📖 Complete Code: Double Pendulum</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class DoublePendulum {
@@ -421,7 +421,7 @@ function derivatives([θ1, ω1, θ2, ω2]: State): State {
                 Click canvas to spawn at cursor | Bodies: <span id="rigidCount">0</span>
             </div>
 
-            <details class="code-block" data-demo-id="rigidBody" data-deps="clearCanvas">
+            <details class="code-block" data-demo-id="rigidBody">
                 <summary>📖 Complete Code: Rigid Body Physics</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class RigidBody {
@@ -798,7 +798,7 @@ function resolveCollision(bodyA: RigidBody, bodyB: RigidBody, collision: SATResu
                 Drag particles | Right-click to pin/unpin | Pull hard to tear
             </div>
 
-            <details class="code-block" data-demo-id="cloth" data-deps="clearCanvas">
+            <details class="code-block" data-demo-id="cloth">
                 <summary>📖 Complete Code: Cloth Simulation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1476,7 +1476,7 @@ function updateDensities(
                 </div>
             </details>
 
-            <details class="code-block" data-demo-id="sphWaterV2" data-deps="clearCanvas">
+            <details class="code-block" data-demo-id="sphWaterV2">
                 <summary>📖 Complete Code: SPH Water v2</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class SPHParticle {
@@ -1579,7 +1579,7 @@ function updateDensities(
                 | Time Scale: <input type="range" id="windTimeScale" min="1" max="20" value="5" style="width: 100px; vertical-align: middle;">
             </div>
 
-            <details class="code-block" data-demo-id="perlinWind" data-deps="clearCanvas">
+            <details class="code-block" data-demo-id="perlinWind">
                 <summary>📖 Complete Code: Perlin Noise Wind</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">// Classic Perlin noise implementation
@@ -1957,7 +1957,7 @@ class WindParticle {
                 Click to add heat | Materials: Air (fast), Metal (medium), Wood (slow) | Max temp: <span id="heatMaxTemp">0</span>°C
             </div>
 
-            <details class="code-block" data-demo-id="heatDiffusion" data-deps="clearCanvas">
+            <details class="code-block" data-demo-id="heatDiffusion">
                 <summary>📖 Complete Code: Heat Diffusion</summary>
                 <div class="code-container">
                     <pre><code class="language-javascript">class HeatGrid {
@@ -3604,9 +3604,7 @@ class CombustibleHeatGrid extends HeatGrid {
     </script>
 
     <!-- Export Demo System -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <script src="bundles-simulation-v2.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 </body>

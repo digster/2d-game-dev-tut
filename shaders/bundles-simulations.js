@@ -207,7 +207,7 @@ DEPENDENCY_BUNDLES.sh_makeSim = `function makeSim(canvas, spec, opts) {
         gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
     function seed() {
-        passQ(seedProg, A.t, A.f, SW, SH);
+        passQ(seedProg, B.t, A.f, SW, SH);
         passQ(seedProg, A.t, B.f, SW, SH);
         frameN = 0;
     }

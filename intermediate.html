@@ -62,7 +62,7 @@
                 </ul>
             </div>
 
-            <details data-demo-id="lerp" data-deps="vector2d,clearCanvas,drawGrid">
+            <details data-demo-id="lerp">
                 <summary>📝 Click to see: Lerp Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -163,7 +163,7 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
                 </div>
             </div>
 
-            <details data-demo-id="physics" data-deps="vector2d,clearCanvas,randomFloat,clamp,drawVector">
+            <details data-demo-id="physics">
                 <summary>📝 Click to see: Physics Entity Class</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -431,7 +431,7 @@ animate();</code></pre>
                 </div>
             </div>
 
-            <details data-demo-id="spaceship" data-deps="vector2d,clearCanvas,randomFloat,clamp,drawVector">
+            <details data-demo-id="spaceship">
                 <summary>📝 Click to see: Spaceship Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -879,7 +879,7 @@ animate();</code></pre>
                 <p><strong>Hooke's Law:</strong> Force = -stiffness × displacement</p>
             </div>
 
-            <details data-demo-id="spring" data-deps="vector2d,clearCanvas,randomFloat,clamp">
+            <details data-demo-id="spring">
                 <summary>📝 Click to see: Spring Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1176,7 +1176,7 @@ animate();</code></pre>
                 </table>
             </div>
 
-            <details data-demo-id="verlet" data-deps="vector2d,clearCanvas,drawGrid,randomFloat">
+            <details data-demo-id="verlet">
                 <summary>📝 Click to see: Verlet Point Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -1866,7 +1866,7 @@ animate();</code></pre>
                 </div>
             </div>
 
-            <details data-demo-id="procedural" data-deps="vector2d,clearCanvas,drawGrid,randomFloat">
+            <details data-demo-id="procedural">
                 <summary>📝 Click to see: Procedural Animation Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2250,7 +2250,7 @@ animate();</code></pre>
                 <p><strong>3. Interference:</strong> Multiple waves combining (ocean waves, force fields)</p>
             </div>
 
-            <details data-demo-id="wave" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="wave">
                 <summary>📝 Click to see: Wave Simulation Implementation</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2545,7 +2545,7 @@ class WaveField {
                 </ul>
             </div>
 
-            <details data-demo-id="friction" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="friction">
                 <summary>📝 Click to see: Friction Implementations</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2739,7 +2739,7 @@ function update(player: MovablePlayer, currentSurface: SurfaceName): void {
                 </ul>
             </div>
 
-            <details data-demo-id="collision" data-deps="vector2d,clearCanvas,randomFloat,clamp">
+            <details data-demo-id="collision">
                 <summary>📝 Click to see: Collision Detection Functions</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -2845,7 +2845,7 @@ function circleVsRect(
                 </ul>
             </div>
 
-            <details data-demo-id="reflection" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="reflection">
                 <summary>📝 Click to see: Reflection Implementations</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3100,7 +3100,7 @@ class Ball {
                 </ul>
             </div>
 
-            <details data-demo-id="raycasting" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="raycasting">
                 <summary>📝 Click to see: Ray Class</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3200,7 +3200,7 @@ class Ball {
                 </ul>
             </div>
 
-            <details data-demo-id="particles" data-deps="vector2d,clearCanvas,randomFloat">
+            <details data-demo-id="particles">
                 <summary>📝 Click to see: Particle System</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3339,7 +3339,7 @@ class ParticleSystem {
 
             <h3>Effect Types</h3>
 
-            <details data-demo-id="advancedParticles" data-deps="vector2d,clearCanvas">
+            <details data-demo-id="advancedParticles">
                 <summary>📝 Effect 1: Fire & Flames</summary>
                 <div class="code-container" data-code-tabs>
                     <div class="code-tabs" role="tablist">
@@ -3825,9 +3825,7 @@ class FireParticle extends Particle {
     <script src="shared/utils.js"></script>
 
     <!-- Export Demo Feature -->
-    <script src="shared/dependency-bundles.js"></script>
-    <script src="shared/demo-bundles.js"></script>
-    <script src="shared/demo-bundles-ts.js"></script>
+    <script src="bundles-intermediate.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 
