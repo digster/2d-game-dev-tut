@@ -1530,3 +1530,11 @@ A 4th grep match — the fluid "duck" — is integrated manually (no pzStepWorld
 would freeze it: left as its direct-pos drag (it never double-stepped). Verified deterministically
 (rAF was paused in the backgrounded preview): real loaded `pzDragTo` gives monotonic
 `258→217→175→133→100→100` vs the old `-100,300,-100,300,…` jitter. memory 2026-06-05 pass 2.
+
+# 2026-12-28 — In-depth improvement analysis
+
+"Do an in-depth analysis for any improvements."
+
+Analysis only; no lesson code changed. Audited all pages in a real browser and executed the displayed
+snippets. Findings with file/line references and a suggested order are in memory/2026-12-28.md;
+recurring pitfalls are in the new LEARNINGS.md.
