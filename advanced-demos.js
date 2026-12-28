@@ -1588,6 +1588,9 @@ if (flowFieldCanvas) {
         const x = Math.floor(at.x / cellSize);
         const y = Math.floor(at.y / cellSize);
 
+        // A drag can end outside the canvas, and its click then lands outside the grid
+        if (x < 0 || x >= cols || y < 0 || y >= rows) return;
+
         if (mode === 'goal') {
             goalX = x;
             goalY = y;
