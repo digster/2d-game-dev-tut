@@ -734,7 +734,7 @@ function updateCamera(camera, keys, speed, world, tile, viewportW, viewportH) {
                 drawn — the "tiles drawn" counter stays roughly constant as you pan.
             </p>
             <div class="diagram">
-                <canvas id="voxCamera" width="720" height="400" tabindex="0"></canvas>
+                <canvas id="voxCamera" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="720" height="400" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label style="display: inline-flex; align-items: center; gap: 8px;">
@@ -851,7 +851,7 @@ function drawWallTile(
                 shown — giving the world a real sense of being underground rather than floating in sky.
             </p>
             <div class="diagram">
-                <canvas id="voxLayers" width="720" height="400" tabindex="0"></canvas>
+                <canvas id="voxLayers" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="720" height="400" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label><input type="radio" name="voxLayersMode" value="fg" id="voxLayersFg"> Foreground only</label>
@@ -913,7 +913,11 @@ function drawWallTile(
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
+    <script src="../../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

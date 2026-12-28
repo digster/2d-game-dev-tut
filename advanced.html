@@ -561,7 +561,7 @@ function cubicBezier(
 
             <h3>Interactive Demo: Bézier Curves</h3>
             <div class="diagram">
-                <canvas id="bezierDemo" width="800" height="500"></canvas>
+                <canvas id="bezierDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnQuadratic">Quadratic (3 points)</button>
@@ -741,7 +741,7 @@ function heuristic(a: Node, b: Node): number {
 
             <h3>Interactive Demo: A* Pathfinding</h3>
             <div class="diagram">
-                <canvas id="astarDemo" width="800" height="500"></canvas>
+                <canvas id="astarDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSetStart">Set Start</button>
@@ -942,7 +942,7 @@ units.forEach(unit => {
 
             <h3>Interactive Demo: Flow Field Visualization</h3>
             <div class="diagram">
-                <canvas id="flowFieldDemo" width="800" height="500"></canvas>
+                <canvas id="flowFieldDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSetGoalFlow">Set Goal</button>
@@ -1048,7 +1048,7 @@ class Entity {
 
             <h3>Interactive Demo: State Machine AI</h3>
             <div class="diagram">
-                <canvas id="stateDemo" width="800" height="500"></canvas>
+                <canvas id="stateDemo" data-keys="w a s d" width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddEnemy">Add Enemy</button>
@@ -1258,7 +1258,7 @@ function update() {
 
             <h3>Interactive Demo: Behavior Tree Visualization</h3>
             <div class="diagram">
-                <canvas id="behaviorTreeDemo" width="800" height="500"></canvas>
+                <canvas id="behaviorTreeDemo" data-keys="w a s d" width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSpawnEnemy">Spawn Enemy</button>
@@ -1733,7 +1733,11 @@ const nearbyEnemies = spatialHash
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
+    <script src="shared/touch-keys.js"></script>
 
     <!-- Load shared utilities -->
     <script src="shared/utils.js"></script>

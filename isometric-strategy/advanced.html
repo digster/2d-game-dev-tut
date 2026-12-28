@@ -127,7 +127,7 @@ function updateFog(fog: FogGrid, units: Unit[], map: TileMap): void {
             <h3>Drag your unit around to reveal</h3>
             <p>The blue unit has vision radius 4. Drag it across the map and watch the fog peel back; the trail it leaves stays "explored" (dimmed) but enemy units in those tiles aren't drawn.</p>
             <div class="diagram">
-                <canvas id="fogDemo" width="800" height="440"></canvas>
+                <canvas id="fogDemo" data-drag width="800" height="440"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFogResetExplore">Reset exploration</button>
@@ -551,7 +551,7 @@ function load(json: string): SaveFile {
             <h3>Round-trip a tiny world</h3>
             <p>Drag units around, place buildings, then save → clear → load. The world should restore exactly.</p>
             <div class="diagram">
-                <canvas id="saveLoadDemo" width="800" height="380"></canvas>
+                <canvas id="saveLoadDemo" data-drag width="800" height="380"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSave">💾 Save</button>
@@ -661,7 +661,7 @@ function paintAt(mx: number, my: number): void {
             </details>
 
             <div class="diagram">
-                <canvas id="mapEditorDemo" width="800" height="460"></canvas>
+                <canvas id="mapEditorDemo" data-drag width="800" height="460"></canvas>
             </div>
             <div class="controls">
                 <button id="btnEdGrass" class="active" style="background-color: #4a7c3a;">🌿 Grass</button>
@@ -919,7 +919,10 @@ class MinHeap {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

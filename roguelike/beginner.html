@@ -47,7 +47,7 @@
             align-items: flex-start;
             justify-content: center;
         }
-        .rl-play-row > .rl-col { flex: 1; min-width: 300px; }
+        .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
     </style>
 </head>
 <body>
@@ -141,7 +141,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="rlGridCanvas" class="rl-canvas" width="494" height="286" tabindex="0"></canvas>
+                <canvas id="rlGridCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="494" height="286" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -221,7 +221,7 @@ const standable: boolean = level.isWalkable(player.x, player.y);</code></pre>
             </ul>
 
             <div class="diagram">
-                <canvas id="rlTurnCanvas" class="rl-canvas" width="540" height="288" tabindex="0"></canvas>
+                <canvas id="rlTurnCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="540" height="288" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="rlTurnReset">↻ Reset</button>
@@ -312,7 +312,7 @@ canvas.addEventListener('keydown', (e: KeyboardEvent) =&gt; {
             </p>
 
             <div class="diagram">
-                <canvas id="rlBumpCanvas" class="rl-canvas" width="442" height="234" tabindex="0"></canvas>
+                <canvas id="rlBumpCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="442" height="234" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="rlBumpReset">↻ Reset dummies</button>
@@ -400,7 +400,7 @@ function tryMove(actor: Actor, step: Step): MoveResult {
             <div class="rl-play-row">
                 <div class="rl-col">
                     <div class="diagram" style="padding:10px;">
-                        <canvas id="rlLogCanvas" class="rl-canvas" width="338" height="234" tabindex="0"></canvas>
+                        <canvas id="rlLogCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="338" height="234" tabindex="0"></canvas>
                     </div>
                     <div class="controls" style="margin-top:10px;">
                         <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -447,9 +447,9 @@ function tryMove(actor: Actor, step: Step): MoveResult {
             </p>
 
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:420px;">
+                <div class="rl-col" style="min-width:min(420px, 100%);">
                     <div class="diagram">
-                        <canvas id="rlCapCanvas" class="rl-canvas" width="504" height="312" tabindex="0"></canvas>
+                        <canvas id="rlCapCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="504" height="312" tabindex="0"></canvas>
                     </div>
                     <div class="controls" style="margin-top:10px;">
                         <label style="color:#c9d1d9; display:inline-flex; align-items:center; gap:8px;">
@@ -567,7 +567,11 @@ function takeRatTurn(rat: Rat, player: Actor): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils first (Vector2D, lerp, clamp, ...), then the
          roguelike engine helpers (RogueRng; Level/Tile/RL/drawGlyphGrid; the

@@ -218,7 +218,7 @@ class BHSpatialHash {
         hud.innerHTML = `<b>${naive.length}</b> bullets · step ${stepMs.toFixed(1)}ms + draw ${drawMs.toFixed(1)}ms · `
             + `~<b style="color:#ef5350">${naive.length}</b> temp allocs/frame (one Vector2D each) + splice`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -267,7 +267,7 @@ class BHSpatialHash {
             + `step ${stepMs.toFixed(1)}ms · new allocations last second: `
             + `<b style="color:${allocsLastSec === 0 ? '#66bb6a' : '#ffa726'}">${allocsLastSec}</b>`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -309,7 +309,7 @@ class BHSpatialHash {
         hud.innerHTML = `<b>${S.count}</b> bullets in flat Float32Arrays · `
             + `step <b style="color:#66bb6a">${stepMs.toFixed(1)}ms</b> + draw ${drawMs.toFixed(1)}ms · O(1) swap-remove cull`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -384,7 +384,7 @@ class BHSpatialHash {
             + `<b style="color:${useHashCb.checked ? '#66bb6a' : '#ef5350'}">${checks}</b> `
             + `(${useHashCb.checked ? 'spatial hash — only the 3×3 around you' : 'naive — every bullet'})`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -433,7 +433,7 @@ class BHSpatialHash {
         hud.innerHTML = `<b>${S.count}</b> bullets · draw <b style="color:${batchCb.checked ? '#66bb6a' : '#ef5350'}">${drawMs.toFixed(1)}ms</b> · `
             + (batchCb.checked ? '2 fills total (batched)' : `${S.count * 2} fill calls (one per bullet)`);
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -507,5 +507,5 @@ class BHSpatialHash {
             + `step ${stepMs.toFixed(1)} + draw ${drawMs.toFixed(1)} ms · `
             + `hit-checks ${checks} (hashed) · grazes ${grazes}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();

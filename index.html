@@ -433,31 +433,8 @@
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
 
-    <script>
-        // Scroll to top functionality
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        // Show/hide scroll to top button
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.style.opacity = '1';
-            } else {
-                scrollToTopBtn.style.opacity = '0';
-            }
-        });
-
-        // Initially hide the button
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
+    <script src="shared/page.js"></script>
 </body>
 </html>

@@ -82,7 +82,7 @@
                 <span class="pf-key">←</span> <span class="pf-key">→</span> move,
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump.
             </p>
-            <div class="diagram"><canvas id="pfWallCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfWallCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfWallOn" checked> wall abilities</label>
                 <span class="pf-slider">slide speed
@@ -136,7 +136,7 @@ if (jumpPressed &amp;&amp; onWall !== 0) {
                 wall</strong> — so you get exactly one mid-air dash, the Celeste rule. The bar shows when it's
                 ready.
             </p>
-            <div class="diagram"><canvas id="pfDashCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfDashCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfDashOn" checked> dash</label>
                 <span class="pf-slider">dash speed
@@ -186,7 +186,7 @@ if (onGround || wallSliding) canDash = true;</code></pre>
                 through the wooden platforms from below; land on top of them coming down; hold
                 <span class="pf-key">↓</span> and press jump to drop through the one you're standing on.
             </p>
-            <div class="diagram"><canvas id="pfOneWayCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfOneWayCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfOneWayOn" checked> one-way solidity</label>
                 <button id="pfOneWayReset">↻ Reset</button>
@@ -230,7 +230,7 @@ if (vy >= 0 &amp;&amp; !dropThrough &amp;&amp; tileAtFeet === ONE_WAY) {
                 surface under my centre?". Walk <span class="pf-key">←</span> <span class="pf-key">→</span>
                 over the hill — your feet stay glued to the ramp going up <em>and</em> down.
             </p>
-            <div class="diagram"><canvas id="pfSlopeCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfSlopeCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls"><button id="pfSlopeReset">↻ Reset</button></div>
             <div id="pfSlopeHud" class="info-display" style="font-family:monospace;">click, then walk over the hill…</div>
             <details>
@@ -283,7 +283,7 @@ if (surfaceY !== null) {
                 resolving collisions. Ride the orange platform across, the green lift up, and the blue
                 conveyor belt (which drags you sideways) to the goal ledge.
             </p>
-            <div class="diagram"><canvas id="pfMovingCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfMovingCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls"><button id="pfMovingReset">↻ Reset</button></div>
             <div id="pfMovingHud" class="info-display" style="font-family:monospace;">click, then ride to the right ledge…</div>
             <details>
@@ -328,7 +328,7 @@ if (riding) {
                 jump (into walls to wall-jump), <span class="pf-key">X</span> dash,
                 <span class="pf-key">↓</span>+jump to drop through.
             </p>
-            <div class="diagram"><canvas id="pfGauntletCanvas" class="pf-canvas" width="640" height="448" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfGauntletCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="448" tabindex="0"></canvas></div>
             <div class="controls"><button id="pfGauntletReset">↻ Reset</button></div>
             <div id="pfGauntletHud" class="info-display" style="font-family:monospace;">click, then climb to the flag…</div>
         </div>
@@ -353,7 +353,11 @@ if (riding) {
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

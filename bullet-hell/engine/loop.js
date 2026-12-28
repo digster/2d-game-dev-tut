@@ -40,6 +40,7 @@ const BH_MAX_DT = 0.1; // 100 ms
 // render(alpha)— draw once per frame. `alpha` ∈ [0,1) is the leftover fraction
 //                of a step, for optional interpolation between sim states.
 // opts.step    — fixed timestep in seconds (default 1/60).
+// opts.canvas  — pause automatically while this canvas is off-screen.
 // opts.maxSteps— cap on catch-up steps per frame (default 5; prevents the spiral
 //                of death together with BH_MAX_DT).
 // Returns { start, stop, running }. Demos start()/stop() so an off-screen demo
@@ -49,8 +50,9 @@ function bhLoop(update, render, opts = {}) {
     const maxSteps = opts.maxSteps ?? 5;
     let acc = 0;
     let last = 0;
-    let raf = 0;
     const api = { running: false };
+    // Given a canvas, the loop sleeps while that canvas is off-screen (see nextFrame in utils.js)
+    const schedule = () => (opts.canvas ? nextFrame(opts.canvas, frame) : requestAnimationFrame(frame));
 
     function frame(now) {
         if (!api.running) return;
@@ -69,18 +71,17 @@ function bhLoop(update, render, opts = {}) {
         if (n === maxSteps) acc = 0; // we fell behind; drop the backlog, stay live
 
         render(acc / step);
-        raf = requestAnimationFrame(frame);
+        schedule();
     }
 
     api.start = () => {
         if (api.running) return;
         api.running = true;
         last = 0;
-        raf = requestAnimationFrame(frame);
+        schedule();
     };
     api.stop = () => {
         api.running = false;
-        cancelAnimationFrame(raf);
     };
     return api;
 }

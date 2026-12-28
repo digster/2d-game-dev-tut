@@ -2,21 +2,6 @@
 // BEGINNER DEMOS - INTERACTIVE EXAMPLES
 // ===================================
 
-// Scroll to top functionality
-const scrollToTopBtn = document.getElementById('scrollToTop');
-if (scrollToTopBtn) {
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    window.addEventListener('scroll', () => {
-        scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-
-    scrollToTopBtn.style.opacity = '0';
-    scrollToTopBtn.style.transition = 'opacity 0.3s';
-}
-
 // ===================================
 // DEMO 1: Vector Basics
 // ===================================
@@ -178,33 +163,33 @@ if (playgroundCanvas) {
             ctx.fill();
         }
 
-        requestAnimationFrame(animate);
+        nextFrame(playgroundCanvas, animate, 60);
     }
 
-    playgroundCanvas.addEventListener('mousedown', (e) => {
-        const rect = playgroundCanvas.getBoundingClientRect();
+    playgroundCanvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(playgroundCanvas, e);
         dragStart = {
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top,
-            currentX: e.clientX - rect.left,
-            currentY: e.clientY - rect.top
+            x: at.x,
+            y: at.y,
+            currentX: at.x,
+            currentY: at.y
         };
         isDragging = true;
     });
 
-    playgroundCanvas.addEventListener('mousemove', (e) => {
+    playgroundCanvas.addEventListener('pointermove', (e) => {
         if (isDragging && dragStart) {
-            const rect = playgroundCanvas.getBoundingClientRect();
-            dragStart.currentX = e.clientX - rect.left;
-            dragStart.currentY = e.clientY - rect.top;
+            const at = canvasPoint(playgroundCanvas, e);
+            dragStart.currentX = at.x;
+            dragStart.currentY = at.y;
         }
     });
 
-    playgroundCanvas.addEventListener('mouseup', (e) => {
+    playgroundCanvas.addEventListener('pointerup', (e) => {
         if (isDragging && dragStart) {
-            const rect = playgroundCanvas.getBoundingClientRect();
-            const endX = e.clientX - rect.left;
-            const endY = e.clientY - rect.top;
+            const at = canvasPoint(playgroundCanvas, e);
+            const endX = at.x;
+            const endY = at.y;
 
             const vx = (endX - dragStart.x) * 0.1;
             const vy = (endY - dragStart.y) * 0.1;
@@ -300,7 +285,7 @@ if (normalizeCanvas) {
         ctx.font = '14px Arial';
         ctx.fillText('Player', player.x - 20, player.y - 30);
 
-        requestAnimationFrame(animateNormalize);
+        nextFrame(normalizeCanvas, animateNormalize, 60);
     }
 
     animateNormalize();
@@ -317,10 +302,10 @@ if (dotCanvas) {
     const forward = new Vector2D(1, 0);
     let mousePos = new Vector2D(600, 200);
 
-    dotCanvas.addEventListener('mousemove', (e) => {
-        const rect = dotCanvas.getBoundingClientRect();
-        mousePos.x = e.clientX - rect.left;
-        mousePos.y = e.clientY - rect.top;
+    dotCanvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(dotCanvas, e);
+        mousePos.x = at.x;
+        mousePos.y = at.y;
     });
 
     function animateDot() {
@@ -367,7 +352,7 @@ if (dotCanvas) {
             info.textContent = 'Target is behind';
         }
 
-        requestAnimationFrame(animateDot);
+        nextFrame(dotCanvas, animateDot, 60);
     }
 
     animateDot();
@@ -476,9 +461,9 @@ if (gameCanvas) {
     });
 
     gameCanvas.addEventListener('click', (e) => {
-        const rect = gameCanvas.getBoundingClientRect();
-        const targetX = e.clientX - rect.left;
-        const targetY = e.clientY - rect.top;
+        const at = canvasPoint(gameCanvas, e);
+        const targetX = at.x;
+        const targetY = at.y;
 
         const direction = new Vector2D(targetX - player.position.x, targetY - player.position.y);
         direction.normalize().multiply(8);
@@ -547,7 +532,7 @@ if (gameCanvas) {
 
         info.textContent = `Score: ${score} | Use WASD to move, Click to shoot!`;
 
-        requestAnimationFrame(animateGame);
+        nextFrame(gameCanvas, animateGame, 60);
     }
 
     // Add initial enemies
@@ -631,7 +616,7 @@ if (matrixCanvas) {
 
         drawShape(ctx, shape, matrix, '#4fc3f7');
 
-        requestAnimationFrame(animateMatrix);
+        nextFrame(matrixCanvas, animateMatrix, 60);
     }
 
     document.getElementById('btnRotate').addEventListener('click', () => {
@@ -781,7 +766,7 @@ if (healthCanvas) {
         const invuln = character.isInvulnerable ? ' | Invulnerable!' : '';
         info.textContent = `Health: ${Math.floor(character.currentHealth)}/${character.maxHealth} | Status: ${status}${invuln}`;
 
-        requestAnimationFrame(animateHealth);
+        nextFrame(healthCanvas, animateHealth, 60);
     }
 
     animateHealth();
@@ -891,7 +876,7 @@ if (scoringCanvas) {
 
         info.textContent = `Click "Hit Target" quickly to build combos! Multiplier: ${(1 + combo * 0.1).toFixed(1)}x`;
 
-        requestAnimationFrame(animateScoring);
+        nextFrame(scoringCanvas, animateScoring, 60);
     }
 
     animateScoring();
@@ -967,9 +952,9 @@ if (inventoryCanvas) {
     });
 
     inventoryCanvas.addEventListener('click', (e) => {
-        const rect = inventoryCanvas.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+        const at = canvasPoint(inventoryCanvas, e);
+        const x = at.x;
+        const y = at.y;
 
         const cols = 4;
         const slotSize = 80;
@@ -1047,7 +1032,7 @@ if (inventoryCanvas) {
 
         info.textContent = `Slots: ${inventory.items.length}/${inventory.capacity} | Selected: ${itemName}`;
 
-        requestAnimationFrame(animateInventory);
+        nextFrame(inventoryCanvas, animateInventory, 60);
     }
 
     animateInventory();
@@ -1167,7 +1152,7 @@ if (timerCanvas) {
         const readyCount = abilities.filter(a => a.isReady()).length;
         info.textContent = `Ready Abilities: ${readyCount}/${abilities.length}`;
 
-        requestAnimationFrame(animateTimer);
+        nextFrame(timerCanvas, animateTimer, 60);
     }
 
     animateTimer();
@@ -1498,7 +1483,7 @@ if (powerupCanvas) {
         const availableCount = powerups.length;
         info.textContent = `Power-ups: ${availableCount} available, ${activeCount} active | Health: ${player.health}/${player.maxHealth}`;
 
-        requestAnimationFrame(animatePowerup);
+        nextFrame(powerupCanvas, animatePowerup, 60);
     }
 
     animatePowerup();
@@ -1515,10 +1500,10 @@ if (trigCanvas) {
     let time = 0;
     let mousePos = new Vector2D(400, 250);
 
-    trigCanvas.addEventListener('mousemove', (e) => {
-        const rect = trigCanvas.getBoundingClientRect();
-        mousePos.x = e.clientX - rect.left;
-        mousePos.y = e.clientY - rect.top;
+    trigCanvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(trigCanvas, e);
+        mousePos.x = at.x;
+        mousePos.y = at.y;
     });
 
     // Button handlers
@@ -1779,7 +1764,7 @@ if (trigCanvas) {
             info.textContent = `Projectile arc: Launch angle ${angleDeg}°, Initial velocity ${v0.toFixed(1)}. Move mouse to aim!`;
         }
 
-        requestAnimationFrame(animateTrig);
+        nextFrame(trigCanvas, animateTrig, 60);
     }
 
     animateTrig();
@@ -1952,7 +1937,7 @@ if (easingCanvas) {
             info.textContent = `${currentEasing}: See how the movement feels different with easing!`;
         }
 
-        requestAnimationFrame(animateEasing);
+        nextFrame(easingCanvas, animateEasing, 60);
     }
 
     animateEasing();
@@ -1974,9 +1959,8 @@ if (advancedVectorCanvas) {
     let ball = new Vector2D(200, 200);
     let ballVelocity = new Vector2D(5, 3);
 
-    advancedVectorCanvas.addEventListener('mousemove', (e) => {
-        const rect = advancedVectorCanvas.getBoundingClientRect();
-        mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    advancedVectorCanvas.addEventListener('pointermove', (e) => {
+        mousePos = canvasPoint(advancedVectorCanvas, e);
         player = mousePos.copy();
     });
 
@@ -2167,7 +2151,7 @@ if (advancedVectorCanvas) {
             info.textContent = 'Ball reflects off walls using vector reflection!';
         }
 
-        requestAnimationFrame(animateAdvancedVector);
+        nextFrame(advancedVectorCanvas, animateAdvancedVector, 60);
     }
 
     animateAdvancedVector();
@@ -2200,9 +2184,8 @@ if (advancedTrigCanvas) {
         range: 150
     };
 
-    advancedTrigCanvas.addEventListener('mousemove', (e) => {
-        const rect = advancedTrigCanvas.getBoundingClientRect();
-        mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    advancedTrigCanvas.addEventListener('pointermove', (e) => {
+        mousePos = canvasPoint(advancedTrigCanvas, e);
     });
 
     // Button handlers
@@ -2486,7 +2469,7 @@ if (advancedTrigCanvas) {
             info.textContent = 'Move mouse: Converts any angle to one of 8 sprite directions!';
         }
 
-        requestAnimationFrame(animateAdvancedTrig);
+        nextFrame(advancedTrigCanvas, animateAdvancedTrig, 60);
     }
 
     animateAdvancedTrig();
@@ -2661,9 +2644,8 @@ if (homingMissileCanvas) {
     }
 
     // Mouse tracking
-    homingMissileCanvas.addEventListener('mousemove', (e) => {
-        const rect = homingMissileCanvas.getBoundingClientRect();
-        mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    homingMissileCanvas.addEventListener('pointermove', (e) => {
+        mousePos = canvasPoint(homingMissileCanvas, e);
     });
 
     // Launch missile on click or space
@@ -2804,7 +2786,7 @@ if (homingMissileCanvas) {
         let fuelText = useFuel ? ' [FUEL LIMITED]' : '';
         info.textContent = `Active missiles: ${missiles.length}${modeText}${fuelText} - Move mouse to control target!`;
 
-        requestAnimationFrame(animateHomingMissiles);
+        nextFrame(homingMissileCanvas, animateHomingMissiles, 60);
     }
 
     animateHomingMissiles();

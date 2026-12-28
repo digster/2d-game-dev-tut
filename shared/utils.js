@@ -415,65 +415,78 @@ function lineIntersectsRect(p1, p2, rect) {
 }
 
 // ===================================
-// DEMO CONTROLLER UTILITIES
+// CANVAS RUNTIME: pointer position and animation frames
 // ===================================
 
 /**
- * Creates a controller that pauses/resumes animation when canvas is off-screen
- * This helps save CPU cycles by not animating demos that aren't visible
+ * Where a mouse, pen or touch event happened, in the canvas's own drawing coordinates.
  *
- * Usage:
- *   const controller = createDemoController(canvas, animateFn);
- *   // Later, if needed: controller.stop();
+ * `event.clientX - rect.left` alone is not enough: CSS can show an 800px-wide canvas at 300px
+ * on a phone, and the canvas has a border. This removes the border, then scales the shown size
+ * back up to the drawing size.
  *
- * @param {HTMLCanvasElement} canvas - The canvas element to observe
- * @param {Function} animateFn - The animation loop function (will be called with requestAnimationFrame)
- * @param {Object} options - Optional configuration
- * @returns {Object} Controller with stop() method
+ * @param {HTMLCanvasElement} canvas
+ * @param {{clientX: number, clientY: number}} event - Any mouse or pointer event
+ * @returns {Vector2D}
  */
-function createDemoController(canvas, animateFn, options = {}) {
-    const { threshold = 0.1, autoStart = true } = options;
-    let animationId = null;
-    let isRunning = false;
+function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}
 
-    function start() {
-        if (!isRunning) {
-            isRunning = true;
-            animationId = requestAnimationFrame(animateFn);
-        }
-    }
+// canvas -> { visible, queue: Map(callback -> fps limit), due: WeakMap(callback -> time), raf }
+const frameSchedulers = new WeakMap();
 
-    function stop() {
-        if (animationId) {
-            cancelAnimationFrame(animationId);
-            animationId = null;
-        }
-        isRunning = false;
-    }
-
-    // Use IntersectionObserver to pause off-screen demos
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    start();
-                } else {
-                    stop();
+/**
+ * requestAnimationFrame for demos, with two extras:
+ *
+ *  1. It sleeps while the canvas is off-screen. A lesson page holds many demos, and running all
+ *     of them at once wastes battery and slows down the one being used.
+ *  2. An optional frame rate limit. A demo that moves "a bit every frame" runs 2.4x too fast on
+ *     a 144 Hz screen; `nextFrame(canvas, animate, 60)` keeps it at the speed it was made for.
+ *     Demos that multiply by delta time do not need the limit.
+ *
+ * Use it exactly like requestAnimationFrame, at the end of the animation function.
+ *
+ * @param {HTMLCanvasElement} canvas - The canvas the demo draws on
+ * @param {(now: number) => void} callback - The animation function
+ * @param {number} [fps] - Highest frame rate to run at (default: every screen refresh)
+ */
+function nextFrame(canvas, callback, fps = Infinity) {
+    let scheduler = frameSchedulers.get(canvas);
+    if (!scheduler) {
+        scheduler = { visible: true, queue: new Map(), due: new WeakMap(), raf: 0 };
+        frameSchedulers.set(canvas, scheduler);
+        const wake = () => {
+            if (scheduler.visible && scheduler.queue.size && !scheduler.raf) scheduler.raf = requestAnimationFrame(run);
+        };
+        const run = (now) => {
+            scheduler.raf = 0;
+            if (!scheduler.visible) return;             // callbacks stay queued until we scroll back
+            const batch = [...scheduler.queue];
+            scheduler.queue.clear();
+            for (const [callback, fps] of batch) {
+                const due = scheduler.due.get(callback) ?? now;
+                if (now < due - 2) {                    // too early (2ms of slack for uneven frames)
+                    scheduler.queue.set(callback, fps);
+                    continue;
                 }
-            });
-        }, { threshold });
-
-        observer.observe(canvas);
-    } else if (autoStart) {
-        // Fallback for browsers without IntersectionObserver
-        start();
+                scheduler.due.set(callback, Math.max(due + 1000 / fps, now));
+                callback(now);
+            }
+            wake();
+        };
+        scheduler.wake = wake;
+        new IntersectionObserver((entries) => {
+            scheduler.visible = entries.at(-1).isIntersecting;
+            wake();
+        }, { rootMargin: '100px' }).observe(canvas);
     }
-
-    return {
-        start,
-        stop,
-        isRunning: () => isRunning
-    };
+    scheduler.queue.set(callback, fps);
+    scheduler.wake();
 }
 
 // ===================================

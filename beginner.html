@@ -409,30 +409,30 @@ let isDragging = false;
 let dragStart = null;
 
 // Drag to create objects with custom velocity
-canvas.addEventListener('mousedown', (e) => {
-    const rect = canvas.getBoundingClientRect();
+canvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(canvas, e);
     dragStart = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        currentX: e.clientX - rect.left,
-        currentY: e.clientY - rect.top
+        x: at.x,
+        y: at.y,
+        currentX: at.x,
+        currentY: at.y
     };
     isDragging = true;
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (isDragging && dragStart) {
-        const rect = canvas.getBoundingClientRect();
-        dragStart.currentX = e.clientX - rect.left;
-        dragStart.currentY = e.clientY - rect.top;
+        const at = canvasPoint(canvas, e);
+        dragStart.currentX = at.x;
+        dragStart.currentY = at.y;
     }
 });
 
-canvas.addEventListener('mouseup', (e) => {
+canvas.addEventListener('pointerup', (e) => {
     if (isDragging && dragStart) {
-        const rect = canvas.getBoundingClientRect();
-        const endX = e.clientX - rect.left;
-        const endY = e.clientY - rect.top;
+        const at = canvasPoint(canvas, e);
+        const endX = at.x;
+        const endY = at.y;
 
         // Calculate velocity from drag direction
         const vx = (endX - dragStart.x) * 0.1;
@@ -483,7 +483,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Play with Vectors!</h3>
             <div class="diagram">
-                <canvas id="vectorPlayground" width="800" height="500"></canvas>
+                <canvas id="vectorPlayground" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddObject">Add Moving Object</button>
@@ -491,6 +491,54 @@ animate();</code></pre>
             </div>
             <p style="text-align: center; color: #9e9e9e;">Click and drag to create vectors. Objects will move along their vectors!</p>
         </div>
+
+            <details>
+                <summary>📝 Click to see: Where exactly did the pointer click?</summary>
+                <p>The browser tells you where the pointer is <em>in the window</em>. Your game needs to know where it is
+                <em>in the canvas</em>. Two things get in the way:</p>
+                <ul>
+                    <li><strong>Position:</strong> the canvas does not start in the corner of the window, so subtract where it begins.</li>
+                    <li><strong>Size:</strong> a canvas that draws at 800 pixels wide may be shown at 300 on a phone, like a photo
+                        printed small. A tap in the middle is at 150 on the screen, but at 400 in your drawing, so multiply
+                        to get back to full size.</li>
+                </ul>
+                <div class="code-container" data-code-tabs>
+                    <div class="code-tabs" role="tablist">
+                        <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
+                        <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
+                    </div>
+                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    // clientLeft / clientTop = border thickness
+    // clientWidth / clientHeight = shown size without the border
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}
+
+// Pointer events work the same for a mouse, a pen and a finger
+canvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(canvas, e);
+    console.log(at.x, at.y);
+});</code></pre>
+                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">function canvasPoint(canvas: HTMLCanvasElement, event: MouseEvent): Vector2D {
+    const rect = canvas.getBoundingClientRect();
+    // clientLeft / clientTop = border thickness
+    // clientWidth / clientHeight = shown size without the border
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}
+
+// Pointer events work the same for a mouse, a pen and a finger
+canvas.addEventListener('pointerdown', (e: PointerEvent) => {
+    const at = canvasPoint(canvas, e);
+    console.log(at.x, at.y);
+});</code></pre>
+                </div>
+            </details>
 
         <!-- VECTOR OPERATIONS -->
         <div id="vector-operations" class="section">
@@ -587,7 +635,7 @@ player.add(direction);</code></pre>
 
             <h3>Interactive Demo: Normalization</h3>
             <div class="diagram">
-                <canvas id="normalizeDemo" width="800" height="400"></canvas>
+                <canvas id="normalizeDemo" data-keys="w a s d" width="800" height="400"></canvas>
             </div>
             <div class="controls">
                 <button id="btnToggleNormalize">Toggle Normalization</button>
@@ -987,9 +1035,9 @@ let ball = new Vector2D(200, 200);
 let ballVelocity = new Vector2D(5, 3);
 
 // Track mouse as player position
-canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    player = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+canvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(canvas, e);
+    player = new Vector2D(at.x, at.y);
 });
 
 // Switch demo modes
@@ -1503,10 +1551,10 @@ let time = 0;
 let mousePos = new Vector2D(400, 250);
 
 // Track mouse position
-canvas.addEventListener('mousemove', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+canvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(canvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 // Orbiting objects configuration
@@ -2559,7 +2607,7 @@ class Player {
 
             <h3>Interactive Demo: Complete Game</h3>
             <div class="diagram">
-                <canvas id="gameDemo" width="800" height="600"></canvas>
+                <canvas id="gameDemo" data-keys="w a s d" width="800" height="600"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddEnemy">Add Enemy</button>
@@ -3065,7 +3113,11 @@ class SpiralMissile extends HomingMissile {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
+    <script src="shared/touch-keys.js"></script>
 
     <!-- Load shared utilities -->
     <script src="shared/utils.js"></script>

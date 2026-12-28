@@ -634,11 +634,11 @@ class FluidGrid {
 // Initialize and run
 const fluid = new FluidGrid(canvas.width, canvas.height, 8);
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (!isDrawing) return;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    const x = at.x;
+    const y = at.y;
     const dx = e.movementX;
     const dy = e.movementY;
 
@@ -660,7 +660,7 @@ animate();</code></pre>
                 <strong>🖱️ How to Use:</strong> Click and drag on the canvas below to add fluid and watch it flow! Try different presets and features below.
             </div>
             <div class="diagram">
-                <canvas id="fluidDemo" width="800" height="600" style="border: 1px solid #444;"></canvas>
+                <canvas id="fluidDemo" data-drag width="800" height="600" style="border: 1px solid #444;"></canvas>
             </div>
 
             <div class="controls" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
@@ -999,7 +999,7 @@ function updatePlayer(): void {
                 </details>
 
                 <div class="diagram">
-                    <canvas id="risingWaterDemo" width="800" height="500"></canvas>
+                    <canvas id="risingWaterDemo" data-keys="ArrowUp ArrowLeft ArrowRight" width="800" height="500"></canvas>
                 </div>
                 <div class="controls">
                     <button id="btnStartRising">Start Water Rising</button>
@@ -1949,7 +1949,7 @@ function updateBalls(): void {
                 <p>Click and drag to destroy terrain! Drop balls to see physics interact with the destroyed areas.</p>
 
                 <div class="diagram">
-                    <canvas id="terrainCanvas" width="800" height="500"></canvas>
+                    <canvas id="terrainCanvas" data-drag data-raw-pixels width="800" height="500"></canvas>
                 </div>
                 <div class="controls">
                     <label>Explosion Size: <span id="explosionSizeDisplay">30</span></label>
@@ -2018,7 +2018,7 @@ function updateBalls(): void {
                 <p>Place materials and ignite fires! Watch realistic fire propagation with particle effects.</p>
 
                 <div class="diagram">
-                    <canvas id="thermalCanvas" width="800" height="500"></canvas>
+                    <canvas id="thermalCanvas" data-drag width="800" height="500"></canvas>
                 </div>
                 <div class="controls">
                     <button id="placeMaterial" class="material-wood">Place Wood</button>
@@ -2223,36 +2223,21 @@ spreadFire(i: number, j: number): void {
         </div>
 
         <!-- Scroll to Top Button -->
-        <div class="scroll-to-top" id="scrollToTop">↑</div>
+        <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
+    <script src="shared/touch-keys.js"></script>
     </div>
 
     <!-- Export Demo Feature -->
+    <!-- canvasPoint() and nextFrame() -->
+    <script src="shared/utils.js"></script>
     <script src="bundles-simulation.js"></script>
     <script src="shared/code-tabs.js"></script>
     <script src="shared/export-demo.js"></script>
 
     <script>
-        // Scroll to top functionality
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
-        });
-
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                scrollToTopBtn.style.opacity = '1';
-            } else {
-                scrollToTopBtn.style.opacity = '0';
-            }
-        });
-
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-
         // ===================================
         // FLUID SIMULATION DEMO
         // ===================================
@@ -2634,22 +2619,22 @@ spreadFire(i: number, j: number): void {
             let sourceX = canvas.width / 2;
             let sourceY = 50;
 
-            canvas.addEventListener('mousedown', (e) => {
+            canvas.addEventListener('pointerdown', (e) => {
                 isMouseDown = true;
-                const rect = canvas.getBoundingClientRect();
-                prevMouseX = e.clientX - rect.left;
-                prevMouseY = e.clientY - rect.top;
+                const at = canvasPoint(canvas, e);
+                prevMouseX = at.x;
+                prevMouseY = at.y;
 
                 if (addingObstacles) {
                     fluid.addObstacle(prevMouseX, prevMouseY);
                 }
             });
 
-            canvas.addEventListener('mousemove', (e) => {
+            canvas.addEventListener('pointermove', (e) => {
                 if (isMouseDown) {
-                    const rect = canvas.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
+                    const at = canvasPoint(canvas, e);
+                    const x = at.x;
+                    const y = at.y;
 
                     if (addingObstacles) {
                         fluid.addObstacle(x, y);
@@ -2666,11 +2651,11 @@ spreadFire(i: number, j: number): void {
                 }
             });
 
-            canvas.addEventListener('mouseup', () => {
+            canvas.addEventListener('pointerup', () => {
                 isMouseDown = false;
             });
 
-            canvas.addEventListener('mouseleave', () => {
+            canvas.addEventListener('pointerleave', () => {
                 isMouseDown = false;
             });
 
@@ -2844,7 +2829,7 @@ spreadFire(i: number, j: number): void {
 
                 fluid.step();
                 fluid.render(ctx);
-                requestAnimationFrame(animate);
+                nextFrame(canvas, animate, 60);
             }
 
             animate();
@@ -2956,9 +2941,9 @@ spreadFire(i: number, j: number): void {
             }
 
             buoyancyCanvas.addEventListener('click', (e) => {
-                const rect = buoyancyCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(buoyancyCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
                 // Add a random object at click position
                 const types = ['box', 'stone', 'ball'];
@@ -3028,7 +3013,7 @@ spreadFire(i: number, j: number): void {
                 buoyancyCtx.fillText(`Water Level: ${Math.floor(waterLevel)}px`, 10, 20);
                 buoyancyCtx.fillText(`Objects: ${objects.length}`, 10, 40);
 
-                requestAnimationFrame(animateBuoyancy);
+                nextFrame(buoyancyCanvas, animateBuoyancy, 60);
             }
 
             animateBuoyancy();
@@ -3221,7 +3206,7 @@ spreadFire(i: number, j: number): void {
                 risingCtx.fillText(`Player Status: ${player.alive ? (player.inWater ? 'In Water!' : 'Safe') : 'Drowned'}`, 10, 40);
 
                 updateRisingWater();
-                requestAnimationFrame(renderRisingWater);
+                nextFrame(risingCanvas, renderRisingWater, 60);
             }
 
             renderRisingWater();
@@ -3362,9 +3347,9 @@ spreadFire(i: number, j: number): void {
             }
 
             sphCanvas.addEventListener('click', (e) => {
-                const rect = sphCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(sphCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
                 if (addingBarrier) {
                     sphBarriers.push({ x: x - 30, y: y - 10, width: 60, height: 20 });
@@ -3432,7 +3417,7 @@ spreadFire(i: number, j: number): void {
                 sphCtx.fillText(`Particles: ${sphParticles.length}`, 10, 20);
                 sphCtx.fillText(`Gravity: ${sphGravity ? 'ON' : 'OFF'}`, 10, 40);
 
-                requestAnimationFrame(animateSPH);
+                nextFrame(sphCanvas, animateSPH, 60);
             }
 
             animateSPH();
@@ -3609,9 +3594,9 @@ spreadFire(i: number, j: number): void {
             puzzleCanvas.addEventListener('click', (e) => {
                 if (!addingPlatforms) return;
 
-                const rect = puzzleCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(puzzleCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
                 // Add a platform
                 flowPlatforms.push({
@@ -3720,7 +3705,7 @@ spreadFire(i: number, j: number): void {
                     document.getElementById('puzzleStatus').textContent = `Bucket: ${bucketPercent}% | Platforms: ${flowPlatforms.length} | Water Cells: ${totalWater}`;
                 }
 
-                requestAnimationFrame(animatePuzzle);
+                nextFrame(puzzleCanvas, animatePuzzle, 60);
             }
 
             animatePuzzle();
@@ -3923,7 +3908,7 @@ spreadFire(i: number, j: number): void {
                 updateWindField(16);
                 updateWindParticles();
                 drawWindDemo();
-                requestAnimationFrame(animateWind);
+                nextFrame(windCanvas, animateWind, 60);
             }
 
             // Controls
@@ -3953,9 +3938,9 @@ spreadFire(i: number, j: number): void {
             });
 
             windCanvas.addEventListener('click', (e) => {
-                const rect = windCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(windCanvas, e);
+                const x = at.x;
+                const y = at.y;
                 windGusts.push({ x, y, strength: 5, radius: 150 });
             });
 
@@ -4084,7 +4069,7 @@ spreadFire(i: number, j: number): void {
             function animateTerrain() {
                 updateBalls();
                 drawTerrainDemo();
-                requestAnimationFrame(animateTerrain);
+                nextFrame(terrainCanvas, animateTerrain, 60);
             }
 
             // Controls
@@ -4108,28 +4093,28 @@ spreadFire(i: number, j: number): void {
                 initTerrain();
             });
 
-            terrainCanvas.addEventListener('mousedown', (e) => {
+            terrainCanvas.addEventListener('pointerdown', (e) => {
                 isMouseDown = true;
-                const rect = terrainCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(terrainCanvas, e);
+                const x = at.x;
+                const y = at.y;
                 destroyTerrain(x, y, explosionSize);
             });
 
-            terrainCanvas.addEventListener('mousemove', (e) => {
+            terrainCanvas.addEventListener('pointermove', (e) => {
                 if (isMouseDown) {
-                    const rect = terrainCanvas.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
+                    const at = canvasPoint(terrainCanvas, e);
+                    const x = at.x;
+                    const y = at.y;
                     destroyTerrain(x, y, explosionSize);
                 }
             });
 
-            terrainCanvas.addEventListener('mouseup', () => {
+            terrainCanvas.addEventListener('pointerup', () => {
                 isMouseDown = false;
             });
 
-            terrainCanvas.addEventListener('mouseleave', () => {
+            terrainCanvas.addEventListener('pointerleave', () => {
                 isMouseDown = false;
             });
 
@@ -4384,7 +4369,7 @@ spreadFire(i: number, j: number): void {
             function animateFire() {
                 updateFire();
                 drawFireDemo();
-                requestAnimationFrame(animateFire);
+                nextFrame(thermalCanvas, animateFire, 60);
             }
 
             // Place material at position
@@ -4490,11 +4475,11 @@ spreadFire(i: number, j: number): void {
             // Mouse interaction
             let isMouseDown = false;
 
-            thermalCanvas.addEventListener('mousedown', (e) => {
+            thermalCanvas.addEventListener('pointerdown', (e) => {
                 isMouseDown = true;
-                const rect = thermalCanvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                const at = canvasPoint(thermalCanvas, e);
+                const x = at.x;
+                const y = at.y;
 
                 if (placingMode === 'fire') {
                     igniteFire(x, y, 2);
@@ -4503,11 +4488,11 @@ spreadFire(i: number, j: number): void {
                 }
             });
 
-            thermalCanvas.addEventListener('mousemove', (e) => {
+            thermalCanvas.addEventListener('pointermove', (e) => {
                 if (isMouseDown) {
-                    const rect = thermalCanvas.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
+                    const at = canvasPoint(thermalCanvas, e);
+                    const x = at.x;
+                    const y = at.y;
 
                     if (placingMode === 'fire') {
                         igniteFire(x, y, 1);
@@ -4517,11 +4502,11 @@ spreadFire(i: number, j: number): void {
                 }
             });
 
-            thermalCanvas.addEventListener('mouseup', () => {
+            thermalCanvas.addEventListener('pointerup', () => {
                 isMouseDown = false;
             });
 
-            thermalCanvas.addEventListener('mouseleave', () => {
+            thermalCanvas.addEventListener('pointerleave', () => {
                 isMouseDown = false;
             });
 

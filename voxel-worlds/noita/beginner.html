@@ -134,7 +134,7 @@ function makeRenderer(canvas, W, H) {
             <h3>36,000 pixels, all simulating</h3>
             <p>Click and drag to pour sand. Every cell on screen is one simulation pixel.</p>
             <div class="diagram">
-                <canvas id="noiEngine" width="720" height="450"></canvas>
+                <canvas id="noiEngine" data-drag width="720" height="450"></canvas>
             </div>
             <div class="controls">
                 <button id="btnEngineBrushS">Small brush</button>
@@ -407,7 +407,7 @@ function paintDisc(grid, W, H, cx, cy, r, mat) {
                 <strong>Wall</strong> to reshape the container; <strong>Erase</strong> to clear.
             </p>
             <div class="diagram">
-                <canvas id="noiBucket" width="720" height="480"></canvas>
+                <canvas id="noiBucket" data-drag width="720" height="480"></canvas>
             </div>
             <div class="controls">
                 <button id="btnBucketSand">🟡 Sand</button>
@@ -467,7 +467,10 @@ function paintDisc(grid, W, H, cx, cy, r, mat) {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

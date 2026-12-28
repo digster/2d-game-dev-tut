@@ -23,17 +23,6 @@
 //   rcApplyInput, rcSnapshot, rcRestore, SpatialGrid, Entity
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + constants — same family as previous tiers.
 // ---------------------------------------------------------------------------
@@ -212,9 +201,9 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
         const drift = Math.hypot(tipA.x - tipB.x, tipA.y - tipB.y);
         els.info.textContent = `Δθ₀ = ${perturbValue().toExponential(0)} rad · current tip-to-tip drift = ${drift.toFixed(1)} px`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -277,12 +266,12 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
     syncSliders();
     buildArmy(+els.units.value);
 
-    canvas.addEventListener('mousemove', e => {
-        const rect = canvas.getBoundingClientRect();
+    canvas.addEventListener('pointermove', e => {
+        const at = canvasPoint(canvas, e);
         const ox = (canvas.width - WORLD_W) / 2;
         const oy = 30;
-        waypoint.x = clamp(e.clientX - rect.left - ox, 10, WORLD_W - 10);
-        waypoint.y = clamp(e.clientY - rect.top - oy, 10, WORLD_H - 10);
+        waypoint.x = clamp(at.x - ox, 10, WORLD_W - 10);
+        waypoint.y = clamp(at.y - oy, 10, WORLD_H - 10);
     });
 
     function recomputeBandwidth() {
@@ -361,10 +350,10 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
 
         els.info.textContent = `${units.length} units obeying one waypoint · tick ${els.tick.value} Hz · drag inside the panel to move the waypoint`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
     recomputeBandwidth();
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -509,7 +498,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
 
     function attachKB(canvas, input) {
         canvas.tabIndex = 0; canvas.style.outline = 'none';
-        canvas.addEventListener('mousedown', () => canvas.focus());
+        canvas.addEventListener('pointerdown', () => canvas.focus());
         const keys = new Set();
         function k(e) {
             if (e.code === 'ArrowLeft' || e.code === 'KeyA') return 'left';
@@ -531,9 +520,9 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
             if (!el) return;
             const down = () => { input[axis] = delta; };
             const up = () => { if (input[axis] === delta) input[axis] = 0; };
-            el.addEventListener('mousedown', down);
-            el.addEventListener('mouseup', up);
-            el.addEventListener('mouseleave', up);
+            el.addEventListener('pointerdown', down);
+            el.addEventListener('pointerup', up);
+            el.addEventListener('pointerleave', up);
             el.addEventListener('touchstart', e => { e.preventDefault(); down(); }, { passive: false });
             el.addEventListener('touchend', up);
         }
@@ -643,7 +632,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
         els.info.textContent =
             `${els.rollback.checked ? 'ROLLBACK' : 'no-rollback'} · rollbacks ${stats.rollbacks} (avg depth ${avgDepth} ticks, max ${stats.maxDepth}) · buffer ${ringBuffer.length}`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     // Small car sprite + flash overlay.
@@ -662,7 +651,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
         ctx.restore();
     }
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -717,11 +706,11 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
     buildWorld(+els.count.value);
 
     let observerX = W_BIG / 2, observerY = H_BIG / 2;
-    canvas.addEventListener('mousemove', e => {
-        const rect = canvas.getBoundingClientRect();
+    canvas.addEventListener('pointermove', e => {
+        const at = canvasPoint(canvas, e);
         const ox = (canvas.width - W_BIG) / 2, oy = 20;
-        observerX = clamp(e.clientX - rect.left - ox, 0, W_BIG);
-        observerY = clamp(e.clientY - rect.top - oy, 0, H_BIG);
+        observerX = clamp(at.x - ox, 0, W_BIG);
+        observerY = clamp(at.y - oy, 0, H_BIG);
     });
 
     let last = performance.now();
@@ -812,7 +801,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, headLen = 8) {
             `cells scanned ${cellsScanned} / ${gridW * gridH} (vs naive O(${entities.length}))`;
         els.bandwidth.textContent = `bytes / snapshot · full ${fullBytes} B · AoI-filtered ${aoiBytes} B (${savings}% saved)`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

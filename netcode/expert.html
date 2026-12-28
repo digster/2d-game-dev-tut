@@ -328,7 +328,7 @@ function fsin(angle: number): number {
             </p>
 
             <div class="diagram">
-                <canvas id="rollbackCanvas" width="780" height="300"></canvas>
+                <canvas id="rollbackCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="300"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="rbPad">
@@ -523,7 +523,11 @@ function fsin(angle: number): number {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order. Versioned script tags dodge python http.server's
          aggressive cache during iteration (real users unaffected). -->

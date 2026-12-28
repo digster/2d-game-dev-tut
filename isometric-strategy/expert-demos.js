@@ -5,17 +5,6 @@
 // per-page helpers (palette, terrain palette, A* pathfinding) defined here.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ----- shared palette + terrain helpers -----
 const EX_COLORS = {
     bg: '#0d1117',
@@ -195,8 +184,7 @@ function walkToward(unit, target, dt) {
 }
 
 function getMouseLocal(canvas, e) {
-    const r = canvas.getBoundingClientRect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+    return canvasPoint(canvas, e);
 }
 
 // =============================================================================
@@ -274,7 +262,7 @@ function getMouseLocal(canvas, e) {
         info.innerHTML = `Selected: <strong>${selected.size}</strong> &nbsp;(${breakdown})`;
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         const m = getMouseLocal(canvas, e);
         const hit = unitAt(m.x, m.y);
         const now = performance.now();
@@ -300,13 +288,13 @@ function getMouseLocal(canvas, e) {
         // Start a drag-box
         drag = { sx: m.x, sy: m.y, ex: m.x, ey: m.y };
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!drag) return;
         const m = getMouseLocal(canvas, e);
         drag.ex = m.x; drag.ey = m.y;
         render();
     });
-    canvas.addEventListener('mouseup', () => {
+    canvas.addEventListener('pointerup', () => {
         if (!drag) return;
         const x1 = Math.min(drag.sx, drag.ex), x2 = Math.max(drag.sx, drag.ex);
         const y1 = Math.min(drag.sy, drag.ey), y2 = Math.max(drag.sy, drag.ey);
@@ -320,7 +308,7 @@ function getMouseLocal(canvas, e) {
         drag = null;
         render();
     });
-    canvas.addEventListener('mouseleave', () => { drag = null; render(); });
+    canvas.addEventListener('pointerleave', () => { drag = null; render(); });
 
     document.getElementById('btnSelClear')?.addEventListener('click', () => { selected.clear(); render(); });
     document.getElementById('btnSelReset')?.addEventListener('click', () => {
@@ -368,7 +356,7 @@ function getMouseLocal(canvas, e) {
             if (walkToward(unit, { cx: o.cx, cy: o.cy }, dt)) unit.orders.shift();
         }
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -409,7 +397,7 @@ function getMouseLocal(canvas, e) {
         info.innerHTML = (selected ? '<strong>Unit selected</strong> — ' : 'Click the unit to select. ') + queuedInfo;
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
         const m = getMouseLocal(canvas, e);
         const hit = unitAt(m.x, m.y);
@@ -426,7 +414,7 @@ function getMouseLocal(canvas, e) {
         else unit.orders = [order];
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -466,7 +454,7 @@ function getMouseLocal(canvas, e) {
             if (walkToward(unit, { cx: wp.x, cy: wp.y }, dt)) pathIndex++;
         }
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -534,7 +522,7 @@ function getMouseLocal(canvas, e) {
         e.target.textContent = showHeatmap ? 'Show visited cells' : 'Hide visited cells';
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -591,13 +579,13 @@ function getMouseLocal(canvas, e) {
         }
     }
 
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         const m = getMouseLocal(canvas, e);
         const t = pickTileFromMouse(m.x, m.y, ox, oy, tW, tH, map.width - footprint.w + 1, map.height - footprint.h + 1);
         hover = t;
         render();
     });
-    canvas.addEventListener('mouseleave', () => { hover = null; render(); });
+    canvas.addEventListener('pointerleave', () => { hover = null; render(); });
     canvas.addEventListener('click', (e) => {
         if (!hover) return;
         if (!canPlace(hover.x, hover.y)) return;
@@ -671,7 +659,7 @@ function getMouseLocal(canvas, e) {
         last = now;
         for (const w of workers) tickWorker(w, dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -702,7 +690,7 @@ function getMouseLocal(canvas, e) {
         for (let i = 0; i < workers.length; i++) Object.assign(workers[i], makeWorker(2 + i, 6));
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -757,7 +745,7 @@ function getMouseLocal(canvas, e) {
         tickBuilding(dt);
         for (const u of units) tickUnit(u, dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -818,7 +806,7 @@ function getMouseLocal(canvas, e) {
         e.target.textContent = settingRally ? 'Now click a tile…' : 'Set rally (click on grid)';
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -884,7 +872,7 @@ function getMouseLocal(canvas, e) {
         last = now;
         if (running) tickPair(dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -941,7 +929,7 @@ function getMouseLocal(canvas, e) {
         info.textContent = 'Roles swapped. Press Start.';
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -1140,7 +1128,7 @@ function getMouseLocal(canvas, e) {
             // Just leave them; they're invisible-ish.
         }
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -1198,7 +1186,7 @@ function getMouseLocal(canvas, e) {
         ctx.fillText(`Selected: ${selected.size}    ${running ? '▶ Running' : '⏸ Paused'}`, 16, 48);
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         if (e.button !== 0) return;
         const m = getMouseLocal(canvas, e);
         const hit = unitAt(m.x, m.y);
@@ -1221,12 +1209,12 @@ function getMouseLocal(canvas, e) {
         }
         drag = { sx: m.x, sy: m.y, ex: m.x, ey: m.y };
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!drag) return;
         const m = getMouseLocal(canvas, e);
         drag.ex = m.x; drag.ey = m.y;
     });
-    canvas.addEventListener('mouseup', () => {
+    canvas.addEventListener('pointerup', () => {
         if (!drag) return;
         const x1 = Math.min(drag.sx, drag.ex), x2 = Math.max(drag.sx, drag.ex);
         const y1 = Math.min(drag.sy, drag.ey), y2 = Math.max(drag.sy, drag.ey);
@@ -1266,5 +1254,5 @@ function getMouseLocal(canvas, e) {
         reset(); selected.clear(); running = true;
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

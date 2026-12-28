@@ -82,7 +82,7 @@
                 <strong>look-ahead</strong> biases the view toward the way you face so you see what's coming.
                 <span class="pf-key">←</span> <span class="pf-key">→</span> run, <span class="pf-key">↑</span> jump.
             </p>
-            <div class="diagram"><canvas id="pfCameraCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfCameraCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls">
                 <span class="pf-slider">smoothing
                     <input type="range" id="pfCamSmooth" min="0" max="400" step="10" value="110">
@@ -143,7 +143,7 @@
                 decays linearly so it always settles. Hit the buttons (or land a hard fall) and watch the
                 trauma bar and the shake.
             </p>
-            <div class="diagram"><canvas id="pfShakeCanvas" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfShakeCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
             <div class="controls">
                 <button id="pfShakeSmall">+ small trauma</button>
                 <button id="pfShakeBig">+ big trauma</button>
@@ -194,7 +194,7 @@ updateShake(dt: number, maxOffset = 12, decay = 1.5): void {
                 speed. Far layers barely move (small factor), near layers move almost with the world. Toggle
                 it off and the same art moves all together — flat and painted-on. Run to feel the difference.
             </p>
-            <div class="diagram"><canvas id="pfParallaxCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfParallaxCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfParallaxOn" checked> parallax depth</label>
                 <button id="pfParallaxReset">↻ Reset</button>
@@ -240,7 +240,7 @@ for (const L of LAYERS) {
                 a pose, and a <code>phase</code> advances limbs over time (faster the faster you run). Move and
                 jump and watch the procedural figure react.
             </p>
-            <div class="diagram"><canvas id="pfAnimCanvas" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfAnimCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
             <div class="controls"><button id="pfAnimReset">↻ Reset</button></div>
             <div id="pfAnimHud" class="info-display" style="font-family:monospace;">click, then move &amp; jump…</div>
             <details>
@@ -282,7 +282,7 @@ function drawCharacter(state: PlayerState, phase: number, facing: number) {
                 A handful of fading rectangles sells weight and speed. Kick up dust behind your feet while
                 running; burst a puff on landing, scaled by how hard you hit. Run and jump around.
             </p>
-            <div class="diagram"><canvas id="pfParticlesCanvas" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfParticlesCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="320" tabindex="0"></canvas></div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfParticlesOn" checked> particles</label>
                 <button id="pfParticlesReset">↻ Reset</button>
@@ -335,7 +335,7 @@ draw(ctx: CanvasRenderingContext2D): void {
                 <span class="pf-key">←</span> <span class="pf-key">→</span> run,
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump, hold <span class="pf-key">↓</span> fast-fall.
             </p>
-            <div class="diagram"><canvas id="pfJuiceCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfJuiceCanvas" data-keys="ArrowLeft ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls">
                 <button id="pfJuiceAllOn">All on</button>
                 <button id="pfJuiceAllOff">All off</button>
@@ -374,7 +374,11 @@ draw(ctx: CanvasRenderingContext2D): void {
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

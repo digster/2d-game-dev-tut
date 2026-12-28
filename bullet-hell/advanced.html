@@ -77,7 +77,7 @@
                 hold <span class="bh-key">Z</span> to shoot it down</strong> — the health bar drains as your
                 shots land.
             </p>
-            <div class="diagram"><canvas id="bhBossCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhBossCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
             <div class="controls"><button id="bhBossReset">↻ Restart</button></div>
             <div id="bhBossHud" class="info-display" style="font-family:monospace;">click the playfield · Z to shoot…</div>
 
@@ -136,7 +136,7 @@
                 ring burst, then a spiral, then an aimed fan, then loops — and it's pure data. <strong>Click and
                 dodge</strong> while it plays itself.
             </p>
-            <div class="diagram"><canvas id="bhScriptCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhScriptCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
             <div id="bhScriptHud" class="info-display" style="font-family:monospace;">click the playfield…</div>
 
             <details>
@@ -194,7 +194,7 @@ class BHSpellCard {
                 starts clean (and the player gets a breath). <strong>Shoot the bar down past 50%</strong> to
                 trigger phase two.
             </p>
-            <div class="diagram"><canvas id="bhPhaseCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhPhaseCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
             <div class="controls"><button id="bhPhaseReset">↻ Restart</button></div>
             <div id="bhPhaseHud" class="info-display" style="font-family:monospace;">click the playfield · Z to shoot…</div>
 
@@ -240,7 +240,7 @@ em.step(dt, enemy);</code></pre>
                 bullet that spawns bullets. Add a second emitter <em>orbiting</em> the boss (a turret) and one
                 source produces a layered, composite barrage. <strong>Click and weave.</strong>
             </p>
-            <div class="diagram"><canvas id="bhSubCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhSubCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
             <div id="bhSubHud" class="info-display" style="font-family:monospace;">click the playfield…</div>
 
             <details>
@@ -288,7 +288,7 @@ for (let i = field.bullets.length - 1; i &gt;= 0; i--) {
                 risk/reward dial of the genre: bomb too early and you waste it; too late and you're already dead.
                 <strong>Click, let the spiral fill the screen, then press <span class="bh-key">X</span>.</strong>
             </p>
-            <div class="diagram"><canvas id="bhBombCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhBombCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
             <div class="controls"><button id="bhBombReset">↻ Refill bombs</button></div>
             <div id="bhBombHud" class="info-display" style="font-family:monospace;">click the playfield · X to bomb…</div>
 
@@ -335,7 +335,7 @@ invuln = Math.max(0, invuln - dt);</code></pre>
                 without bombing) for a big bonus. Defeat both phases to win. This is a complete, if compact,
                 bullet-hell boss fight.
             </p>
-            <div class="diagram"><canvas id="bhDuelCanvas" class="bh-canvas" width="420" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhDuelCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow z:Shoot x:Bomb" class="bh-canvas" width="420" height="440"></canvas></div>
             <div class="controls"><button id="bhDuelReset">↻ Rematch</button></div>
             <div id="bhDuelHud" class="info-display" style="font-family:monospace;">click the playfield to begin…</div>
 
@@ -394,7 +394,11 @@ function clearPhase(): void { if (!faulted) { score += 10000; captures++; } }
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters. -->
     <script src="../shared/utils.js"></script>
@@ -405,13 +409,5 @@ function clearPhase(): void { if (!faulted) { score += 10000; captures++; } }
     <script src="engine/emitter.js"></script>
     <script src="engine/boss.js"></script>
     <script src="advanced-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

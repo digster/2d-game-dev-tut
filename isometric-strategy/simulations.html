@@ -650,7 +650,10 @@ function render(): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Shared utils + code-tabs -->
     <script src="../shared/utils.js"></script>
@@ -662,18 +665,6 @@ function render(): void {
          can be copied out of this file into a learner's own project.
          ========================================================================= -->
     <script>
-    // Scroll to top
-    (function () {
-        const btn = document.getElementById('scrollToTop');
-        if (!btn) return;
-        btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => {
-            btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        btn.style.opacity = '0';
-        btn.style.transition = 'opacity 0.3s';
-    })();
-
     // ---------- shared palette ----------
     const SIM_COLORS = {
         bg: '#0d1117',
@@ -822,8 +813,8 @@ function render(): void {
         });
         canvas.addEventListener('click', (e) => {
             if (!pickingGoal) return;
-            const r = canvas.getBoundingClientRect();
-            const t = pickTileFromMouse(e.clientX - r.left, e.clientY - r.top, ox, oy, tW, tH, W, H);
+            const at = canvasPoint(canvas, e);
+            const t = pickTileFromMouse(at.x, at.y, ox, oy, tW, tH, W, H);
             if (t && !blocked[t.y * W + t.x]) {
                 goal = t;
                 reset();
@@ -836,7 +827,7 @@ function render(): void {
             if (!running) return;
             if (!step()) running = false;
             render();
-            if (running) requestAnimationFrame(loop);
+            if (running) nextFrame(canvas, loop);
         }
 
         reset();
@@ -923,8 +914,8 @@ function render(): void {
         }
 
         canvas.addEventListener('click', (e) => {
-            const r = canvas.getBoundingClientRect();
-            const t = pickTileFromMouse(e.clientX - r.left, e.clientY - r.top, ox, oy, tW, tH, W, H);
+            const at = canvasPoint(canvas, e);
+            const t = pickTileFromMouse(at.x, at.y, ox, oy, tW, tH, W, H);
             if (!t) return;
             units.push({ team: placeTeam, x: t.x, y: t.y });
             render();
@@ -1108,7 +1099,7 @@ function render(): void {
             }
 
             render();
-            requestAnimationFrame(frame);
+            nextFrame(canvas, frame);
         }
 
         function render() {
@@ -1142,9 +1133,9 @@ function render(): void {
         }
 
         canvas.addEventListener('click', (e) => {
-            const r = canvas.getBoundingClientRect();
-            const mx = e.clientX - r.left;
-            const my = e.clientY - r.top;
+            const at = canvasPoint(canvas, e);
+            const mx = at.x;
+            const my = at.y;
             if (mx < PANEL_W) {
                 boidGoal = { x: mx, y: my };
             } else {
@@ -1161,7 +1152,7 @@ function render(): void {
             rebuildContinuumFlow();
         });
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     })();
 
     // ============================================================
@@ -1281,9 +1272,9 @@ function render(): void {
             lastT = now;
             step(dt);
             render();
-            requestAnimationFrame(frame);
+            nextFrame(canvas, frame);
         }
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     })();
 
     // ============================================================

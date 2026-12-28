@@ -306,7 +306,7 @@ function fan(field: BHField, em: BHEmitter, n: number, arc: number, center: numb
                 move — notice you can't just sit still anymore.
             </p>
             <div class="diagram">
-                <canvas id="bhAimedCanvas" class="bh-canvas" width="420" height="440"></canvas>
+                <canvas id="bhAimedCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="420" height="440"></canvas>
             </div>
             <div class="controls">
                 <span class="bh-slider">bullets
@@ -423,7 +423,7 @@ fire: (e: BHEmitter, f: BHField): void =&gt; {
                 into whips and arcs. <strong>Click and dodge.</strong>
             </p>
             <div class="diagram">
-                <canvas id="bhCurveCanvas" class="bh-canvas" width="420" height="440"></canvas>
+                <canvas id="bhCurveCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="420" height="440"></canvas>
             </div>
             <div class="controls">
                 <span class="bh-slider">turn
@@ -483,7 +483,7 @@ field.spawn(em.pos.x, em.pos.y, v.x, v.y, {
                 tier turns into a boss's <em>spell card</em>.
             </p>
             <div class="diagram">
-                <canvas id="bhStageCanvas" class="bh-canvas" width="420" height="440"></canvas>
+                <canvas id="bhStageCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="420" height="440"></canvas>
             </div>
             <div class="controls">
                 <button id="bhStageReset">↻ Restart</button>
@@ -548,7 +548,11 @@ if (phaseTime &gt;= PHASES[i].dur) { phaseTime = 0; i = (i + 1) % PHASES.length;
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters. -->
     <script src="../shared/utils.js"></script>
@@ -558,13 +562,5 @@ if (phaseTime &gt;= PHASES[i].dur) { phaseTime = 0; i = (i + 1) % PHASES.length;
     <script src="engine/field.js"></script>
     <script src="engine/emitter.js"></script>
     <script src="intermediate-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

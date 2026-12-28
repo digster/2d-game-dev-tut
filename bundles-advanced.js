@@ -275,13 +275,83 @@ function lineIntersection(p1, p2, p3, p4) {
     }
 
     return null;
+}`,
+
+    canvasPoint: `/**
+ * Where a mouse, pen or touch event happened, in the canvas's own drawing coordinates.
+ *
+ * \`event.clientX - rect.left\` alone is not enough: CSS can show an 800px-wide canvas at 300px
+ * on a phone, and the canvas has a border. This removes the border, then scales the shown size
+ * back up to the drawing size.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @param {{clientX: number, clientY: number}} event - Any mouse or pointer event
+ * @returns {Vector2D}
+ */
+function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}`,
+
+    frameSchedulers: `const frameSchedulers = new WeakMap();`,
+
+    nextFrame: `/**
+ * requestAnimationFrame for demos, with two extras:
+ *
+ *  1. It sleeps while the canvas is off-screen. A lesson page holds many demos, and running all
+ *     of them at once wastes battery and slows down the one being used.
+ *  2. An optional frame rate limit. A demo that moves "a bit every frame" runs 2.4x too fast on
+ *     a 144 Hz screen; \`nextFrame(canvas, animate, 60)\` keeps it at the speed it was made for.
+ *     Demos that multiply by delta time do not need the limit.
+ *
+ * Use it exactly like requestAnimationFrame, at the end of the animation function.
+ *
+ * @param {HTMLCanvasElement} canvas - The canvas the demo draws on
+ * @param {(now: number) => void} callback - The animation function
+ * @param {number} [fps] - Highest frame rate to run at (default: every screen refresh)
+ */
+function nextFrame(canvas, callback, fps = Infinity) {
+    let scheduler = frameSchedulers.get(canvas);
+    if (!scheduler) {
+        scheduler = { visible: true, queue: new Map(), due: new WeakMap(), raf: 0 };
+        frameSchedulers.set(canvas, scheduler);
+        const wake = () => {
+            if (scheduler.visible && scheduler.queue.size && !scheduler.raf) scheduler.raf = requestAnimationFrame(run);
+        };
+        const run = (now) => {
+            scheduler.raf = 0;
+            if (!scheduler.visible) return;             // callbacks stay queued until we scroll back
+            const batch = [...scheduler.queue];
+            scheduler.queue.clear();
+            for (const [callback, fps] of batch) {
+                const due = scheduler.due.get(callback) ?? now;
+                if (now < due - 2) {                    // too early (2ms of slack for uneven frames)
+                    scheduler.queue.set(callback, fps);
+                    continue;
+                }
+                scheduler.due.set(callback, Math.max(due + 1000 / fps, now));
+                callback(now);
+            }
+            wake();
+        };
+        scheduler.wake = wake;
+        new IntersectionObserver((entries) => {
+            scheduler.visible = entries.at(-1).isIntersecting;
+            wake();
+        }, { rootMargin: '100px' }).observe(canvas);
+    }
+    scheduler.queue.set(callback, fps);
+    scheduler.wake();
 }`
 };
 
 const DEMO_HTML = {
     steering: {
         title: "Steering Behaviors Demo",
-        deps: ["Vector2D","clearCanvas","map","randomFloat"],
+        deps: ["Vector2D","clearCanvas","map","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="steeringDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSeek" class="active">Seek</button>
@@ -297,7 +367,7 @@ const DEMO_HTML = {
     },
     quaternion: {
         title: "Quaternion Rotation Demo",
-        deps: [],
+        deps: ["frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="quaternionDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnRotateX">Rotate X-axis</button>
@@ -309,8 +379,8 @@ const DEMO_HTML = {
     },
     bezier: {
         title: "Bézier Curves Demo",
-        deps: ["Vector2D","drawGrid","clearCanvas"],
-        canvasTag: `<canvas id="bezierDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","drawGrid","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="bezierDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnQuadratic">Quadratic (3 points)</button>
     <button id="btnCubic">Cubic (4 points)</button>
@@ -320,8 +390,8 @@ const DEMO_HTML = {
     },
     astar: {
         title: "A* Pathfinding Demo",
-        deps: ["clearCanvas"],
-        canvasTag: `<canvas id="astarDemo" width="800" height="500"></canvas>`,
+        deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="astarDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSetStart">Set Start</button>
     <button id="btnSetGoal">Set Goal</button>
@@ -333,8 +403,8 @@ const DEMO_HTML = {
     },
     flowField: {
         title: "Flow Field Demo",
-        deps: ["Vector2D","clearCanvas"],
-        canvasTag: `<canvas id="flowFieldDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="flowFieldDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSetGoalFlow">Set Goal</button>
     <button id="btnDrawObstacles">Draw Obstacles</button>
@@ -346,8 +416,8 @@ const DEMO_HTML = {
     },
     state: {
         title: "State Machine Demo",
-        deps: ["Vector2D","clearCanvas","clamp","randomFloat"],
-        canvasTag: `<canvas id="stateDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","clamp","randomFloat","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="stateDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddEnemy">Add Enemy</button>
     <button id="btnResetStates">Reset</button>
@@ -356,8 +426,8 @@ const DEMO_HTML = {
     },
     behaviorTree: {
         title: "Behavior Tree Demo",
-        deps: ["Vector2D","clearCanvas"],
-        canvasTag: `<canvas id="behaviorTreeDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="behaviorTreeDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSpawnEnemy">Spawn Enemy</button>
     <button id="btnToggleTree">Show Tree</button>
@@ -368,7 +438,7 @@ const DEMO_HTML = {
     },
     ik: {
         title: "Inverse Kinematics Demo",
-        deps: ["Vector2D","clamp","randomFloat"],
+        deps: ["Vector2D","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="ikDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddArm">Add Arm</button>
@@ -379,7 +449,7 @@ const DEMO_HTML = {
     },
     shadow: {
         title: "Raycasting Shadows Demo",
-        deps: ["Vector2D","randomFloat","lineIntersection"],
+        deps: ["Vector2D","randomFloat","lineIntersection","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="shadowDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddObstacle">Add Obstacle</button>
@@ -390,7 +460,7 @@ const DEMO_HTML = {
     },
     spatialHash: {
         title: "Spatial Hash Demo",
-        deps: ["Vector2D","clearCanvas"],
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="spatialHashDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAdd100">Add 100 Objects</button>
@@ -687,11 +757,11 @@ obstacles.push(new Obstacle(300, 150, 35));
 obstacles.push(new Obstacle(500, 350, 40));
 obstacles.push(new Obstacle(650, 200, 30));
 
-steeringCanvas.addEventListener('mousemove', (e) => {
-    const rect = steeringCanvas.getBoundingClientRect();
+steeringCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(steeringCanvas, e);
     lastMousePos = mousePos.copy();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+    mousePos.x = at.x;
+    mousePos.y = at.y;
     mouseVel = mousePos.subtract(lastMousePos);
 });
 
@@ -797,7 +867,7 @@ function animateSteering() {
 
     info.textContent = \`Mode: \${currentMode.toUpperCase()} - \${modeDescriptions[currentMode]} | Agents: \${agents.length}\`;
 
-    requestAnimationFrame(animateSteering);
+    nextFrame(steeringCanvas, animateSteering, 60);
 }
 
 animateSteering();`,
@@ -914,7 +984,7 @@ function animateQuaternion() {
 
     info.textContent = \`Rotation: X=\${(rotationX % (Math.PI * 2)).toFixed(2)}, Y=\${(rotationY % (Math.PI * 2)).toFixed(2)}, Z=\${(rotationZ % (Math.PI * 2)).toFixed(2)}\`;
 
-    requestAnimationFrame(animateQuaternion);
+    nextFrame(quaternionCanvas, animateQuaternion, 60);
 }
 
 animateQuaternion();`,
@@ -1018,9 +1088,8 @@ function drawBezier() {
     }
 }
 
-bezierCanvas.addEventListener('mousedown', (e) => {
-    const rect = bezierCanvas.getBoundingClientRect();
-    const mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+bezierCanvas.addEventListener('pointerdown', (e) => {
+    const mousePos = canvasPoint(bezierCanvas, e);
 
     for (let i = 0; i < (curveType === 'quadratic' ? 3 : 4); i++) {
         if (points[i].distance(mousePos) < 15) {
@@ -1030,15 +1099,15 @@ bezierCanvas.addEventListener('mousedown', (e) => {
     }
 });
 
-bezierCanvas.addEventListener('mousemove', (e) => {
+bezierCanvas.addEventListener('pointermove', (e) => {
     if (draggingPoint !== null) {
-        const rect = bezierCanvas.getBoundingClientRect();
-        points[draggingPoint].x = e.clientX - rect.left;
-        points[draggingPoint].y = e.clientY - rect.top;
+        const at = canvasPoint(bezierCanvas, e);
+        points[draggingPoint].x = at.x;
+        points[draggingPoint].y = at.y;
     }
 });
 
-bezierCanvas.addEventListener('mouseup', () => {
+bezierCanvas.addEventListener('pointerup', () => {
     draggingPoint = null;
 });
 
@@ -1059,7 +1128,7 @@ document.getElementById('btnAnimate').addEventListener('click', () => {
 
 function animateBezier() {
     drawBezier();
-    requestAnimationFrame(animateBezier);
+    nextFrame(bezierCanvas, animateBezier, 60);
 }
 
 animateBezier();`,
@@ -1205,9 +1274,9 @@ function drawGrid() {
 }
 
 astarCanvas.addEventListener('click', (e) => {
-    const rect = astarCanvas.getBoundingClientRect();
-    const x = Math.floor((e.clientX - rect.left) / gridSize);
-    const y = Math.floor((e.clientY - rect.top) / gridSize);
+    const at = canvasPoint(astarCanvas, e);
+    const x = Math.floor(at.x / gridSize);
+    const y = Math.floor(at.y / gridSize);
 
     if (x >= 0 && x < cols && y >= 0 && y < rows) {
         if (currentMode === 'start') {
@@ -1221,12 +1290,12 @@ astarCanvas.addEventListener('click', (e) => {
 });
 
 let isDrawingWalls = false;
-astarCanvas.addEventListener('mousedown', (e) => {
+astarCanvas.addEventListener('pointerdown', (e) => {
     if (currentMode === 'walls') {
         isDrawingWalls = true;
-        const rect = astarCanvas.getBoundingClientRect();
-        const x = Math.floor((e.clientX - rect.left) / gridSize);
-        const y = Math.floor((e.clientY - rect.top) / gridSize);
+        const at = canvasPoint(astarCanvas, e);
+        const x = Math.floor(at.x / gridSize);
+        const y = Math.floor(at.y / gridSize);
 
         if (x >= 0 && x < cols && y >= 0 && y < rows) {
             const node = grid[x][y];
@@ -1237,11 +1306,11 @@ astarCanvas.addEventListener('mousedown', (e) => {
     }
 });
 
-astarCanvas.addEventListener('mousemove', (e) => {
+astarCanvas.addEventListener('pointermove', (e) => {
     if (isDrawingWalls && currentMode === 'walls') {
-        const rect = astarCanvas.getBoundingClientRect();
-        const x = Math.floor((e.clientX - rect.left) / gridSize);
-        const y = Math.floor((e.clientY - rect.top) / gridSize);
+        const at = canvasPoint(astarCanvas, e);
+        const x = Math.floor(at.x / gridSize);
+        const y = Math.floor(at.y / gridSize);
 
         if (x >= 0 && x < cols && y >= 0 && y < rows) {
             const node = grid[x][y];
@@ -1252,7 +1321,7 @@ astarCanvas.addEventListener('mousemove', (e) => {
     }
 });
 
-astarCanvas.addEventListener('mouseup', () => {
+astarCanvas.addEventListener('pointerup', () => {
     isDrawingWalls = false;
 });
 
@@ -1272,7 +1341,7 @@ document.getElementById('btnClearGrid').addEventListener('click', () => {
 function animateAstar() {
     drawGrid();
     info.textContent = \`Mode: \${currentMode.toUpperCase()} | Path length: \${path.length}\`;
-    requestAnimationFrame(animateAstar);
+    nextFrame(astarCanvas, animateAstar, 60);
 }
 
 animateAstar();`,
@@ -1407,9 +1476,9 @@ class Unit {
 }
 
 flowFieldCanvas.addEventListener('click', (e) => {
-    const rect = flowFieldCanvas.getBoundingClientRect();
-    const x = Math.floor((e.clientX - rect.left) / cellSize);
-    const y = Math.floor((e.clientY - rect.top) / cellSize);
+    const at = canvasPoint(flowFieldCanvas, e);
+    const x = Math.floor(at.x / cellSize);
+    const y = Math.floor(at.y / cellSize);
 
     if (mode === 'goal') {
         goalX = x;
@@ -1421,11 +1490,11 @@ flowFieldCanvas.addEventListener('click', (e) => {
     }
 });
 
-flowFieldCanvas.addEventListener('mousemove', (e) => {
+flowFieldCanvas.addEventListener('pointermove', (e) => {
     if (e.buttons === 1 && mode === 'obstacle') {
-        const rect = flowFieldCanvas.getBoundingClientRect();
-        const x = Math.floor((e.clientX - rect.left) / cellSize);
-        const y = Math.floor((e.clientY - rect.top) / cellSize);
+        const at = canvasPoint(flowFieldCanvas, e);
+        const x = Math.floor(at.x / cellSize);
+        const y = Math.floor(at.y / cellSize);
         if (x >= 0 && x < cols && y >= 0 && y < rows) {
             costField[y][x] = 255;
             generateFlowField();
@@ -1516,7 +1585,7 @@ function animateFlowField() {
 
     info.textContent = \`Mode: \${mode} | Units: \${units.length} | Arrows: \${showArrows ? 'ON' : 'OFF'}\`;
 
-    requestAnimationFrame(animateFlowField);
+    nextFrame(flowFieldCanvas, animateFlowField, 60);
 }
 
 animateFlowField();`,
@@ -1711,7 +1780,7 @@ function animateStates() {
 
     info.textContent = \`Enemies: \${enemies.length} | \${Object.entries(stateCount).map(([state, count]) => \`\${state}: \${count}\`).join(' | ')}\`;
 
-    requestAnimationFrame(animateStates);
+    nextFrame(stateCanvas, animateStates, 60);
 }
 
 animateStates();`,
@@ -2118,7 +2187,7 @@ function animateBehaviorTree() {
     }
     info.textContent = statusText;
 
-    requestAnimationFrame(animateBehaviorTree);
+    nextFrame(behaviorTreeCanvas, animateBehaviorTree, 60);
 }
 
 animateBehaviorTree();`,
@@ -2198,10 +2267,10 @@ class TwoJointIK {
 // Add initial arm
 arms.push(new TwoJointIK(ikCanvas.width / 2, ikCanvas.height - 50, 100, 80));
 
-ikCanvas.addEventListener('mousemove', (e) => {
-    const rect = ikCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+ikCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(ikCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 document.getElementById('btnAddArm').addEventListener('click', () => {
@@ -2233,7 +2302,7 @@ function animateIK() {
 
     info.textContent = \`Arms: \${arms.length} | Target: (\${Math.floor(mousePos.x)}, \${Math.floor(mousePos.y)})\`;
 
-    requestAnimationFrame(animateIK);
+    nextFrame(ikCanvas, animateIK, 60);
 }
 
 animateIK();`,
@@ -2350,10 +2419,10 @@ function getVisibleArea(source) {
     return intersections.map(i => i.point);
 }
 
-shadowCanvas.addEventListener('mousemove', (e) => {
-    const rect = shadowCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+shadowCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(shadowCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 const btnAddObstacle = document.getElementById('btnAddObstacle');
@@ -2463,7 +2532,7 @@ function animateShadow() {
 
     info.textContent = \`Obstacles: \${walls.length - borderWallCount} | Rays cast: \${visibleArea.length} | Rays: \${showRays ? 'Visible' : 'Hidden'}\`;
 
-    requestAnimationFrame(animateShadow);
+    nextFrame(shadowCanvas, animateShadow, 60);
 }
 
 animateShadow();`,
@@ -2574,10 +2643,10 @@ class HashObject {
 
 const spatialHash = new SpatialHash(cellSize);
 
-spatialHashCanvas.addEventListener('mousemove', (e) => {
-    const rect = spatialHashCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+spatialHashCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(spatialHashCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 // Button handlers
@@ -2662,7 +2731,7 @@ function animateSpatialHash() {
 
     info.textContent = \`Objects: \${objects.length} | Nearby: \${nearby.length} | Efficiency: \${efficiency}x faster | Grid: \${showGrid ? 'ON' : 'OFF'}\`;
 
-    requestAnimationFrame(animateSpatialHash);
+    nextFrame(spatialHashCanvas, animateSpatialHash, 60);
 }
 
 animateSpatialHash();`

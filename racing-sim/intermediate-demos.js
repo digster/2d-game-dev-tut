@@ -27,17 +27,6 @@
 // codebase uniform across tiers.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette — extended slightly from the Beginner tier with surface tints used
 // by the drift-pad demo. Otherwise identical so the visual identity holds.
@@ -221,7 +210,7 @@ function attachKeyInputs(canvas) {
     };
     window.addEventListener('keydown', (e) => onKey(e, true));
     window.addEventListener('keyup',   (e) => onKey(e, false));
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
     return () => {
         let throttle = 0;
         if (state.up   && !state.down) throttle = +1;
@@ -233,7 +222,7 @@ function attachKeyInputs(canvas) {
     };
 }
 
-function startFrameLoop(stepFn) {
+function startFrameLoop(canvas, stepFn) {
     let last = performance.now();
     let running = true;
     function frame(now) {
@@ -242,9 +231,9 @@ function startFrameLoop(stepFn) {
         const dt = Math.min(rawDt, MAX_DT);
         last = now;
         stepFn(dt);
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);     // sleeps while the canvas is off-screen
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
     return { stop: () => { running = false; } };
 }
 
@@ -336,7 +325,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, headSize = 9) {
         ctx.fillText(`elapsed: ${elapsed.toFixed(2)} s`, canvas.width - 140, 22);
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 
     document.getElementById('btnCoastStart')?.addEventListener('click', () => {
         // Restart if everyone has stopped, else just resume.
@@ -383,22 +372,22 @@ function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, headSize = 9) {
     }
     syncHeadingLabel();
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left;
-        const my = e.clientY - r.top;
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        const mx = at.x;
+        const my = at.y;
         // Begin drag if the click is within 18px of the current tip.
         if (Math.hypot(mx - tipX, my - tipY) < 24) dragging = true;
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
-        const r = canvas.getBoundingClientRect();
-        tipX = clamp(e.clientX - r.left,  20, canvas.width - 20);
-        tipY = clamp(e.clientY - r.top,   20, canvas.height - 20);
+        const at = canvasPoint(canvas, e);
+        tipX = clamp(at.x,  20, canvas.width - 20);
+        tipY = clamp(at.y,   20, canvas.height - 20);
         render();
     });
-    canvas.addEventListener('mouseup',   () => { dragging = false; });
-    canvas.addEventListener('mouseleave',() => { dragging = false; });
+    canvas.addEventListener('pointerup',   () => { dragging = false; });
+    canvas.addEventListener('pointerleave',() => { dragging = false; });
 
     slider.addEventListener('input', () => { syncHeadingLabel(); render(); });
 
@@ -740,7 +729,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, headSize = 9) {
         ctx.fillText('Understeer (high grip, steering input damped — plows wide)', 36, 42);
     }
 
-    startFrameLoop((dt) => { step(dt); render(); });
+    startFrameLoop(canvas, (dt) => { step(dt); render(); });
 
     document.getElementById('btnOversteerReset')?.addEventListener('click', reset);
     document.getElementById('btnOversteerPause')?.addEventListener('click', () => {
@@ -863,7 +852,7 @@ function drawArrow(ctx, x1, y1, x2, y2, color, width = 2.5, headSize = 9) {
         ctx.fillText('WASD / arrows to drive. Pick a surface. Marks only stamp while sliding.', 28, canvas.height - 28);
     }
 
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         const { throttle, steer } = readInput();
         integrateWithGrip(car, throttle, steer, dt, currentSurface);
         clampToBounds();

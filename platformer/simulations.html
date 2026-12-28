@@ -269,7 +269,7 @@ markDirtyTile(col, row) { this.dirty.add(key(col/ct | 0, row/ct | 0)); }</code><
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump (into walls to wall-jump),
                 <span class="pf-key">X</span> dash, <span class="pf-key">↓</span>+jump to drop through.
             </p>
-            <div class="diagram"><canvas id="pfSummitCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="pfSummitCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Jump x:Dash" class="pf-canvas" width="640" height="384" tabindex="0"></canvas></div>
             <div class="controls"><button id="pfSummitReset">↻ Reset</button></div>
             <div id="pfSummitHud" class="info-display" style="font-family:monospace;">click, then climb to the flag…</div>
         </div>
@@ -298,7 +298,11 @@ markDirtyTile(col, row) { this.dirty.add(key(col/ct | 0, row/ct | 0)); }</code><
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

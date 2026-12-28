@@ -471,7 +471,7 @@ for (const it of ordered) {
                 regardless — proof that picking works through the camera transform.
             </p>
             <div class="diagram">
-                <canvas id="cameraDemo" width="800" height="440" tabindex="0"></canvas>
+                <canvas id="cameraDemo" data-drag width="800" height="440" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCamReset">Reset camera</button>
@@ -643,7 +643,7 @@ function facingFromVelocity(vx: number, vy: number): Direction | null {
             <h3>Visualize the 8 directions</h3>
             <p>Drag the arrow head around. The label shows which of the 8 directions you'd pick.</p>
             <div class="diagram">
-                <canvas id="eightDirDemo" width="800" height="400"></canvas>
+                <canvas id="eightDirDemo" data-drag width="800" height="400"></canvas>
             </div>
             <div id="eightDirDemoInfo" class="info-display">Drag the arrow head to see which direction wins.</div>
         </div>
@@ -1028,7 +1028,7 @@ function render() {
 }
 
 // Mouse-up that didn't drag &gt; 2 px counts as a click → set the unit's target tile.
-canvas.addEventListener('mouseup', (e) =&gt; {
+canvas.addEventListener('pointerup', (e) =&gt; {
     if (drag &amp;&amp; !drag.moved) {
         const m = getMouseLocal(e);
         const t = pickTileFromMouse(m.x, m.y, camera.originX, camera.originY, effW(), effH(), map.width, map.height);
@@ -1060,7 +1060,7 @@ function step(dt: number): void {
             </details>
 
             <div class="diagram">
-                <canvas id="miniProject" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="miniProject" data-drag width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnMiniReset">Reset</button>
@@ -1091,7 +1091,10 @@ function step(dt: number): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities; subdirectory paths -->
     <script src="../shared/utils.js"></script>

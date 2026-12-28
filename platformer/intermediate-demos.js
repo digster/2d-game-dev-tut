@@ -30,16 +30,6 @@
 // engine/player.js — the actors.js/vision.js pattern.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---- PlayerBody + RAW_CFG/JUICED_CFG + PF_STATE_COLOR + pfDrawBody now live in
 // engine/player.js (promoted there once the Advanced tier became their 2nd
 // consumer — the actors.js/vision.js "≥2 tier files ⇒ engine/" rule). This page
@@ -110,7 +100,7 @@ function pfTimerBar(ctx, x, y, frac, color, label) {
             ? `coyote ON (${sl.value} ms) — run off the edge, then jump a touch late: it still works`
             : `coyote OFF — leave the edge and the jump is gone. Turn it on and feel the difference`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -159,7 +149,7 @@ function pfTimerBar(ctx, x, y, frac, color, label) {
             ? `buffer ON (${sl.value} ms) — tap jump just BEFORE you land; it fires on touchdown`
             : `buffer OFF — an early press is wasted. Turn it on and mash jump before landing`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -212,7 +202,7 @@ function pfTimerBar(ctx, x, y, frac, color, label) {
             ? `variable ON — TAP ↑/Space for a short hop, HOLD for the full jump · peak this jump: ${peak.toFixed(0)} px`
             : `variable OFF — every jump is full height no matter how briefly you tap · peak: ${peak.toFixed(0)} px`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -270,7 +260,7 @@ function pfTimerBar(ctx, x, y, frac, color, label) {
         if (apexVal) apexVal.textContent = apexEl.value;
         hud.textContent = `${inApex ? 'APEX HANG ✦ ' : ''}vy ${body.vy.toFixed(0)} · jump ↑/Space, hold ↓ to fast-fall · rise/fall gravity asymmetry shapes the arc`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -317,7 +307,7 @@ function pfTimerBar(ctx, x, y, frac, color, label) {
             ? `corner correction ON — aim the gap roughly and jump; a clipped corner nudges you through${flash > 0 ? ` (nudged ${lastNudge > 0 ? '→' : '←'} ${Math.abs(lastNudge)}px)` : ''}`
             : `corner correction OFF — clip the ledge by a pixel and you bonk straight back down`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -386,5 +376,5 @@ function pfTimerBar(ctx, x, y, frac, color, label) {
         const on = Object.keys(els).filter((k) => els[k].checked);
         hud.textContent = `state: ${body.state} · assists: ${on.length ? on.join(', ') : 'none (raw)'} · ←/→ run, ↑/Space jump, hold ↓ fast-fall`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();

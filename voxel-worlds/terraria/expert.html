@@ -422,7 +422,7 @@ function stepWater(world) {
                 side past it and the water spills into the other. <strong>Step</strong> advances one tick.
             </p>
             <div class="diagram">
-                <canvas id="voxWater" width="720" height="396"></canvas>
+                <canvas id="voxWater" data-drag width="720" height="396"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWaterStep">Step once</button>
@@ -667,7 +667,7 @@ class ChunkedWorld {
                 already cached.
             </p>
             <div class="diagram">
-                <canvas id="voxChunks" width="760" height="420" tabindex="0"></canvas>
+                <canvas id="voxChunks" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="760" height="420" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label><input type="checkbox" id="voxChunksGrid" checked> Show chunk grid</label>
@@ -724,7 +724,11 @@ class ChunkedWorld {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
+    <script src="../../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

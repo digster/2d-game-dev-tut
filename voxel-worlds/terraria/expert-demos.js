@@ -7,17 +7,6 @@
 // matching the project convention that each <tier>-demos.js stands alone.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + materials. Extends the earlier tiers with torch (9) and snow (10).
 // ---------------------------------------------------------------------------
@@ -512,12 +501,12 @@ class ChunkedWorld {
 
     function loop() {
         if (running) { stepWater(world); ticks++; render(); }
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     function pour(e) {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left, e.clientY - r.top, TILE);
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x, at.y, TILE);
         for (let dy = 0; dy < 2; dy++)
             for (let dx = 0; dx < 2; dx++)
                 if (world.get(t.x + dx, t.y + dy) === 0) world.set(t.x + dx, t.y + dy, 7);
@@ -530,9 +519,9 @@ class ChunkedWorld {
         render();
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; pour(e); });
-    canvas.addEventListener('mousemove', (e) => { if (drawing) pour(e); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; pour(e); });
+    canvas.addEventListener('pointermove', (e) => { if (drawing) pour(e); });
+    window.addEventListener('pointerup', () => { drawing = false; });
     document.getElementById('btnWaterStep').addEventListener('click', () => {
         if (!running) { stepWater(world); ticks++; render(); }
     });
@@ -544,7 +533,7 @@ class ChunkedWorld {
     document.getElementById('btnWaterReset').addEventListener('click', reset);
 
     reset();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -620,9 +609,9 @@ class ChunkedWorld {
             `click a torch to remove it. Skylight floods from the top; light attenuates per tile.`;
     }
 
-    canvas.addEventListener('mousedown', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left, e.clientY - r.top, TILE);
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x, at.y, TILE);
         const id = world.get(t.x, t.y);
         if (id === 9) world.set(t.x, t.y, 0);          // remove torch
         else if (id === 0) world.set(t.x, t.y, 9);     // place torch in air
@@ -710,7 +699,7 @@ class ChunkedWorld {
         camera.x = Math.max(0, camera.x);
         camera.y = Math.max(0, Math.min(WORLD_H * TILE - canvas.height, camera.y));
         if (moved) render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     canvas.addEventListener('focus', () => { focused = true; render(); });
@@ -727,5 +716,5 @@ class ChunkedWorld {
     cbGrid.addEventListener('change', render);
 
     render();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();

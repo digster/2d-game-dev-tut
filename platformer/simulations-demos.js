@@ -27,15 +27,6 @@
 // genuinely shared infrastructure (Camera) was promoted to engine/.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---- per-tier UI helpers ----------------------------------------------------
 function pfFocusHint(ctx, w, h, focused) {
     if (focused) return;
@@ -304,7 +295,7 @@ function pfPerfMeter() {
         const ms = meter.sample(performance.now() - t0);
         hud.textContent = `culling ${cullEl.checked ? 'ON' : 'OFF'} · tiles considered ≈ ${cullEl.checked ? (Math.ceil(W / TS) + 1) * rows : cols * rows} / ${cols * rows} · solid in map ${total} · draw ${ms.toFixed(2)} ms/frame`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -347,7 +338,7 @@ function pfPerfMeter() {
             ? `POOLED · objects allocated: ${pool.allocs} (flat — preallocated once) · no per-frame garbage`
             : `NAIVE · objects allocated: ${naiveAllocs} and counting · every spawn + filter feeds the GC`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -398,7 +389,7 @@ function pfPerfMeter() {
         const naivePairs = balls.length * (balls.length - 1) / 2;
         hud.textContent = `${gridEl.checked ? 'GRID' : 'NAIVE'} · ${balls.length} balls · pair checks this frame: ${lastChecks} (naive would be ${naivePairs})`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -444,7 +435,7 @@ function pfPerfMeter() {
             ? `CACHED · chunks re-rendered THIS frame: ${cache.lastRenders} (0 once warm) · click a tile → only its chunk re-renders · total chunk renders: ${totalRenders}`
             : `NAIVE · every one of ${cols * rows} tiles redrawn every frame · click to toggle tiles`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -546,5 +537,5 @@ function pfPerfMeter() {
         hud.textContent = won ? `Summit reached in ${time.toFixed(2)}s 🏔️ — that is the whole track in one level`
             : `←/→ run · ↑/Space jump (into walls = wall-jump) · X dash · ↓+jump drop · climb to the flag`;
     }
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();

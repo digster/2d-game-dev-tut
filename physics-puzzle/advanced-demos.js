@@ -26,16 +26,6 @@
 // different (superseded) collision family and stays inline in beginner-demos.js.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // DEMO 1 — rotationDemo
 // A body has TWO integrators now: position (from velocity) and angle (from
@@ -78,7 +68,7 @@
         }
         hud.textContent = `angle = ${(box.angle * 180 / Math.PI % 360).toFixed(0)}° · spin = ${(box.angularVel).toFixed(2)} rad/s · drag from a CORNER to spin it, the CENTRE to slide it`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -124,7 +114,7 @@
             hud.textContent = `separated — drag the cyan box into the pentagon`;
         }
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -171,7 +161,7 @@
         const moving = bodies.filter(b => !b.isStatic && (Math.abs(b.angularVel) > 0.1 || b.vel.length() > 8)).length;
         hud.textContent = `${bodies.filter(b => !b.isStatic).length} box(es) · ${moving} still moving · click to drop · restitution ${(+eEl.value).toFixed(2)}`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -228,7 +218,7 @@
         }
         hud.textContent = `friction = ${(+fEl.value).toFixed(2)} · drag from the left to fling a ball at the stack`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -289,7 +279,7 @@
         const broken = joints.filter(j => j.broken).length;
         hud.textContent = `break force = ${(+bEl.value) >= 9000 ? '∞' : (+bEl.value)} · ${broken} joint(s) snapped · drag the chain to swing or yank it`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -373,5 +363,5 @@
         if (won) hud.innerHTML = `<span style="color:${PZ.good}">🏆 Launched into the goal!</span> Click "Reset" to play again.`;
         else hud.textContent = `drag the red weight up onto the LEFT end of the see-saw to fling the ball UP into the goal`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();

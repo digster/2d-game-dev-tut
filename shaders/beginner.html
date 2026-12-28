@@ -965,7 +965,10 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info });</code></pre
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Shared utilities (Vector2D etc.). Loaded for consistency with other pages. -->
     <script src="../shared/utils.js"></script>
@@ -985,18 +988,5 @@ const toy = makeShaderToy(canvas, buildFrag(state), { info: info });</code></pre
     <!-- Shared export-demo injector: finds <details data-demo-id> and attaches
          a 📋 Export button that copies a runnable standalone HTML. -->
     <script src="../shared/export-demo.js"></script>
-
-    <script>
-        // Scroll-to-top behavior. Mirrors every other page in the project.
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

@@ -279,7 +279,7 @@ function recombine(vForward: number, vLateral: number, basis: Basis): V {
                 with the heading slider and watch the projections re-balance.
             </p>
             <div class="diagram">
-                <canvas id="velocityDecomposeCanvas" width="800" height="360"></canvas>
+                <canvas id="velocityDecomposeCanvas" data-drag width="800" height="360"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -521,7 +521,7 @@ const SURFACES: Record&lt;string, Surface&gt; = {
 
             <h3>The pad</h3>
             <div class="diagram">
-                <canvas id="driftPadCanvas" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="driftPadCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <div class="surface-pick">
@@ -569,7 +569,11 @@ const SURFACES: Record&lt;string, Surface&gt; = {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this subdirectory. -->
     <script src="../shared/utils.js"></script>

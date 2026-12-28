@@ -376,7 +376,7 @@ function decision(world: TileWorld, x: number, y: number): WaterMove {
             <h3>Watch the decisions</h3>
             <p><strong>Click</strong> to pour water; the arrows show pending moves. <strong>Step</strong> executes one tick.</p>
             <div class="diagram">
-                <canvas id="voxSimFlow" width="715" height="390"></canvas>
+                <canvas id="voxSimFlow" data-drag width="715" height="390"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSimFlowStep">Step once</button>
@@ -479,7 +479,10 @@ function decision(world: TileWorld, x: number, y: number): WaterMove {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

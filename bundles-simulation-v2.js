@@ -3,14 +3,274 @@
 // Data for the "📋 Export" buttons on simulation-v2.html (see shared/export-demo.js).
 
 const DEPENDENCY_BUNDLES = {
+    Vector2D: `/**
+ * 2D Vector Class
+ * Used for positions, velocities, directions, and forces
+ */
+class Vector2D {
+    constructor(x = 0, y = 0) {
+        this.x = x;
+        this.y = y;
+    }
 
+    // Addition - modifies this vector
+    add(other) {
+        this.x += other.x;
+        this.y += other.y;
+        return this;
+    }
+
+    // Subtraction - returns new vector (consistent with mathematical convention)
+    subtract(other) {
+        return new Vector2D(this.x - other.x, this.y - other.y);
+    }
+
+    // Static method for subtraction without creating intermediate objects
+    static subtract(a, b) {
+        return new Vector2D(a.x - b.x, a.y - b.y);
+    }
+
+    // Multiplication by scalar - modifies this vector
+    multiply(scalar) {
+        this.x *= scalar;
+        this.y *= scalar;
+        return this;
+    }
+
+    // Division by scalar - modifies this vector
+    divide(scalar) {
+        if (scalar !== 0) {
+            this.x /= scalar;
+            this.y /= scalar;
+        } else {
+            console.warn('Vector2D: Division by zero');
+        }
+        return this;
+    }
+
+    // Get the length (magnitude) of the vector
+    length() {
+        return Math.sqrt(this.x * this.x + this.y * this.y);
+    }
+
+    // Get squared length (faster, no sqrt)
+    lengthSquared() {
+        return this.x * this.x + this.y * this.y;
+    }
+
+    // Calculate distance to another vector
+    distance(other) {
+        const dx = other.x - this.x;
+        const dy = other.y - this.y;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    // Calculate squared distance (faster, no sqrt)
+    distanceSquared(other) {
+        const dx = other.x - this.x;
+        const dy = other.y - this.y;
+        return dx * dx + dy * dy;
+    }
+
+    // Normalize - make length = 1
+    normalize() {
+        const len = this.length();
+        if (len > 0) {
+            this.x /= len;
+            this.y /= len;
+        }
+        return this;
+    }
+
+    // Create a copy of this vector
+    copy() {
+        return new Vector2D(this.x, this.y);
+    }
+
+    // Dot product
+    dot(other) {
+        return this.x * other.x + this.y * other.y;
+    }
+
+    // Cross product (returns scalar in 2D)
+    cross(other) {
+        return this.x * other.y - this.y * other.x;
+    }
+
+    // Linear interpolation
+    lerp(target, t) {
+        this.x += (target.x - this.x) * t;
+        this.y += (target.y - this.y) * t;
+        return this;
+    }
+
+    // Rotate by angle (in radians)
+    rotate(angle) {
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const newX = this.x * cos - this.y * sin;
+        const newY = this.x * sin + this.y * cos;
+        this.x = newX;
+        this.y = newY;
+        return this;
+    }
+
+    // Get angle of vector
+    angle() {
+        return Math.atan2(this.y, this.x);
+    }
+
+    // Limit the length to max
+    limit(max) {
+        const lenSq = this.lengthSquared();
+        if (lenSq > max * max) {
+            this.normalize();
+            this.multiply(max);
+        }
+        return this;
+    }
+
+    // Set length to specific value
+    setLength(len) {
+        this.normalize();
+        this.multiply(len);
+        return this;
+    }
+
+    // Set the vector values
+    set(x, y) {
+        this.x = x;
+        this.y = y;
+        return this;
+    }
+
+    // Get perpendicular vector (rotated 90 degrees)
+    perpendicular() {
+        return new Vector2D(-this.y, this.x);
+    }
+
+    // Project this vector onto another vector
+    project(onto) {
+        const dotProduct = this.dot(onto);
+        const ontoLengthSq = onto.lengthSquared();
+
+        if (ontoLengthSq === 0) return new Vector2D(0, 0);
+
+        const scalar = dotProduct / ontoLengthSq;
+        return new Vector2D(
+            onto.x * scalar,
+            onto.y * scalar
+        );
+    }
+
+    // Reflect this vector across a surface normal
+    reflect(normal) {
+        const dot = this.dot(normal);
+        return new Vector2D(
+            this.x - 2 * dot * normal.x,
+            this.y - 2 * dot * normal.y
+        );
+    }
+
+    // Static method to create from angle and length
+    static fromAngle(angle, length = 1) {
+        return new Vector2D(
+            Math.cos(angle) * length,
+            Math.sin(angle) * length
+        );
+    }
+
+    // Static method to get random vector
+    static random(length = 1) {
+        const angle = Math.random() * Math.PI * 2;
+        return Vector2D.fromAngle(angle, length);
+    }
+
+    // Static method for linear interpolation
+    static lerp(start, end, t) {
+        return new Vector2D(
+            start.x + (end.x - start.x) * t,
+            start.y + (end.y - start.y) * t
+        );
+    }
+}`,
+
+    canvasPoint: `/**
+ * Where a mouse, pen or touch event happened, in the canvas's own drawing coordinates.
+ *
+ * \`event.clientX - rect.left\` alone is not enough: CSS can show an 800px-wide canvas at 300px
+ * on a phone, and the canvas has a border. This removes the border, then scales the shown size
+ * back up to the drawing size.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @param {{clientX: number, clientY: number}} event - Any mouse or pointer event
+ * @returns {Vector2D}
+ */
+function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}`,
+
+    frameSchedulers: `const frameSchedulers = new WeakMap();`,
+
+    nextFrame: `/**
+ * requestAnimationFrame for demos, with two extras:
+ *
+ *  1. It sleeps while the canvas is off-screen. A lesson page holds many demos, and running all
+ *     of them at once wastes battery and slows down the one being used.
+ *  2. An optional frame rate limit. A demo that moves "a bit every frame" runs 2.4x too fast on
+ *     a 144 Hz screen; \`nextFrame(canvas, animate, 60)\` keeps it at the speed it was made for.
+ *     Demos that multiply by delta time do not need the limit.
+ *
+ * Use it exactly like requestAnimationFrame, at the end of the animation function.
+ *
+ * @param {HTMLCanvasElement} canvas - The canvas the demo draws on
+ * @param {(now: number) => void} callback - The animation function
+ * @param {number} [fps] - Highest frame rate to run at (default: every screen refresh)
+ */
+function nextFrame(canvas, callback, fps = Infinity) {
+    let scheduler = frameSchedulers.get(canvas);
+    if (!scheduler) {
+        scheduler = { visible: true, queue: new Map(), due: new WeakMap(), raf: 0 };
+        frameSchedulers.set(canvas, scheduler);
+        const wake = () => {
+            if (scheduler.visible && scheduler.queue.size && !scheduler.raf) scheduler.raf = requestAnimationFrame(run);
+        };
+        const run = (now) => {
+            scheduler.raf = 0;
+            if (!scheduler.visible) return;             // callbacks stay queued until we scroll back
+            const batch = [...scheduler.queue];
+            scheduler.queue.clear();
+            for (const [callback, fps] of batch) {
+                const due = scheduler.due.get(callback) ?? now;
+                if (now < due - 2) {                    // too early (2ms of slack for uneven frames)
+                    scheduler.queue.set(callback, fps);
+                    continue;
+                }
+                scheduler.due.set(callback, Math.max(due + 1000 / fps, now));
+                callback(now);
+            }
+            wake();
+        };
+        scheduler.wake = wake;
+        new IntersectionObserver((entries) => {
+            scheduler.visible = entries.at(-1).isIntersecting;
+            wake();
+        }, { rootMargin: '100px' }).observe(canvas);
+    }
+    scheduler.queue.set(callback, fps);
+    scheduler.wake();
+}`
 };
 
 const DEMO_HTML = {
     doublePendulum: {
         title: "Double Pendulum (Chaos Theory)",
-        deps: [],
-        canvasTag: `<canvas id="pendulumCanvas" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="pendulumCanvas" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="pendulumReset">Reset</button>
     <button id="pendulumPause">Pause</button>
@@ -25,7 +285,7 @@ const DEMO_HTML = {
     },
     rigidBody: {
         title: "Rigid Body Physics",
-        deps: [],
+        deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="rigidCanvas" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="rigidSpawnBox">Spawn Box</button>
@@ -39,8 +299,8 @@ const DEMO_HTML = {
     },
     cloth: {
         title: "Cloth Simulation",
-        deps: [],
-        canvasTag: `<canvas id="clothCanvas" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="clothCanvas" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="clothReset">Reset</button>
     <button id="clothWind">Toggle Wind</button>
@@ -53,7 +313,7 @@ const DEMO_HTML = {
     },
     sphWaterV2: {
         title: "SPH Water Simulation v2",
-        deps: [],
+        deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="sphCanvas" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="sphPour">Pour Water</button>
@@ -67,7 +327,7 @@ const DEMO_HTML = {
     },
     perlinWind: {
         title: "Perlin Noise Wind Field",
-        deps: [],
+        deps: ["frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="windCanvas" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="windReset">Reset</button>
@@ -82,8 +342,8 @@ const DEMO_HTML = {
     },
     heatDiffusion: {
         title: "Heat Diffusion Simulation",
-        deps: [],
-        canvasTag: `<canvas id="heatCanvas" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="heatCanvas" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="heatReset">Reset</button>
     <button id="heatPause">Pause</button>
@@ -288,14 +548,14 @@ function draw() {
 function animate() {
     update();
     draw();
-    requestAnimationFrame(animate);
+    nextFrame(canvas, animate, 60);
 }
 
 // Mouse interaction
-canvas.addEventListener('mousedown', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+canvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(canvas, e);
+    const mx = at.x;
+    const my = at.y;
 
     const pos = pendulum1.getPositions();
     const d1 = Math.hypot(mx - pos.x1, my - pos.y1);
@@ -305,11 +565,11 @@ canvas.addEventListener('mousedown', (e) => {
     else if (d2 < 20) dragging = { pendulum: pendulum1, bob: 2 };
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    const mx = at.x;
+    const my = at.y;
 
     const p = dragging.pendulum;
     if (dragging.bob === 1) {
@@ -332,8 +592,8 @@ canvas.addEventListener('mousemove', (e) => {
     }
 });
 
-canvas.addEventListener('mouseup', () => { dragging = null; });
-canvas.addEventListener('mouseleave', () => { dragging = null; });
+canvas.addEventListener('pointerup', () => { dragging = null; });
+canvas.addEventListener('pointerleave', () => { dragging = null; });
 
 // Buttons
 document.getElementById('pendulumReset').addEventListener('click', init);
@@ -597,12 +857,12 @@ function draw() {
 function animate() {
     update();
     draw();
-    requestAnimationFrame(animate);
+    nextFrame(canvas, animate, 60);
 }
 
 canvas.addEventListener('click', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    spawnBox(e.clientX - rect.left, e.clientY - rect.top);
+    const at = canvasPoint(canvas, e);
+    spawnBox(at.x, at.y);
 });
 
 document.getElementById('rigidSpawnBox').addEventListener('click', () => {
@@ -769,13 +1029,13 @@ function draw() {
 function animate() {
     update();
     draw();
-    requestAnimationFrame(animate);
+    nextFrame(canvas, animate, 60);
 }
 
-canvas.addEventListener('mousedown', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+canvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(canvas, e);
+    const mx = at.x;
+    const my = at.y;
     if (e.button === 2) {
         for (const p of particles) {
             if (Math.hypot(mx - p.x, my - p.y) < 15) {
@@ -793,14 +1053,14 @@ canvas.addEventListener('mousedown', (e) => {
     }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (!dragging) return;
-    const rect = canvas.getBoundingClientRect();
-    dragging.x = e.clientX - rect.left;
-    dragging.y = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    dragging.x = at.x;
+    dragging.y = at.y;
 });
 
-canvas.addEventListener('mouseup', () => { dragging = null; });
+canvas.addEventListener('pointerup', () => { dragging = null; });
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 document.getElementById('clothReset').addEventListener('click', init);
@@ -982,14 +1242,14 @@ function animate() {
     }
     update();
     draw();
-    requestAnimationFrame(animate);
+    nextFrame(canvas, animate, 60);
 }
 
 canvas.addEventListener('click', (e) => {
     if (particles.length >= 500) return;
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    const mx = at.x;
+    const my = at.y;
     for (let i = 0; i < 10; i++) {
         particles.push(new SPHParticle(mx + (Math.random() - 0.5) * 30, my + (Math.random() - 0.5) * 30));
     }
@@ -1169,7 +1429,7 @@ function draw() {
 function animate() {
     update();
     draw();
-    requestAnimationFrame(animate);
+    nextFrame(canvas, animate, 60);
 }
 
 document.getElementById('windReset').addEventListener('click', init);
@@ -1311,21 +1571,21 @@ function addHeat(mx, my, amount) {
 function animate() {
     update();
     draw();
-    requestAnimationFrame(animate);
+    nextFrame(canvas, animate, 60);
 }
 
-canvas.addEventListener('mousedown', (e) => {
+canvas.addEventListener('pointerdown', (e) => {
     isMouseDown = true;
-    const rect = canvas.getBoundingClientRect();
-    addHeat(e.clientX - rect.left, e.clientY - rect.top, 150);
+    const at = canvasPoint(canvas, e);
+    addHeat(at.x, at.y, 150);
 });
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (!isMouseDown) return;
-    const rect = canvas.getBoundingClientRect();
-    addHeat(e.clientX - rect.left, e.clientY - rect.top, 50);
+    const at = canvasPoint(canvas, e);
+    addHeat(at.x, at.y, 50);
 });
-canvas.addEventListener('mouseup', () => { isMouseDown = false; });
-canvas.addEventListener('mouseleave', () => { isMouseDown = false; });
+canvas.addEventListener('pointerup', () => { isMouseDown = false; });
+canvas.addEventListener('pointerleave', () => { isMouseDown = false; });
 
 document.getElementById('heatReset').addEventListener('click', init);
 document.getElementById('heatPause').addEventListener('click', function() {

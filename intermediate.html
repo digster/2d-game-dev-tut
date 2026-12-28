@@ -360,10 +360,10 @@ document.getElementById('btnResetPhysics').addEventListener('click', () => {
 
 // Click to apply force to nearby balls
 canvas.addEventListener('click', (e) => {
-    const rect = canvas.getBoundingClientRect();
+    const at = canvasPoint(canvas, e);
     const clickPos = new Vector2D(
-        e.clientX - rect.left,
-        e.clientY - rect.top
+        at.x,
+        at.y
     );
 
     balls.forEach(ball => {
@@ -787,16 +787,16 @@ window.addEventListener('keyup', (e) => keys[e.key.toLowerCase()] = false);
 
 // Button controls (mousedown/mouseup for continuous thrust)
 document.getElementById('btnSpaceshipThrust')
-    .addEventListener('mousedown', () => keys['w'] = true);
+    .addEventListener('pointerdown', () => keys['w'] = true);
 document.getElementById('btnSpaceshipThrust')
-    .addEventListener('mouseup', () => keys['w'] = false);
+    .addEventListener('pointerup', () => keys['w'] = false);
 // ... similar for left/right buttons
 
 // Click canvas to add gravity well
 canvas.addEventListener('click', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(canvas, e);
+    const x = at.x;
+    const y = at.y;
     gravityWells.push(new GravityWell(x, y, 120));
 });
 
@@ -1045,14 +1045,14 @@ let projectiles = [];
 let isDragging = false;
 let dragPos = anchorPos.copy();
 
-canvas.addEventListener('mousedown', (e) => {
+canvas.addEventListener('pointerdown', (e) => {
     const mousePos = getMousePos(e);
     if (mousePos.distance(anchorPos) < 100) {
         isDragging = true;
     }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (isDragging) {
         dragPos = getMousePos(e);
 
@@ -1067,7 +1067,7 @@ canvas.addEventListener('mousemove', (e) => {
     }
 });
 
-canvas.addEventListener('mouseup', () => {
+canvas.addEventListener('pointerup', () => {
     if (isDragging) {
         // Hooke's Law: F = -kx
         const displacement = anchorPos.subtract(dragPos);
@@ -1112,7 +1112,7 @@ animate();</code></pre>
 
             <h3>Interactive Demo: Spring Launcher</h3>
             <div class="diagram">
-                <canvas id="springDemo" width="800" height="500"></canvas>
+                <canvas id="springDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnTightSpring">Strong Spring (k=0.2)</button>
@@ -1525,7 +1525,7 @@ function gameLoop() {
 }
 
 // Make the rope interactive!
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     const mousePos = new Vector2D(e.offsetX, e.offsetY);
 
     // Find closest point and apply force
@@ -1554,7 +1554,7 @@ function gameLoop(): void {
 }
 
 // Make the rope interactive!
-canvas.addEventListener('mousemove', (e: MouseEvent) => {
+canvas.addEventListener('pointermove', (e: MouseEvent) => {
     const mousePos = new Vector2D(e.offsetX, e.offsetY);
 
     // Find closest point and apply force
@@ -1751,7 +1751,7 @@ let cutMode = false;
 let draggedPoint = null;
 
 // Mouse dragging
-canvas.addEventListener('mousedown', (e) => {
+canvas.addEventListener('pointerdown', (e) => {
     const mousePos = getMousePos(e);
     if (cutMode) {
         // Find and cut nearby constraints
@@ -1765,7 +1765,7 @@ canvas.addEventListener('mousedown', (e) => {
     }
 });
 
-canvas.addEventListener('mousemove', (e) => {
+canvas.addEventListener('pointermove', (e) => {
     if (draggedPoint) {
         const mousePos = getMousePos(e);
         draggedPoint.position = mousePos.copy();
@@ -1792,7 +1792,7 @@ animate();</code></pre>
                 Experiment with ropes, cloth, and ragdolls! Drag points, enable wind, and try cut mode to see how constraints work.
             </p>
             <div class="diagram">
-                <canvas id="verletDemo" width="800" height="500"></canvas>
+                <canvas id="verletDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddRope">Add Rope</button>
@@ -2809,7 +2809,7 @@ function circleVsRect(
 
             <h3>Interactive Demo: Collision Detection</h3>
             <div class="diagram">
-                <canvas id="collisionDemo" width="800" height="500"></canvas>
+                <canvas id="collisionDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddCircle">Add Circle</button>
@@ -3819,7 +3819,10 @@ class FireParticle extends Particle {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities -->
     <script src="shared/utils.js"></script>

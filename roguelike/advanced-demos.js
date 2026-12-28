@@ -17,15 +17,6 @@
 //                          stepDownhill, VIS_DIRS4
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // DEMO 1 — losDemo : Bresenham line of sight (mouse-driven)
 // =============================================================================
@@ -51,7 +42,7 @@
             y: Math.floor((e.clientY - r.top) * (canvas.height / r.height) / cell),
         };
     }
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         const t = tileFromMouse(e);
         if (level.inBounds(t.x, t.y)) { target = t; draw(); }
     });
@@ -124,9 +115,9 @@
         drawGlyphGrid(ctx, level, { cell, visible: (x, y) => vis[level.idx(x, y)], explored: () => true });
         rlDrawEntities(ctx, 0, 0, cell, [{ x: player.x, y: player.y, ch: '@', color: RL.player }]);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -177,9 +168,9 @@
         const shown = monsters.filter(m => vis[level.idx(m.x, m.y)]);
         rlDrawEntities(ctx, 0, 0, cell, shown.concat([{ x: player.x, y: player.y, ch: '@', color: RL.player }]));
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -233,9 +224,9 @@
             { x: player.x, y: player.y, ch: '@', color: RL.player },
         ]);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -312,9 +303,9 @@
         }
         rlDrawEntities(ctx, 0, 0, cell, monsters.concat([{ x: player.x, y: player.y, ch: '@', color: RL.player }]));
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -420,9 +411,9 @@
         for (const m of shown) rlHpBar(ctx, 0, 0, cell, m.x, m.y, m.hp / m.maxHp, RL.bad);
         if (!player.dead) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // --- tiny tier-local helpers ------------------------------------------------

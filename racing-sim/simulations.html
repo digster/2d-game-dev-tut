@@ -145,7 +145,7 @@
                 Cross the circle's edge and you're sliding — the dot turns red.
             </p>
             <div class="diagram">
-                <canvas id="frictionCircleCanvas" width="800" height="420"></canvas>
+                <canvas id="frictionCircleCanvas" data-drag width="800" height="420"></canvas>
             </div>
             <div id="frictionCircleCanvasInfo" class="info-display">Drag the dot. Combined force must fit inside the circle.</div>
         </div>
@@ -426,7 +426,10 @@
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

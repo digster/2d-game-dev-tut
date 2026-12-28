@@ -245,7 +245,7 @@ function inflateWalls(centerline, halfWidth) {
                 to see the inflated outer/inner. The cyan dots are the sampled centerline points.
             </p>
             <div class="diagram">
-                <canvas id="bezierTrackCanvas" width="800" height="460"></canvas>
+                <canvas id="bezierTrackCanvas" data-drag width="800" height="460"></canvas>
             </div>
             <div class="controls">
                 <button id="btnBezToggleWalls" class="active">Show walls</button>
@@ -381,7 +381,7 @@ function collideCarWithWall(
                 reflected velocity. Multiple bounces in one launch are fine.
             </p>
             <div class="diagram">
-                <canvas id="wallCollisionCanvas" width="800" height="420"></canvas>
+                <canvas id="wallCollisionCanvas" data-drag width="800" height="420"></canvas>
             </div>
             <div class="controls">
                 <button id="btnWallReset">Reset position</button>
@@ -563,7 +563,7 @@ function aiDrive(car, centerline, currentIndex, lookahead = 14) {
                 <strong>current heading</strong>. Watch how the steering input is the gap between them.
             </p>
             <div class="diagram">
-                <canvas id="steeringSeekCanvas" width="800" height="420"></canvas>
+                <canvas id="steeringSeekCanvas" data-drag width="800" height="420"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSeekReset">Reset car</button>
@@ -640,7 +640,7 @@ function aiDrive(car, centerline, currentIndex, lookahead = 14) {
 
             <h3>The race</h3>
             <div class="diagram">
-                <canvas id="raceCanvas" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="raceCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="race-hud">
                 <span class="pill">🔴 You: lap <strong id="raceLapPlayer">0</strong> / 3</span>
@@ -687,7 +687,11 @@ function aiDrive(car, centerline, currentIndex, lookahead = 14) {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this subdirectory. -->
     <script src="../shared/utils.js"></script>

@@ -271,13 +271,83 @@ function lineIntersectsRect(p1, p2, rect) {
     if (lineIntersection(p1, p2, bottomLeft, topLeft)) return true;
 
     return false;
+}`,
+
+    canvasPoint: `/**
+ * Where a mouse, pen or touch event happened, in the canvas's own drawing coordinates.
+ *
+ * \`event.clientX - rect.left\` alone is not enough: CSS can show an 800px-wide canvas at 300px
+ * on a phone, and the canvas has a border. This removes the border, then scales the shown size
+ * back up to the drawing size.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @param {{clientX: number, clientY: number}} event - Any mouse or pointer event
+ * @returns {Vector2D}
+ */
+function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}`,
+
+    frameSchedulers: `const frameSchedulers = new WeakMap();`,
+
+    nextFrame: `/**
+ * requestAnimationFrame for demos, with two extras:
+ *
+ *  1. It sleeps while the canvas is off-screen. A lesson page holds many demos, and running all
+ *     of them at once wastes battery and slows down the one being used.
+ *  2. An optional frame rate limit. A demo that moves "a bit every frame" runs 2.4x too fast on
+ *     a 144 Hz screen; \`nextFrame(canvas, animate, 60)\` keeps it at the speed it was made for.
+ *     Demos that multiply by delta time do not need the limit.
+ *
+ * Use it exactly like requestAnimationFrame, at the end of the animation function.
+ *
+ * @param {HTMLCanvasElement} canvas - The canvas the demo draws on
+ * @param {(now: number) => void} callback - The animation function
+ * @param {number} [fps] - Highest frame rate to run at (default: every screen refresh)
+ */
+function nextFrame(canvas, callback, fps = Infinity) {
+    let scheduler = frameSchedulers.get(canvas);
+    if (!scheduler) {
+        scheduler = { visible: true, queue: new Map(), due: new WeakMap(), raf: 0 };
+        frameSchedulers.set(canvas, scheduler);
+        const wake = () => {
+            if (scheduler.visible && scheduler.queue.size && !scheduler.raf) scheduler.raf = requestAnimationFrame(run);
+        };
+        const run = (now) => {
+            scheduler.raf = 0;
+            if (!scheduler.visible) return;             // callbacks stay queued until we scroll back
+            const batch = [...scheduler.queue];
+            scheduler.queue.clear();
+            for (const [callback, fps] of batch) {
+                const due = scheduler.due.get(callback) ?? now;
+                if (now < due - 2) {                    // too early (2ms of slack for uneven frames)
+                    scheduler.queue.set(callback, fps);
+                    continue;
+                }
+                scheduler.due.set(callback, Math.max(due + 1000 / fps, now));
+                callback(now);
+            }
+            wake();
+        };
+        scheduler.wake = wake;
+        new IntersectionObserver((entries) => {
+            scheduler.visible = entries.at(-1).isIntersecting;
+            wake();
+        }, { rootMargin: '100px' }).observe(canvas);
+    }
+    scheduler.queue.set(callback, fps);
+    scheduler.wake();
 }`
 };
 
 const DEMO_HTML = {
     quadtree: {
         title: "QuadTree Spatial Partitioning Demo",
-        deps: ["Vector2D","clearCanvas","randomFloat"],
+        deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="quadtreeDemo" width="800" height="600"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddMany">Add 100 Objects</button>
@@ -288,7 +358,7 @@ const DEMO_HTML = {
     },
     pooling: {
         title: "Object Pooling Demo",
-        deps: ["Vector2D","clearCanvas","randomFloat"],
+        deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="poolingDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnWithPool">With Pooling</button>
@@ -300,7 +370,7 @@ const DEMO_HTML = {
     noise: {
         title: "Noise Functions Demo",
         deps: ["lerp"],
-        canvasTag: `<canvas id="procgenDemo" width="800" height="500"></canvas>`,
+        canvasTag: `<canvas id="procgenDemo" data-raw-pixels width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnNewSeed">New Random Seed</button>
     <button id="btnTerrain">Generate Terrain</button>
@@ -311,8 +381,8 @@ const DEMO_HTML = {
     },
     procgen: {
         title: "Perlin Noise Terrain Demo",
-        deps: [],
-        canvasTag: `<canvas id="noiseDemo" width="800" height="500"></canvas>`,
+        deps: ["frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="noiseDemo" data-raw-pixels width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnNewNoiseSeed">New Seed</button>
     <button id="btnIncreaseScale">Zoom Out</button>
@@ -324,8 +394,8 @@ const DEMO_HTML = {
     },
     tilemap: {
         title: "Tilemap Editor Demo",
-        deps: ["clearCanvas"],
-        canvasTag: `<canvas id="tilemapDemo" width="800" height="500"></canvas>`,
+        deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="tilemapDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnGrass">Paint Grass</button>
     <button id="btnWall">Paint Wall</button>
@@ -337,7 +407,7 @@ const DEMO_HTML = {
     },
     ecs: {
         title: "Entity Component System Demo",
-        deps: ["clearCanvas"],
+        deps: ["clearCanvas","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="ecsDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSpawnMoving">Spawn Moving Entity</button>
@@ -350,8 +420,8 @@ const DEMO_HTML = {
     },
     sound: {
         title: "Sound Propagation Demo",
-        deps: ["Vector2D","clearCanvas","clamp","randomFloat","lineIntersection","lineIntersectsRect"],
-        canvasTag: `<canvas id="soundDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","clamp","randomFloat","lineIntersection","lineIntersectsRect","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="soundDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddSoundSource">Add Sound Source</button>
     <button id="btnAddWall">Add Wall</button>
@@ -362,8 +432,8 @@ const DEMO_HTML = {
     },
     network: {
         title: "Network Interpolation Demo",
-        deps: ["Vector2D","clearCanvas","clamp"],
-        canvasTag: `<canvas id="networkDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","clamp","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="networkDemo" data-keys="w a s d" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddLatency">Add 100ms Latency</button>
     <button id="btnTogglePrediction">Toggle Prediction</button>
@@ -498,10 +568,10 @@ document.getElementById('btnClearQuad').addEventListener('click', () => {
     points.length = 0;
 });
 
-quadtreeCanvas.addEventListener('mousemove', (e) => {
-    const rect = quadtreeCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+quadtreeCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(quadtreeCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 function animateQuadtree() {
@@ -545,7 +615,7 @@ function animateQuadtree() {
 
     info.textContent = \`Total points: \${points.length} | Found in range: \${found.length}\`;
 
-    requestAnimationFrame(animateQuadtree);
+    nextFrame(quadtreeCanvas, animateQuadtree, 60);
 }
 
 // Add initial points
@@ -678,9 +748,9 @@ document.getElementById('btnSpawnMany').addEventListener('click', () => {
 });
 
 poolingCanvas.addEventListener('click', (e) => {
-    const rect = poolingCanvas.getBoundingClientRect();
+    const at = canvasPoint(poolingCanvas, e);
     for (let i = 0; i < 10; i++) {
-        spawnObject(e.clientX - rect.left, e.clientY - rect.top);
+        spawnObject(at.x, at.y);
     }
 });
 
@@ -718,7 +788,7 @@ function animatePooling() {
 
     ctx.globalAlpha = 1;
 
-    requestAnimationFrame(animatePooling);
+    nextFrame(poolingCanvas, animatePooling, 60);
 }
 
 animatePooling();`,
@@ -1040,7 +1110,7 @@ generateTerrain();
 
 function animateNoise() {
     info.textContent = \`Scale: \${scale.toFixed(3)} | Heightmap: \${showHeightmap ? 'ON' : 'OFF'} | Contours: \${showContours ? 'ON' : 'OFF'}\`;
-    requestAnimationFrame(animateNoise);
+    nextFrame(noiseCanvas, animateNoise, 60);
 }
 
 animateNoise();`,
@@ -1072,19 +1142,19 @@ const tileColors = {
 
 let isDrawing = false;
 
-tilemapCanvas.addEventListener('mousedown', () => {
+tilemapCanvas.addEventListener('pointerdown', () => {
     isDrawing = true;
 });
 
-tilemapCanvas.addEventListener('mouseup', () => {
+tilemapCanvas.addEventListener('pointerup', () => {
     isDrawing = false;
 });
 
-tilemapCanvas.addEventListener('mousemove', (e) => {
+tilemapCanvas.addEventListener('pointermove', (e) => {
     if (isDrawing) {
-        const rect = tilemapCanvas.getBoundingClientRect();
-        const x = Math.floor((e.clientX - rect.left) / tileSize);
-        const y = Math.floor((e.clientY - rect.top) / tileSize);
+        const at = canvasPoint(tilemapCanvas, e);
+        const x = Math.floor(at.x / tileSize);
+        const y = Math.floor(at.y / tileSize);
 
         if (x >= 0 && x < cols && y >= 0 && y < rows) {
             tilemap[y][x] = currentTile;
@@ -1093,9 +1163,9 @@ tilemapCanvas.addEventListener('mousemove', (e) => {
 });
 
 tilemapCanvas.addEventListener('click', (e) => {
-    const rect = tilemapCanvas.getBoundingClientRect();
-    const x = Math.floor((e.clientX - rect.left) / tileSize);
-    const y = Math.floor((e.clientY - rect.top) / tileSize);
+    const at = canvasPoint(tilemapCanvas, e);
+    const x = Math.floor(at.x / tileSize);
+    const y = Math.floor(at.y / tileSize);
 
     if (x >= 0 && x < cols && y >= 0 && y < rows) {
         tilemap[y][x] = currentTile;
@@ -1149,7 +1219,7 @@ function animateTilemap() {
     const tileNames = {0: 'Empty', 1: 'Grass', 2: 'Wall', 3: 'Water'};
     info.textContent = \`Current: \${tileNames[currentTile]} | Grass: \${counts[1]} | Wall: \${counts[2]} | Water: \${counts[3]}\`;
 
-    requestAnimationFrame(animateTilemap);
+    nextFrame(tilemapCanvas, animateTilemap, 60);
 }
 
 animateTilemap();`,
@@ -1368,7 +1438,7 @@ function animateECS() {
 
     info.textContent = \`Total Entities: \${world.entities.length} | Moving: \${movingEntities} | Static: \${staticEntities}\`;
 
-    requestAnimationFrame(animateECS);
+    nextFrame(ecsCanvas, animateECS, 60);
 }
 
 animateECS();`,
@@ -1632,7 +1702,7 @@ function animateSound() {
 
     info.textContent = \`Sources: \${soundSources.length} | Obstacles: \${obstacles.length} | Sound: \${soundEnabled ? 'ON' : 'OFF'} | Listener: (\${Math.floor(listener.position.x)}, \${Math.floor(listener.position.y)})\`;
 
-    requestAnimationFrame(animateSound);
+    nextFrame(soundCanvas, animateSound, 60);
 }
 
 animateSound();`,
@@ -1831,7 +1901,7 @@ function animateNetwork() {
 
     info.textContent = \`Pending Inputs: \${player.pendingInputs.length} | Prediction: \${usePrediction ? 'Enabled' : 'Disabled'}\`;
 
-    requestAnimationFrame(animateNetwork);
+    nextFrame(networkCanvas, animateNetwork, 60);
 }
 
 animateNetwork();`

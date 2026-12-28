@@ -116,7 +116,7 @@
             <h3>Interactive Demo</h3>
             <p>Drag the pendulum bobs to set initial positions. Watch how tiny differences create completely different paths!</p>
 
-            <canvas id="pendulumCanvas" width="800" height="500"></canvas>
+            <canvas id="pendulumCanvas" data-drag width="800" height="500"></canvas>
             <div class="controls">
                 <button id="pendulumReset">Reset</button>
                 <button id="pendulumPause">Pause</button>
@@ -787,7 +787,7 @@ function resolveCollision(bodyA: RigidBody, bodyB: RigidBody, collision: SATResu
             <h3>Interactive Demo</h3>
             <p>Drag the cloth! Right-click to pin/unpin corners. Pull hard to tear it!</p>
 
-            <canvas id="clothCanvas" width="800" height="500"></canvas>
+            <canvas id="clothCanvas" data-drag width="800" height="500"></canvas>
             <div class="controls">
                 <button id="clothReset">Reset</button>
                 <button id="clothWind">Toggle Wind</button>
@@ -1946,7 +1946,7 @@ class WindParticle {
             <h3>Interactive Demo</h3>
             <p>Click to add heat sources. Watch heat spread through different materials!</p>
 
-            <canvas id="heatCanvas" width="800" height="500"></canvas>
+            <canvas id="heatCanvas" data-drag width="800" height="500"></canvas>
             <div class="controls">
                 <button id="heatReset">Reset</button>
                 <button id="heatPause">Pause</button>
@@ -2311,7 +2311,12 @@ class CombustibleHeatGrid extends HeatGrid {
     </div>
 
     <!-- Scroll to Top -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
+    <!-- canvasPoint() and nextFrame() -->
+    <script src="shared/utils.js"></script>
 
     <script>
     // =====================================================
@@ -2509,14 +2514,14 @@ class CombustibleHeatGrid extends HeatGrid {
         function animate() {
             update();
             draw();
-            requestAnimationFrame(animate);
+            nextFrame(canvas, animate, 60);
         }
 
         // Mouse interaction
-        canvas.addEventListener('mousedown', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
+        canvas.addEventListener('pointerdown', (e) => {
+            const at = canvasPoint(canvas, e);
+            const mx = at.x;
+            const my = at.y;
 
             const pos = pendulum1.getPositions();
             const d1 = Math.hypot(mx - pos.x1, my - pos.y1);
@@ -2526,11 +2531,11 @@ class CombustibleHeatGrid extends HeatGrid {
             else if (d2 < 20) dragging = { pendulum: pendulum1, bob: 2 };
         });
 
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!dragging) return;
-            const rect = canvas.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
+            const at = canvasPoint(canvas, e);
+            const mx = at.x;
+            const my = at.y;
 
             const p = dragging.pendulum;
             if (dragging.bob === 1) {
@@ -2553,8 +2558,8 @@ class CombustibleHeatGrid extends HeatGrid {
             }
         });
 
-        canvas.addEventListener('mouseup', () => { dragging = null; });
-        canvas.addEventListener('mouseleave', () => { dragging = null; });
+        canvas.addEventListener('pointerup', () => { dragging = null; });
+        canvas.addEventListener('pointerleave', () => { dragging = null; });
 
         // Buttons
         document.getElementById('pendulumReset').addEventListener('click', init);
@@ -2823,12 +2828,12 @@ class CombustibleHeatGrid extends HeatGrid {
         function animate() {
             update();
             draw();
-            requestAnimationFrame(animate);
+            nextFrame(canvas, animate, 60);
         }
 
         canvas.addEventListener('click', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            spawnBox(e.clientX - rect.left, e.clientY - rect.top);
+            const at = canvasPoint(canvas, e);
+            spawnBox(at.x, at.y);
         });
 
         document.getElementById('rigidSpawnBox').addEventListener('click', () => {
@@ -3000,13 +3005,13 @@ class CombustibleHeatGrid extends HeatGrid {
         function animate() {
             update();
             draw();
-            requestAnimationFrame(animate);
+            nextFrame(canvas, animate, 60);
         }
 
-        canvas.addEventListener('mousedown', (e) => {
-            const rect = canvas.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
+        canvas.addEventListener('pointerdown', (e) => {
+            const at = canvasPoint(canvas, e);
+            const mx = at.x;
+            const my = at.y;
             if (e.button === 2) {
                 for (const p of particles) {
                     if (Math.hypot(mx - p.x, my - p.y) < 15) {
@@ -3024,14 +3029,14 @@ class CombustibleHeatGrid extends HeatGrid {
             }
         });
 
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!dragging) return;
-            const rect = canvas.getBoundingClientRect();
-            dragging.x = e.clientX - rect.left;
-            dragging.y = e.clientY - rect.top;
+            const at = canvasPoint(canvas, e);
+            dragging.x = at.x;
+            dragging.y = at.y;
         });
 
-        canvas.addEventListener('mouseup', () => { dragging = null; });
+        canvas.addEventListener('pointerup', () => { dragging = null; });
         canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
         document.getElementById('clothReset').addEventListener('click', init);
@@ -3218,14 +3223,14 @@ class CombustibleHeatGrid extends HeatGrid {
             }
             update();
             draw();
-            requestAnimationFrame(animate);
+            nextFrame(canvas, animate, 60);
         }
 
         canvas.addEventListener('click', (e) => {
             if (particles.length >= 500) return;
-            const rect = canvas.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
+            const at = canvasPoint(canvas, e);
+            const mx = at.x;
+            const my = at.y;
             for (let i = 0; i < 10; i++) {
                 particles.push(new SPHParticle(mx + (Math.random() - 0.5) * 30, my + (Math.random() - 0.5) * 30));
             }
@@ -3410,7 +3415,7 @@ class CombustibleHeatGrid extends HeatGrid {
         function animate() {
             update();
             draw();
-            requestAnimationFrame(animate);
+            nextFrame(canvas, animate, 60);
         }
 
         document.getElementById('windReset').addEventListener('click', init);
@@ -3557,21 +3562,21 @@ class CombustibleHeatGrid extends HeatGrid {
         function animate() {
             update();
             draw();
-            requestAnimationFrame(animate);
+            nextFrame(canvas, animate, 60);
         }
 
-        canvas.addEventListener('mousedown', (e) => {
+        canvas.addEventListener('pointerdown', (e) => {
             isMouseDown = true;
-            const rect = canvas.getBoundingClientRect();
-            addHeat(e.clientX - rect.left, e.clientY - rect.top, 150);
+            const at = canvasPoint(canvas, e);
+            addHeat(at.x, at.y, 150);
         });
-        canvas.addEventListener('mousemove', (e) => {
+        canvas.addEventListener('pointermove', (e) => {
             if (!isMouseDown) return;
-            const rect = canvas.getBoundingClientRect();
-            addHeat(e.clientX - rect.left, e.clientY - rect.top, 50);
+            const at = canvasPoint(canvas, e);
+            addHeat(at.x, at.y, 50);
         });
-        canvas.addEventListener('mouseup', () => { isMouseDown = false; });
-        canvas.addEventListener('mouseleave', () => { isMouseDown = false; });
+        canvas.addEventListener('pointerup', () => { isMouseDown = false; });
+        canvas.addEventListener('pointerleave', () => { isMouseDown = false; });
 
         document.getElementById('heatReset').addEventListener('click', init);
         document.getElementById('heatPause').addEventListener('click', function() {
@@ -3591,16 +3596,6 @@ class CombustibleHeatGrid extends HeatGrid {
         animate();
     })();
 
-    // Scroll to top
-    const scrollToTopBtn = document.getElementById('scrollToTop');
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    window.addEventListener('scroll', () => {
-        scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    scrollToTopBtn.style.opacity = '0';
-    scrollToTopBtn.style.transition = 'opacity 0.3s';
     </script>
 
     <!-- Export Demo System -->

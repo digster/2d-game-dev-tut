@@ -176,7 +176,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="naiveCanvas" width="780" height="280"></canvas>
+                <canvas id="naiveCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="naivePad">
@@ -224,7 +224,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="predictionCanvas" width="780" height="280"></canvas>
+                <canvas id="predictionCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280"></canvas>
             </div>
             <div class="controls">
                 <div class="input-pad" id="predPad">
@@ -444,7 +444,7 @@ function smoothToward(currentPos: Vec2, targetPos: Vec2, smoothMs: number, dt: n
             </ul>
 
             <div class="diagram">
-                <canvas id="arenaCanvas" width="780" height="280"></canvas>
+                <canvas id="arenaCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280"></canvas>
             </div>
 
             <div class="controls">
@@ -544,7 +544,11 @@ function smoothToward(currentPos: Vec2, targetPos: Vec2, smoothMs: number, dt: n
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils → code-tabs → netcode helpers → tier demos.
          The demos file depends on Vector2D from shared (via the Player class

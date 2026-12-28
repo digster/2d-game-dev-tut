@@ -89,9 +89,9 @@ function tileReachOk(px, py, tx, ty, reach) {
 }
 
 // Inside a mousemove handler — screenToTile is from the Beginner tier.
-canvas.addEventListener('mousemove', (e) =&gt; {
-    const r = canvas.getBoundingClientRect();
-    const t = screenToTile(e.clientX - r.left, e.clientY - r.top, TILE, camera.x, camera.y);
+canvas.addEventListener('pointermove', (e) =&gt; {
+    const at = canvasPoint(canvas, e);
+    const t = screenToTile(at.x, at.y, TILE, camera.x, camera.y);
     const reachable = tileReachOk(playerTile.x, playerTile.y, t.x, t.y, REACH);
     // ...highlight green if reachable, red if not.
 });</code></pre>
@@ -183,7 +183,7 @@ function placeAt(world, tx, ty, materialId, playerTile, reach) {
 }
 
 // Wire it up. Left-click mines, right-click places.
-canvas.addEventListener('mousedown', (e) =&gt; {
+canvas.addEventListener('pointerdown', (e) =&gt; {
     const t = tileUnderMouse(e);
     if (e.button === 0) mineAt(world, t.x, t.y, playerTile, REACH);
     if (e.button === 2) placeAt(world, t.x, t.y, selectedMaterial, playerTile, REACH);
@@ -228,7 +228,7 @@ function placeAt(
                 square are rejected.
             </p>
             <div class="diagram">
-                <canvas id="voxMinePlace" width="720" height="400"></canvas>
+                <canvas id="voxMinePlace" data-keys="1 2 3 4" data-drag width="720" height="400"></canvas>
             </div>
             <div class="controls">
                 <button id="btnMatDirt" class="active">1 · Dirt</button>
@@ -358,7 +358,7 @@ function stepFalling(world: TileWorld): void {
                 it flow.
             </p>
             <div class="diagram">
-                <canvas id="voxFalling" width="720" height="400"></canvas>
+                <canvas id="voxFalling" data-drag width="720" height="400"></canvas>
             </div>
             <div class="controls">
                 <button id="btnFallingStep">Step once</button>
@@ -520,7 +520,7 @@ function moveY(world: TileWorld, p: Box, TILE: number): void {
                 jump while standing on a solid tile.
             </p>
             <div class="diagram">
-                <canvas id="voxPlayer" width="720" height="384" tabindex="0"></canvas>
+                <canvas id="voxPlayer" data-keys="ArrowLeft ArrowRight Space:Jump" width="720" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPlayerReset">Reset player</button>
@@ -571,7 +571,7 @@ function moveY(world: TileWorld, p: Box, TILE: number): void {
                 (keys <strong>1–4</strong>). Try mining the dirt under a sand patch and watch it pour.
             </p>
             <div class="diagram">
-                <canvas id="voxDigger" width="760" height="420" tabindex="0"></canvas>
+                <canvas id="voxDigger" data-keys="ArrowLeft ArrowRight Space:Jump 1 2 3 4" data-drag width="760" height="420" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnDigDirt" class="active">1 · Dirt</button>
@@ -635,7 +635,11 @@ function moveY(world: TileWorld, p: Box, TILE: number): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
+    <script src="../../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

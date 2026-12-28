@@ -8,17 +8,6 @@
 // the project convention that each tier's <tier>-demos.js stands alone.)
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Shared palette + materials. The Intermediate table extends the Beginner one
 // with `gravel` (id 8) and a `falls` flag on the gravity-affected materials.
@@ -384,13 +373,13 @@ function buildDiggerWorld(W, H) {
         }
     }
 
-    canvas.addEventListener('mousemove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left - ox, e.clientY - r.top - oy, TILE);
+    canvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x - ox, at.y - oy, TILE);
         hover = { x: t.x, y: t.y, inside: true };
         render();
     });
-    canvas.addEventListener('mouseleave', () => { hover.inside = false; render(); });
+    canvas.addEventListener('pointerleave', () => { hover.inside = false; render(); });
     reachSlider.addEventListener('input', () => {
         reach = parseInt(reachSlider.value, 10);
         reachValue.textContent = reach;
@@ -473,8 +462,8 @@ function buildDiggerWorld(W, H) {
     }
 
     function tileAt(e) {
-        const r = canvas.getBoundingClientRect();
-        return screenToTile(e.clientX - r.left - ox, e.clientY - r.top - oy, TILE);
+        const at = canvasPoint(canvas, e);
+        return screenToTile(at.x - ox, at.y - oy, TILE);
     }
     function actAt(e) {
         const t = tileAt(e);
@@ -486,12 +475,12 @@ function buildDiggerWorld(W, H) {
         render();
     }
 
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         drag = e.button === 2 ? 'place' : 'mine';
         actAt(e);
     });
-    canvas.addEventListener('mousemove', (e) => { if (drag) actAt(e); });
-    window.addEventListener('mouseup', () => { drag = null; });
+    canvas.addEventListener('pointermove', (e) => { if (drag) actAt(e); });
+    window.addEventListener('pointerup', () => { drag = null; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     HOTBAR.forEach(h => {
@@ -556,12 +545,12 @@ function buildDiggerWorld(W, H) {
 
     function loop() {
         if (running) { stepFalling(world); ticks++; render(); }
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     function dropAt(e) {
-        const r = canvas.getBoundingClientRect();
-        const t = screenToTile(e.clientX - r.left - ox, e.clientY - r.top - oy, TILE);
+        const at = canvasPoint(canvas, e);
+        const t = screenToTile(at.x - ox, at.y - oy, TILE);
         // 2×2 brush of sand into air cells only.
         for (let dy = 0; dy < 2; dy++)
             for (let dx = 0; dx < 2; dx++)
@@ -569,9 +558,9 @@ function buildDiggerWorld(W, H) {
         render();
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; dropAt(e); });
-    canvas.addEventListener('mousemove', (e) => { if (drawing) dropAt(e); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; dropAt(e); });
+    canvas.addEventListener('pointermove', (e) => { if (drawing) dropAt(e); });
+    window.addEventListener('pointerup', () => { drawing = false; });
 
     btnStep.addEventListener('click', () => { if (!running) step(); });
     btnRun.addEventListener('click', () => {
@@ -590,7 +579,7 @@ function buildDiggerWorld(W, H) {
     });
 
     render();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -640,7 +629,7 @@ function buildDiggerWorld(W, H) {
         // If the player falls out of the world, respawn.
         if (player.y > H * TILE + 80) player = spawn();
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     canvas.addEventListener('focus', () => { focused = true; });
@@ -661,7 +650,7 @@ function buildDiggerWorld(W, H) {
     document.getElementById('btnPlayerReset').addEventListener('click', () => { player = spawn(); });
 
     render();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -793,7 +782,7 @@ function buildDiggerWorld(W, H) {
         if (frame % 4 === 0) stepFalling(world);
 
         render();
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     canvas.addEventListener('focus', () => { focused = true; });
@@ -810,19 +799,19 @@ function buildDiggerWorld(W, H) {
         if (h) selectMaterial(h.id);
     });
     canvas.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
-    canvas.addEventListener('mousemove', (e) => {
-        const r = canvas.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
+    canvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(canvas, e);
+        mouse.x = at.x;
+        mouse.y = at.y;
         mouse.inside = true;
     });
-    canvas.addEventListener('mouseleave', () => { mouse.inside = false; });
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerleave', () => { mouse.inside = false; });
+    canvas.addEventListener('pointerdown', (e) => {
         canvas.focus();
         drag = e.button === 2 ? 'place' : 'mine';
         editAt();
     });
-    window.addEventListener('mouseup', () => { drag = null; });
+    window.addEventListener('pointerup', () => { drag = null; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     HOTBAR.forEach(h => {
@@ -834,5 +823,5 @@ function buildDiggerWorld(W, H) {
     });
 
     selectMaterial(1);
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();

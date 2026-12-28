@@ -2,21 +2,6 @@
 // EXPERT DEMOS - INTERACTIVE EXAMPLES
 // ===================================
 
-// Scroll to top functionality
-const scrollToTopBtn = document.getElementById('scrollToTop');
-if (scrollToTopBtn) {
-    scrollToTopBtn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    window.addEventListener('scroll', () => {
-        scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-
-    scrollToTopBtn.style.opacity = '0';
-    scrollToTopBtn.style.transition = 'opacity 0.3s';
-}
-
 // ===================================
 // DEMO 1: QuadTree
 // ===================================
@@ -144,10 +129,10 @@ if (quadtreeCanvas) {
         points.length = 0;
     });
 
-    quadtreeCanvas.addEventListener('mousemove', (e) => {
-        const rect = quadtreeCanvas.getBoundingClientRect();
-        mousePos.x = e.clientX - rect.left;
-        mousePos.y = e.clientY - rect.top;
+    quadtreeCanvas.addEventListener('pointermove', (e) => {
+        const at = canvasPoint(quadtreeCanvas, e);
+        mousePos.x = at.x;
+        mousePos.y = at.y;
     });
 
     function animateQuadtree() {
@@ -191,7 +176,7 @@ if (quadtreeCanvas) {
 
         info.textContent = `Total points: ${points.length} | Found in range: ${found.length}`;
 
-        requestAnimationFrame(animateQuadtree);
+        nextFrame(quadtreeCanvas, animateQuadtree, 60);
     }
 
     // Add initial points
@@ -329,9 +314,9 @@ if (poolingCanvas) {
     });
 
     poolingCanvas.addEventListener('click', (e) => {
-        const rect = poolingCanvas.getBoundingClientRect();
+        const at = canvasPoint(poolingCanvas, e);
         for (let i = 0; i < 10; i++) {
-            spawnObject(e.clientX - rect.left, e.clientY - rect.top);
+            spawnObject(at.x, at.y);
         }
     });
 
@@ -369,7 +354,7 @@ if (poolingCanvas) {
 
         ctx.globalAlpha = 1;
 
-        requestAnimationFrame(animatePooling);
+        nextFrame(poolingCanvas, animatePooling, 60);
     }
 
     animatePooling();
@@ -547,19 +532,19 @@ if (tilemapCanvas) {
 
     let isDrawing = false;
 
-    tilemapCanvas.addEventListener('mousedown', () => {
+    tilemapCanvas.addEventListener('pointerdown', () => {
         isDrawing = true;
     });
 
-    tilemapCanvas.addEventListener('mouseup', () => {
+    tilemapCanvas.addEventListener('pointerup', () => {
         isDrawing = false;
     });
 
-    tilemapCanvas.addEventListener('mousemove', (e) => {
+    tilemapCanvas.addEventListener('pointermove', (e) => {
         if (isDrawing) {
-            const rect = tilemapCanvas.getBoundingClientRect();
-            const x = Math.floor((e.clientX - rect.left) / tileSize);
-            const y = Math.floor((e.clientY - rect.top) / tileSize);
+            const at = canvasPoint(tilemapCanvas, e);
+            const x = Math.floor(at.x / tileSize);
+            const y = Math.floor(at.y / tileSize);
 
             if (x >= 0 && x < cols && y >= 0 && y < rows) {
                 tilemap[y][x] = currentTile;
@@ -568,9 +553,9 @@ if (tilemapCanvas) {
     });
 
     tilemapCanvas.addEventListener('click', (e) => {
-        const rect = tilemapCanvas.getBoundingClientRect();
-        const x = Math.floor((e.clientX - rect.left) / tileSize);
-        const y = Math.floor((e.clientY - rect.top) / tileSize);
+        const at = canvasPoint(tilemapCanvas, e);
+        const x = Math.floor(at.x / tileSize);
+        const y = Math.floor(at.y / tileSize);
 
         if (x >= 0 && x < cols && y >= 0 && y < rows) {
             tilemap[y][x] = currentTile;
@@ -624,7 +609,7 @@ if (tilemapCanvas) {
         const tileNames = {0: 'Empty', 1: 'Grass', 2: 'Wall', 3: 'Water'};
         info.textContent = `Current: ${tileNames[currentTile]} | Grass: ${counts[1]} | Wall: ${counts[2]} | Water: ${counts[3]}`;
 
-        requestAnimationFrame(animateTilemap);
+        nextFrame(tilemapCanvas, animateTilemap, 60);
     }
 
     animateTilemap();
@@ -893,7 +878,7 @@ if (soundCanvas) {
 
         info.textContent = `Sources: ${soundSources.length} | Obstacles: ${obstacles.length} | Sound: ${soundEnabled ? 'ON' : 'OFF'} | Listener: (${Math.floor(listener.position.x)}, ${Math.floor(listener.position.y)})`;
 
-        requestAnimationFrame(animateSound);
+        nextFrame(soundCanvas, animateSound, 60);
     }
 
     animateSound();
@@ -1097,7 +1082,7 @@ if (networkCanvas) {
 
         info.textContent = `Pending Inputs: ${player.pendingInputs.length} | Prediction: ${usePrediction ? 'Enabled' : 'Disabled'}`;
 
-        requestAnimationFrame(animateNetwork);
+        nextFrame(networkCanvas, animateNetwork, 60);
     }
 
     animateNetwork();
@@ -1288,7 +1273,7 @@ if (noiseCanvas) {
 
     function animateNoise() {
         info.textContent = `Scale: ${scale.toFixed(3)} | Heightmap: ${showHeightmap ? 'ON' : 'OFF'} | Contours: ${showContours ? 'ON' : 'OFF'}`;
-        requestAnimationFrame(animateNoise);
+        nextFrame(noiseCanvas, animateNoise, 60);
     }
 
     animateNoise();
@@ -1512,7 +1497,7 @@ if (ecsCanvas) {
 
         info.textContent = `Total Entities: ${world.entities.length} | Moving: ${movingEntities} | Static: ${staticEntities}`;
 
-        requestAnimationFrame(animateECS);
+        nextFrame(ecsCanvas, animateECS, 60);
     }
 
     animateECS();

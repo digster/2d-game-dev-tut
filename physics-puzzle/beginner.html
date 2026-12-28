@@ -547,7 +547,10 @@ function predict(launchVel, steps) {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters:
          utils.js (Vector2D / clearCanvas / clamp) and the engine globals must

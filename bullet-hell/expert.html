@@ -274,7 +274,7 @@ class BHBulletPool {
                 only looks at the 3×3 cells around you — a couple dozen candidates instead of thousands.
                 <strong>Click, move, and toggle the hash</strong> to watch "checks this frame" collapse.
             </p>
-            <div class="diagram"><canvas id="bhHashCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhHashCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="440" height="440"></canvas></div>
             <div class="controls">
                 <label class="bh-slider"><input type="checkbox" id="bhHashOn" checked> use spatial hash</label>
             </div>
@@ -387,7 +387,7 @@ ctx.fill();   // one fill for the whole store</code></pre>
                 rendering — with a live fps + work-ms readout. <strong>Click, crank the slider, and dodge.</strong>
                 The meter should stay under the green 60&nbsp;fps line the whole way up.
             </p>
-            <div class="diagram"><canvas id="bhStressCanvas" class="bh-canvas" width="440" height="440"></canvas></div>
+            <div class="diagram"><canvas id="bhStressCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Shift:Slow" class="bh-canvas" width="440" height="440"></canvas></div>
             <div class="controls">
                 <span class="bh-slider">fire rate
                     <input type="range" id="bhStressRate" min="1" max="24" step="1" value="12">
@@ -455,7 +455,11 @@ const hash = new BHSpatialHash(36);
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies + engine. (No field.js/emitter.js: this tier builds its own
          stores — that's the lesson.) -->
@@ -464,13 +468,5 @@ const hash = new BHSpatialHash(36);
     <script src="engine/loop.js"></script>
     <script src="engine/render.js"></script>
     <script src="expert-demos.js"></script>
-
-    <script>
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-        window.addEventListener('scroll', () => { scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-    </script>
 </body>
 </html>

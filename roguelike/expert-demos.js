@@ -13,15 +13,6 @@
 //   shared/utils.js, engine/{seeded-rng,grid,actors,dungeon,vision}.js
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 const ACTION = 100;   // every action costs 100 energy
 
 // --- A tiny item ECS --------------------------------------------------------
@@ -150,9 +141,9 @@ function readExpSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         ents.push({ x: player.x, y: player.y, ch: '@', color: RL.player });
         rlDrawEntities(ctx, 0, 0, cell, ents);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -202,9 +193,9 @@ function readExpSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         ctx.fillText((player.equip.weapon ? player.equip.weapon.name : 'unarmed')
             + ' / ' + (player.equip.armor ? player.equip.armor.name : 'no armor'), canvas.width / 2, canvas.height / 2 + 40);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -269,9 +260,9 @@ function readExpSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         rlDrawEntities(ctx, 0, 0, cell, [{ x: player.x, y: player.y, ch: '@', color: player.hp > 0 ? RL.player : RL.dim }]);
         if (player.hp > 0) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -332,9 +323,9 @@ function readExpSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
             ctx.fillStyle = RL.accent; ctx.fillRect(px, py, Math.max(0, Math.round(w * Math.min(1, a.energy / ACTION))), 3);
         }
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -420,9 +411,9 @@ function readExpSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         ctx.font = '10px "Courier New", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
         for (const m of monsters) { ctx.fillStyle = m.color; ctx.fillText(m.label, m.x * cell + cell / 2, m.y * cell - 1); }
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -579,7 +570,7 @@ function readExpSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         for (const m of monsters) if (!m.dead && vis[level.idx(m.x, m.y)]) rlHpBar(ctx, 0, 0, cell, m.x, m.y, m.hp / m.maxHp, RL.bad);
         if (!player.dead) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();

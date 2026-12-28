@@ -24,18 +24,6 @@
 // scoped inside the IIFEs, so nothing shadows a shared/utils.js global.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // DEMO 1 — gridGlyphDemo
 // A hand-built room. Walk the @ around with the keys; walls stop you. Proves
@@ -84,9 +72,9 @@
         drawGlyphGrid(ctx, level, { cell, showGrid: linesCb.checked });
         rlDrawEntities(ctx, 0, 0, cell, rlEntityList([player], player));
         rlFocusHint(ctx, W, H, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -170,7 +158,7 @@
     }
 
     function render(now) {
-        const dt = now - lastT; lastT = now;
+        const dt = Math.min(now - lastT, 100); lastT = now;   // no jump after the demo was off-screen
         // Real-time goblin only advances once the demo is focused (so it doesn't
         // catch you before you've read the instructions), but then it ignores input.
         if (focus.focused && !gobRT.caught) {
@@ -184,9 +172,9 @@
         panel(leftOx, 'REAL-TIME', RL.bad, gobRT);
         panel(rightOx, 'TURN-BASED', RL.accent, gobTB);
         rlFocusHint(ctx, W, H, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -245,9 +233,9 @@
         rlDrawEntities(ctx, 0, 0, cell, rlEntityList(actors, player));
         for (const d of dummies) if (!d.dead) rlHpBar(ctx, 0, 0, cell, d.x, d.y, d.hp / d.maxHp, RL.bad);
         rlFocusHint(ctx, W, H, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -322,9 +310,9 @@
         if (!rat.dead) rlHpBar(ctx, 0, 0, cell, rat.x, rat.y, rat.hp / rat.maxHp, RL.bad);
         if (!player.dead) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, W, H, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -440,7 +428,7 @@
         if (!rat.dead) rlHpBar(ctx, 0, 0, cell, rat.x, rat.y, rat.hp / rat.maxHp, RL.bad);
         if (!player.dead) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, W, H, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();

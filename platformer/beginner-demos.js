@@ -28,18 +28,6 @@
 // (honouring the resolver's sub-tile contract).
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---- Shared draw helpers (pf-prefixed; no collision with utils/engine) ------
 
 // Draw the player as a filled box with a 3px lit top edge, so "which way is up"
@@ -130,7 +118,7 @@ function pfFocusHint(ctx, w, h, focused) {
             + ` · physics runs at a fixed 60 Hz`;
     }
 
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -188,7 +176,7 @@ function pfFocusHint(ctx, w, h, focused) {
             + ` · move with arrows / WASD · the box stops flush — and you can SLIDE along a wall`;
     }
 
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -256,7 +244,7 @@ function pfFocusHint(ctx, w, h, focused) {
             + ` · vy = ${vy.toFixed(0)} px/s · jump height ≈ ${heightPx.toFixed(0)} px (${(heightPx / TS).toFixed(1)} tiles)`;
     }
 
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -348,7 +336,7 @@ function pfFocusHint(ctx, w, h, focused) {
             + ` · let go and watch friction bring the cyan box down`;
     }
 
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -450,5 +438,5 @@ function pfFocusHint(ctx, w, h, focused) {
               + ` · ←/→ run, ↑/Space jump, mind the pit, reach the gold flag`;
     }
 
-    pfLoop(update, render).start();
+    pfLoop(update, render, { canvas }).start();
 })();

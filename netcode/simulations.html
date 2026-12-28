@@ -139,7 +139,7 @@
             </p>
 
             <div class="diagram">
-                <canvas id="masterCanvas" width="780" height="280"></canvas>
+                <canvas id="masterCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="780" height="280"></canvas>
             </div>
 
             <div class="controls">
@@ -504,7 +504,11 @@ function verify(history: Ball[][]): boolean {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order. Versioned script tag dodges http.server's aggressive cache. -->
     <script src="../shared/utils.js"></script>

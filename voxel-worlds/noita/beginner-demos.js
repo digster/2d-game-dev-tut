@@ -11,17 +11,6 @@
 // here are deliberately Noita-specific (noi*/NOI_*) to stay clear of those.
 // =============================================================================
 
-(function noiSetupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // --- Materials --------------------------------------------------------------
 // Deliberately tiny — the Noita Beginner tier is just air, sand, wall. Liquids,
 // gases and fire arrive in the Intermediate tier.
@@ -160,12 +149,12 @@ function noiMouseCell(canvas, e, W, H) {
         info.innerHTML = `${W}×${H} = <strong>${(W * H).toLocaleString()}</strong> pixels · ` +
             `sand: <strong>${countSand().toLocaleString()}</strong> · ` +
             `click &amp; drag to pour — every pixel runs the rule, every frame`;
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
-    canvas.addEventListener('mousemove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
+    canvas.addEventListener('pointermove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
+    window.addEventListener('pointerup', () => { drawing = false; });
 
     const sizes = [['btnEngineBrushS', 3], ['btnEngineBrushM', 6], ['btnEngineBrushL', 11]];
     function selectBrush(id, r) {
@@ -176,7 +165,7 @@ function noiMouseCell(canvas, e, W, H) {
     document.getElementById('btnEngineClear').addEventListener('click', () => grid.fill(NOI_AIR));
     selectBrush('btnEngineBrushM', 6);
 
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -269,7 +258,7 @@ function noiMouseCell(canvas, e, W, H) {
             `<strong>${moving}</strong> grains will move next Step`;
     }
     function step() { stepSand(grid, W, H, frame++); render(); }
-    function loop() { if (running) step(); requestAnimationFrame(loop); }
+    function loop() { if (running) step(); nextFrame(canvas, loop, 60); }
 
     document.getElementById('btnRuleStep').addEventListener('click', () => { if (!running) step(); });
     document.getElementById('btnRuleRun').addEventListener('click', () => {
@@ -284,7 +273,7 @@ function noiMouseCell(canvas, e, W, H) {
 
     build();
     render();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -319,7 +308,7 @@ function noiMouseCell(canvas, e, W, H) {
             : `<strong style="color:#66bb6a">CORRECT bottom-up scan</strong> — ` +
               `each grain is visited before the cell below it, so it moves exactly ` +
               `one row per frame. You can see the stream fall.`;
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
     document.getElementById('btnOrderToggle').addEventListener('click', () => {
@@ -330,7 +319,7 @@ function noiMouseCell(canvas, e, W, H) {
     });
     document.getElementById('btnOrderReset').addEventListener('click', () => grid.fill(NOI_AIR));
 
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();
 
 // =============================================================================
@@ -378,12 +367,12 @@ function noiMouseCell(canvas, e, W, H) {
         stepSand(grid, W, H, frame++);
         stepSand(grid, W, H, frame++);
         render(grid);
-        requestAnimationFrame(loop);
+        nextFrame(canvas, loop, 60);
     }
 
-    canvas.addEventListener('mousedown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
-    canvas.addEventListener('mousemove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
-    window.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; mouse = noiMouseCell(canvas, e, W, H); });
+    canvas.addEventListener('pointermove', (e) => { mouse = noiMouseCell(canvas, e, W, H); });
+    window.addEventListener('pointerup', () => { drawing = false; });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
     const tools = [['btnBucketSand', NOI_SAND], ['btnBucketWall', NOI_WALL], ['btnBucketErase', NOI_AIR]];
@@ -399,5 +388,5 @@ function noiMouseCell(canvas, e, W, H) {
     selectTool('btnBucketSand', NOI_SAND);
 
     buildBucket();
-    requestAnimationFrame(loop);
+    nextFrame(canvas, loop, 60);
 })();

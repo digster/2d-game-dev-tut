@@ -84,7 +84,7 @@
                 <span class="pf-key">↑</span>/<span class="pf-key">Space</span> jump.
             </p>
             <div class="diagram">
-                <canvas id="pfCoyoteCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfCoyoteCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCoyoteOn" checked> coyote time</label>
@@ -129,7 +129,7 @@ if (jumpPressed &amp;&amp; canJump) { vy = -JUMP; coyoteLeft = 0; }</code></pre>
                 just before landing; with buffering on, the player flashes purple while a press is queued.
             </p>
             <div class="diagram">
-                <canvas id="pfBufferCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfBufferCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfBufferOn" checked> jump buffer</label>
@@ -176,7 +176,7 @@ if (bufferLeft > 0 &amp;&amp; (onGround || coyoteLeft > 0)) {
                 them. <span class="pf-key">↑</span>/<span class="pf-key">Space</span> to jump.
             </p>
             <div class="diagram">
-                <canvas id="pfVariableCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfVariableCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfVariableOn" checked> variable height (release to cut)</label>
@@ -221,7 +221,7 @@ if (vy >= 0) jumping = false;</code></pre>
                 the arc trail; tune the three gravities.
             </p>
             <div class="diagram">
-                <canvas id="pfGravityFeelCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfGravityFeelCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <span class="pf-slider">rise g
@@ -274,7 +274,7 @@ vy = Math.min(vy + g * dt, TERMINAL);</code></pre>
                 roughly and jump; with correction on the player flashes green when it's saved.
             </p>
             <div class="diagram">
-                <canvas id="pfCornerCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfCornerCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCornerOn" checked> corner correction (±8 px)</label>
@@ -381,7 +381,7 @@ else                state = Math.abs(vx) > 12 ? 'run' : 'idle';</code></pre>
                 <span class="pf-key">↓</span> to fast-fall.
             </p>
             <div class="diagram">
-                <canvas id="pfFeelLabCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfFeelLabCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="pfLabRaw">Raw</button>
@@ -415,7 +415,11 @@ else                state = Math.abs(vx) > 12 ? 'run' : 'idle';</code></pre>
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

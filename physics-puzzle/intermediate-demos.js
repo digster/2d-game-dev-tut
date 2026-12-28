@@ -30,16 +30,6 @@
 // pz-prefixed): pzDrawRope, pzCutBlade, pzClickCut, pzPointToSeg, pzDrawCandy.
 // =============================================================================
 
-// ---- Scroll-to-top (identical on every tier page) --------------------------
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // VERLET ENGINE: promoted to engine/constraints.js (loaded before this file).
 // PZVerletPoint, PZConstraint, pzStepRope, pzVerletArena, pzVerletBlock now live
@@ -170,7 +160,7 @@ function pzDrawCandy(ctx, p, fill = PZ.target, stroke = '#b58a2a') {
             `Euler v = (${eVx.toFixed(0)}, ${eVy.toFixed(0)}) px/s · `
             + `Verlet v = (${((vX - vPx) / dt).toFixed(0)}, ${((vY - vPy) / dt).toFixed(0)}) px/s — same motion, no v variable`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -226,7 +216,7 @@ function pzDrawCandy(ctx, p, fill = PZ.target, stroke = '#b58a2a') {
         const d = Math.hypot(bob.pos.x - anchor.pos.x, bob.pos.y - anchor.pos.y);
         hud.textContent = `length = ${d.toFixed(1)} px · rest = ${link.rest.toFixed(0)} px · drag the peg or the bob`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -287,7 +277,7 @@ function pzDrawCandy(ctx, p, fill = PZ.target, stroke = '#b58a2a') {
         for (const c of constraints) { const d = Math.hypot(c.b.pos.x - c.a.pos.x, c.b.pos.y - c.a.pos.y); maxStretch = Math.max(maxStretch, d / c.rest); }
         hud.textContent = `${+itEl.value} relaxation iteration(s) · max stretch ${((maxStretch - 1) * 100).toFixed(0)}% · drag a bead; fewer iters = stretchier`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -344,7 +334,7 @@ function pzDrawCandy(ctx, p, fill = PZ.target, stroke = '#b58a2a') {
         pzDrawCandy(ctx, bob(), PZ.ball, PZ.ballDk);
         hud.textContent = `bob speed = ${bob().speed(dt).toFixed(0)} px/s · ring touches: ${hits} · drag the bob & release to swing`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -410,7 +400,7 @@ function pzDrawCandy(ctx, p, fill = PZ.target, stroke = '#b58a2a') {
         for (const c of candies) pzDrawCandy(ctx, c, PZ.target, '#b58a2a');
         hud.textContent = `${landed}/3 candies in the bowl · swipe (or click) a rope to cut it`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -488,5 +478,5 @@ function pzDrawCandy(ctx, p, fill = PZ.target, stroke = '#b58a2a') {
         else if (cut) hud.textContent = `rope cut — did it reach the goal? (Reset to retry)`;
         else hud.textContent = `drag the candy to build a swing, then cut the rope to fling it into the goal`;
     }
-    pzLoop(update, render).start();
+    pzLoop(update, render, { canvas }).start();
 })();

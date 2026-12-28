@@ -6,17 +6,6 @@
 // drawIsoTile / pickTileFromMouse) — no copy-paste of projection logic.
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ----- shared palette + terrain helper, used across multiple demos -----
 const IM_COLORS = {
     bg: '#0d1117',
@@ -242,7 +231,7 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
             if (player.cx < 0)              { player.cx = 0;              player.dir = 1;  }
         }
         render();
-        if (walking) requestAnimationFrame(tick);
+        if (walking) nextFrame(canvas, tick);
     }
 
     function setSortMode(mode) {
@@ -262,7 +251,7 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
         document.getElementById('btnSortAnimate').textContent = walking ? '⏸ Pause walk' : '▶ Walk player through scene';
         if (walking) {
             lastTime = performance.now();
-            requestAnimationFrame(tick);
+            nextFrame(canvas, tick);
         }
     });
 
@@ -306,9 +295,9 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
     }
 
     function updateHoverFromEvent(e) {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left;
-        const my = e.clientY - r.top;
+        const at = canvasPoint(canvas, e);
+        const mx = at.x;
+        const my = at.y;
         const t = pickTileFromMouse(mx, my, camera.originX, camera.originY, effW(), effH(), map.width, map.height);
         hover = t;
         info.innerHTML = t
@@ -316,23 +305,25 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
             : 'Drag to pan, scroll to zoom, arrow keys to nudge.';
     }
 
-    canvas.addEventListener('mousedown', (e) => {
-        drag = { x: e.clientX, y: e.clientY, ox: camera.originX, oy: camera.originY };
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        drag = { x: at.x, y: at.y, ox: camera.originX, oy: camera.originY };
         canvas.style.cursor = 'grabbing';
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (drag) {
-            camera.originX = drag.ox + (e.clientX - drag.x);
-            camera.originY = drag.oy + (e.clientY - drag.y);
+            const at = canvasPoint(canvas, e);
+            camera.originX = drag.ox + (at.x - drag.x);
+            camera.originY = drag.oy + (at.y - drag.y);
         }
         updateHoverFromEvent(e);
         render();
     });
-    canvas.addEventListener('mouseup', () => {
+    canvas.addEventListener('pointerup', () => {
         drag = null;
         canvas.style.cursor = 'crosshair';
     });
-    canvas.addEventListener('mouseleave', () => {
+    canvas.addEventListener('pointerleave', () => {
         drag = null;
         hover = null;
         info.textContent = 'Drag to pan, scroll to zoom, arrow keys to nudge.';
@@ -341,9 +332,9 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
     canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         // Zoom around the mouse position so the tile under the cursor stays put.
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left;
-        const my = e.clientY - r.top;
+        const at = canvasPoint(canvas, e);
+        const mx = at.x;
+        const my = at.y;
         const prevZoom = camera.zoom;
         const next = clamp(prevZoom * (e.deltaY < 0 ? 1.1 : 1/1.1), 0.5, 2.5);
         // Adjust origin so the mouse-pointed point stays under the mouse after zoom.
@@ -428,13 +419,13 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
         }
         info.innerHTML = `Unit at <strong>(${unit.cx.toFixed(2)}, ${unit.cy.toFixed(2)})</strong>` +
             ` → target (${unit.targetX}, ${unit.targetY})`;
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
 
     canvas.addEventListener('click', (e) => {
-        const r = canvas.getBoundingClientRect();
-        const mx = e.clientX - r.left;
-        const my = e.clientY - r.top;
+        const at = canvasPoint(canvas, e);
+        const mx = at.x;
+        const my = at.y;
         const t = pickTileFromMouse(mx, my, originX, originY, tileW, tileH, map.width, map.height);
         if (t) {
             unit.targetX = t.x;
@@ -442,7 +433,7 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
         }
     });
 
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -536,21 +527,20 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
     }
 
     function getMouseLocal(e) {
-        const r = canvas.getBoundingClientRect();
-        return { x: e.clientX - r.left, y: e.clientY - r.top };
+        return canvasPoint(canvas, e);
     }
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
         const m = getMouseLocal(e);
         const d = Math.hypot(m.x - head.x, m.y - head.y);
         if (d < 20) dragging = true;
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!dragging) return;
         head = getMouseLocal(e);
         render();
     });
-    canvas.addEventListener('mouseup',   () => { dragging = false; });
-    canvas.addEventListener('mouseleave', () => { dragging = false; });
+    canvas.addEventListener('pointerup',   () => { dragging = false; });
+    canvas.addEventListener('pointerleave', () => { dragging = false; });
 
     render();
 })();
@@ -621,7 +611,7 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
         lastTime = now;
         step(dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -653,22 +643,23 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
     }
 
     function getMouseLocal(e) {
-        const r = canvas.getBoundingClientRect();
-        return { x: e.clientX - r.left, y: e.clientY - r.top };
+        return canvasPoint(canvas, e);
     }
 
-    canvas.addEventListener('mousedown', (e) => {
-        drag = { x: e.clientX, y: e.clientY, ox: camera.originX, oy: camera.originY, moved: false };
+    canvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(canvas, e);
+        drag = { x: at.x, y: at.y, ox: camera.originX, oy: camera.originY, moved: false };
     });
-    canvas.addEventListener('mousemove', (e) => {
+    canvas.addEventListener('pointermove', (e) => {
         if (!drag) return;
-        const ddx = e.clientX - drag.x;
-        const ddy = e.clientY - drag.y;
-        if (Math.abs(ddx) > 2 || Math.abs(ddy) > 2) drag.moved = true;
+        const at = canvasPoint(canvas, e);
+        const ddx = at.x - drag.x;
+        const ddy = at.y - drag.y;
+        if (Math.hypot(ddx, ddy) > 6) drag.moved = true;    // fingers wobble more than a mouse
         camera.originX = drag.ox + ddx;
         camera.originY = drag.oy + ddy;
     });
-    canvas.addEventListener('mouseup', (e) => {
+    canvas.addEventListener('pointerup', (e) => {
         // If the user didn't really drag, treat this as a click → move unit.
         if (drag && !drag.moved) {
             const m = getMouseLocal(e);
@@ -683,7 +674,7 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
         }
         drag = null;
     });
-    canvas.addEventListener('mouseleave', () => { drag = null; });
+    canvas.addEventListener('pointerleave', () => { drag = null; });
     canvas.addEventListener('wheel', (e) => {
         e.preventDefault();
         const m = getMouseLocal(e);
@@ -707,7 +698,7 @@ function drawUnit(ctx, cx, cy, tileW, tileH, originX, originY, color, facing = n
         e.target.textContent = showDebugPath ? 'Hide debug path' : 'Show debug path';
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -873,7 +864,7 @@ function drawWalker(ctx, sx, sy, frame, color = IM_COLORS.player, extras = {}) {
         lastT = now;
         if (playing) clipUpdate(clip, dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -925,7 +916,7 @@ function drawWalker(ctx, sx, sy, frame, color = IM_COLORS.player, extras = {}) {
             (playing ? 'Playing.' : 'Paused — use Step or the scrubber.');
     }
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -991,7 +982,7 @@ function drawWalker(ctx, sx, sy, frame, color = IM_COLORS.player, extras = {}) {
         lastT = now;
         update(dt);
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -1049,7 +1040,7 @@ function drawWalker(ctx, sx, sy, frame, color = IM_COLORS.player, extras = {}) {
         transition('idle');
     });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -1079,7 +1070,7 @@ function drawWalker(ctx, sx, sy, frame, color = IM_COLORS.player, extras = {}) {
         elapsed += dt;
         if (elapsed >= duration + 0.5) elapsed = 0;
         render();
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function render() {
@@ -1169,5 +1160,5 @@ function drawWalker(ctx, sx, sy, frame, color = IM_COLORS.player, extras = {}) {
     document.getElementById('btnEasingSlower')?.addEventListener('click',  () => { duration = Math.min(4, duration + 0.5); elapsed = 0; });
     document.getElementById('btnEasingFaster')?.addEventListener('click',  () => { duration = Math.max(0.5, duration - 0.5); elapsed = 0; });
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

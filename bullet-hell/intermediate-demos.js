@@ -102,7 +102,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         hud.textContent = `volleys = ${em.volleys} · live = ${field.count} · `
             + `interval = ${ivEl.value} ms · ${em.enabled ? 'firing' : 'paused'}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -150,7 +150,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         hud.textContent = `${+arcEl.value >= 360 ? 'RING' : 'FAN'} of ${nEl.value} · `
             + `each bullet vel = fromAngle(θ) · speed · live = ${field.count}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -203,7 +203,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         hud.textContent = `${armsEl.value} arm(s) · spin ${spinEl.value}°/s · `
             + `a spiral is a ring whose base angle rotates · live = ${field.count}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -261,7 +261,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         if (arcVal) arcVal.textContent = arcEl.value + '°';
         hud.innerHTML = `aim = atan2(player − emitter) · grazes = <b style="color:#7CF2C8">${grazes}</b> · live = ${field.count}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -326,7 +326,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         hud.innerHTML = `r = |cos(${kEl.value}·θ)| → <b>${petals}</b> petals`
             + ` · live = ${field.count}${layerCb.checked ? ' · 2 layers (interference)' : ''}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -388,7 +388,7 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         hud.innerHTML = `turn = ${turnEl.value}°/s · accel = ${accelEl.value} px/s² · `
             + `grazes = <b style="color:#7CF2C8">${grazes}</b>`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -491,5 +491,5 @@ function bhFocusHint(ctx, bounds, focused, msg) {
         hud.innerHTML = `pattern <b style="color:#4fc3f7">${p.name}</b> (${left}s) · `
             + `score <b style="color:#7CF2C8">${score}</b> · graze +100 / hit −300`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();

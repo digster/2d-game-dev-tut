@@ -175,7 +175,7 @@ pfLoop(update, render).start();</code></pre>
                 returns.
             </p>
             <div class="diagram">
-                <canvas id="pfCollisionCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfCollisionCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <label class="pf-slider"><input type="checkbox" id="pfCollisionGrid"> show tile grid</label>
@@ -245,7 +245,7 @@ function moveAndCollide(box: AABB, vx: number, vy: number, map: TileMap): Hit {
                 revisit in the next tier.
             </p>
             <div class="diagram">
-                <canvas id="pfJumpCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfJumpCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <span class="pf-slider">gravity
@@ -321,7 +321,7 @@ function update(dt: number): void {
                 the three knobs and find a feel you like.
             </p>
             <div class="diagram">
-                <canvas id="pfRunCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfRunCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <span class="pf-slider">acceleration
@@ -384,7 +384,7 @@ moveAndCollide(box, vx * dt, 0, map);</code></pre>
                 <span class="pf-key">↑</span> / <span class="pf-key">Space</span> jump.
             </p>
             <div class="diagram">
-                <canvas id="pfFirstCanvas" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
+                <canvas id="pfFirstCanvas" data-keys="ArrowLeft ArrowRight Space:Jump" class="pf-canvas" width="640" height="384" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="pfFirstReset">↻ Reset</button>
@@ -470,7 +470,11 @@ moveAndCollide(box, vx * dt, 0, map);</code></pre>
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Dependencies, then the engine, then this tier's demos. Order matters:
          utils.js (clearCanvas/clamp) and the engine globals must exist before

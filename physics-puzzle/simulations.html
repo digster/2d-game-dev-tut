@@ -305,7 +305,10 @@ pzStepWorld(bodies, joints, 0, GRAVITY, dt);    // the engine does the rest</cod
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Dependencies, then BOTH physics families (rigid + Verlet constraints), then
          this tier's demos. The broadphase/sleeping/soft-body/fluid code is inline

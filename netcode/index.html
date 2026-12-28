@@ -351,7 +351,9 @@
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
 
     <!-- Load the helpers so the self-check below can prove they exist.
          Tier pages will load these too; they're idempotent (just class
@@ -360,17 +362,6 @@
     <script src="net/fake-network.js"></script>
 
     <script>
-        // Scroll-to-top behavior. Identical to every other track landing page.
-        const scrollToTopBtn = document.getElementById('scrollToTop');
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
-
         // Locked tier cards must not navigate. We don't even give them an
         // href (anchors with no href just behave as inert), but the
         // .locked-link nav button at the top does have one, so intercept.

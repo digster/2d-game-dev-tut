@@ -304,7 +304,7 @@ function update(car: Car, throttle: number, steer: number, dt: number): void {
             </p>
 
             <div class="diagram">
-                <canvas id="kinematicCanvas" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="kinematicCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnKinematicReset">Reset</button>
@@ -592,7 +592,7 @@ function stampSkidMarks(car: Car, w: number = 28, h: number = 14): void {
 
             <h3>The sandbox</h3>
             <div class="diagram">
-                <canvas id="parkingLotCanvas" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="parkingLotCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnParkingReset">Reset</button>
@@ -632,7 +632,11 @@ function stampSkidMarks(car: Car, w: number = 28, h: number = 14): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this subdirectory. -->
     <script src="../shared/utils.js"></script>

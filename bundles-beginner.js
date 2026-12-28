@@ -342,6 +342,76 @@ function clamp(value, min, max) {
  */
 function randomFloat(min, max) {
     return Math.random() * (max - min) + min;
+}`,
+
+    canvasPoint: `/**
+ * Where a mouse, pen or touch event happened, in the canvas's own drawing coordinates.
+ *
+ * \`event.clientX - rect.left\` alone is not enough: CSS can show an 800px-wide canvas at 300px
+ * on a phone, and the canvas has a border. This removes the border, then scales the shown size
+ * back up to the drawing size.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @param {{clientX: number, clientY: number}} event - Any mouse or pointer event
+ * @returns {Vector2D}
+ */
+function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}`,
+
+    frameSchedulers: `const frameSchedulers = new WeakMap();`,
+
+    nextFrame: `/**
+ * requestAnimationFrame for demos, with two extras:
+ *
+ *  1. It sleeps while the canvas is off-screen. A lesson page holds many demos, and running all
+ *     of them at once wastes battery and slows down the one being used.
+ *  2. An optional frame rate limit. A demo that moves "a bit every frame" runs 2.4x too fast on
+ *     a 144 Hz screen; \`nextFrame(canvas, animate, 60)\` keeps it at the speed it was made for.
+ *     Demos that multiply by delta time do not need the limit.
+ *
+ * Use it exactly like requestAnimationFrame, at the end of the animation function.
+ *
+ * @param {HTMLCanvasElement} canvas - The canvas the demo draws on
+ * @param {(now: number) => void} callback - The animation function
+ * @param {number} [fps] - Highest frame rate to run at (default: every screen refresh)
+ */
+function nextFrame(canvas, callback, fps = Infinity) {
+    let scheduler = frameSchedulers.get(canvas);
+    if (!scheduler) {
+        scheduler = { visible: true, queue: new Map(), due: new WeakMap(), raf: 0 };
+        frameSchedulers.set(canvas, scheduler);
+        const wake = () => {
+            if (scheduler.visible && scheduler.queue.size && !scheduler.raf) scheduler.raf = requestAnimationFrame(run);
+        };
+        const run = (now) => {
+            scheduler.raf = 0;
+            if (!scheduler.visible) return;             // callbacks stay queued until we scroll back
+            const batch = [...scheduler.queue];
+            scheduler.queue.clear();
+            for (const [callback, fps] of batch) {
+                const due = scheduler.due.get(callback) ?? now;
+                if (now < due - 2) {                    // too early (2ms of slack for uneven frames)
+                    scheduler.queue.set(callback, fps);
+                    continue;
+                }
+                scheduler.due.set(callback, Math.max(due + 1000 / fps, now));
+                callback(now);
+            }
+            wake();
+        };
+        scheduler.wake = wake;
+        new IntersectionObserver((entries) => {
+            scheduler.visible = entries.at(-1).isIntersecting;
+            wake();
+        }, { rootMargin: '100px' }).observe(canvas);
+    }
+    scheduler.queue.set(callback, fps);
+    scheduler.wake();
 }`
 };
 
@@ -359,8 +429,8 @@ const DEMO_HTML = {
     },
     vectorPlayground: {
         title: "Vector Playground Demo",
-        deps: ["Vector2D","drawVector","drawGrid","clearCanvas","clamp","randomFloat"],
-        canvasTag: `<canvas id="vectorPlayground" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","drawVector","drawGrid","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="vectorPlayground" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddObject">Add Moving Object</button>
     <button id="btnClearObjects">Clear All</button>
@@ -368,8 +438,8 @@ const DEMO_HTML = {
     },
     normalize: {
         title: "Vector Normalization Demo",
-        deps: ["Vector2D","drawGrid","clearCanvas","clamp"],
-        canvasTag: `<canvas id="normalizeDemo" width="800" height="400"></canvas>`,
+        deps: ["Vector2D","drawGrid","clearCanvas","clamp","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="normalizeDemo" data-keys="w a s d" width="800" height="400"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnToggleNormalize">Toggle Normalization</button>
 </div>
@@ -377,13 +447,13 @@ const DEMO_HTML = {
     },
     dotProduct: {
         title: "Dot Product Demo",
-        deps: ["Vector2D","drawVector","drawGrid","clearCanvas"],
+        deps: ["Vector2D","drawVector","drawGrid","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="dotProductDemo" width="800" height="400"></canvas>`,
         controlsHTML: `<div id="dotInfo" class="info-display">Move your mouse to see the dot product change</div>`
     },
     advancedVector: {
         title: "Advanced Vector Operations Demo",
-        deps: ["Vector2D","drawVector","clearCanvas"],
+        deps: ["Vector2D","drawVector","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="advancedVectorDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnChaseDemo">Enemy Chase Player</button>
@@ -395,7 +465,7 @@ const DEMO_HTML = {
     },
     trig: {
         title: "Trigonometry Demo",
-        deps: ["Vector2D","clearCanvas"],
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="trigDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnOrbit">Circular Orbit</button>
@@ -407,7 +477,7 @@ const DEMO_HTML = {
     },
     advancedTrig: {
         title: "Advanced Trigonometry Demo",
-        deps: ["Vector2D","drawVector","clearCanvas"],
+        deps: ["Vector2D","drawVector","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="advancedTrigDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSpiralDemo">Spiral Motion</button>
@@ -420,7 +490,7 @@ const DEMO_HTML = {
     },
     easing: {
         title: "Easing Functions Demo",
-        deps: ["clearCanvas"],
+        deps: ["clearCanvas","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="easingDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnLinear">Linear</button>
@@ -435,8 +505,8 @@ const DEMO_HTML = {
     },
     game: {
         title: "Simple Game Demo",
-        deps: ["Vector2D","clearCanvas","clamp","randomFloat"],
-        canvasTag: `<canvas id="gameDemo" width="800" height="600"></canvas>`,
+        deps: ["Vector2D","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="gameDemo" data-keys="w a s d" width="800" height="600"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddEnemy">Add Enemy</button>
     <button id="btnResetGame">Reset Game</button>
@@ -445,7 +515,7 @@ const DEMO_HTML = {
     },
     homingMissile: {
         title: "Homing Missile Demo",
-        deps: ["Vector2D","clearCanvas","randomFloat"],
+        deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="homingMissileDemo" width="800" height="600"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnLaunchMissile">Launch Missile</button>
@@ -457,7 +527,7 @@ const DEMO_HTML = {
     },
     matrix: {
         title: "Matrix Transformations Demo",
-        deps: ["Vector2D","Matrix2D","drawGrid","clearCanvas"],
+        deps: ["Vector2D","Matrix2D","drawGrid","clearCanvas","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="matrixDemo" width="800" height="400"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnRotate">Rotate</button>
@@ -623,33 +693,33 @@ function animate() {
         ctx.fill();
     }
 
-    requestAnimationFrame(animate);
+    nextFrame(playgroundCanvas, animate, 60);
 }
 
-playgroundCanvas.addEventListener('mousedown', (e) => {
-    const rect = playgroundCanvas.getBoundingClientRect();
+playgroundCanvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(playgroundCanvas, e);
     dragStart = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        currentX: e.clientX - rect.left,
-        currentY: e.clientY - rect.top
+        x: at.x,
+        y: at.y,
+        currentX: at.x,
+        currentY: at.y
     };
     isDragging = true;
 });
 
-playgroundCanvas.addEventListener('mousemove', (e) => {
+playgroundCanvas.addEventListener('pointermove', (e) => {
     if (isDragging && dragStart) {
-        const rect = playgroundCanvas.getBoundingClientRect();
-        dragStart.currentX = e.clientX - rect.left;
-        dragStart.currentY = e.clientY - rect.top;
+        const at = canvasPoint(playgroundCanvas, e);
+        dragStart.currentX = at.x;
+        dragStart.currentY = at.y;
     }
 });
 
-playgroundCanvas.addEventListener('mouseup', (e) => {
+playgroundCanvas.addEventListener('pointerup', (e) => {
     if (isDragging && dragStart) {
-        const rect = playgroundCanvas.getBoundingClientRect();
-        const endX = e.clientX - rect.left;
-        const endY = e.clientY - rect.top;
+        const at = canvasPoint(playgroundCanvas, e);
+        const endX = at.x;
+        const endY = at.y;
 
         const vx = (endX - dragStart.x) * 0.1;
         const vy = (endY - dragStart.y) * 0.1;
@@ -740,7 +810,7 @@ function animateNormalize() {
     ctx.font = '14px Arial';
     ctx.fillText('Player', player.x - 20, player.y - 30);
 
-    requestAnimationFrame(animateNormalize);
+    nextFrame(normalizeCanvas, animateNormalize, 60);
 }
 
 animateNormalize();`,
@@ -752,10 +822,10 @@ const center = new Vector2D(400, 200);
 const forward = new Vector2D(1, 0);
 let mousePos = new Vector2D(600, 200);
 
-dotCanvas.addEventListener('mousemove', (e) => {
-    const rect = dotCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+dotCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(dotCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 function animateDot() {
@@ -802,7 +872,7 @@ function animateDot() {
         info.textContent = 'Target is behind';
     }
 
-    requestAnimationFrame(animateDot);
+    nextFrame(dotCanvas, animateDot, 60);
 }
 
 animateDot();`,
@@ -819,9 +889,8 @@ let enemy = new Vector2D(100, 100);
 let ball = new Vector2D(200, 200);
 let ballVelocity = new Vector2D(5, 3);
 
-advancedVectorCanvas.addEventListener('mousemove', (e) => {
-    const rect = advancedVectorCanvas.getBoundingClientRect();
-    mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+advancedVectorCanvas.addEventListener('pointermove', (e) => {
+    mousePos = canvasPoint(advancedVectorCanvas, e);
     player = mousePos.copy();
 });
 
@@ -1012,7 +1081,7 @@ function animateAdvancedVector() {
         info.textContent = 'Ball reflects off walls using vector reflection!';
     }
 
-    requestAnimationFrame(animateAdvancedVector);
+    nextFrame(advancedVectorCanvas, animateAdvancedVector, 60);
 }
 
 animateAdvancedVector();`,
@@ -1024,10 +1093,10 @@ let mode = 'orbit';
 let time = 0;
 let mousePos = new Vector2D(400, 250);
 
-trigCanvas.addEventListener('mousemove', (e) => {
-    const rect = trigCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+trigCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(trigCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 // Button handlers
@@ -1288,7 +1357,7 @@ function animateTrig() {
         info.textContent = \`Projectile arc: Launch angle \${angleDeg}°, Initial velocity \${v0.toFixed(1)}. Move mouse to aim!\`;
     }
 
-    requestAnimationFrame(animateTrig);
+    nextFrame(trigCanvas, animateTrig, 60);
 }
 
 animateTrig();`,
@@ -1316,9 +1385,8 @@ let enemy = {
     range: 150
 };
 
-advancedTrigCanvas.addEventListener('mousemove', (e) => {
-    const rect = advancedTrigCanvas.getBoundingClientRect();
-    mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+advancedTrigCanvas.addEventListener('pointermove', (e) => {
+    mousePos = canvasPoint(advancedTrigCanvas, e);
 });
 
 // Button handlers
@@ -1602,7 +1670,7 @@ function animateAdvancedTrig() {
         info.textContent = 'Move mouse: Converts any angle to one of 8 sprite directions!';
     }
 
-    requestAnimationFrame(animateAdvancedTrig);
+    nextFrame(advancedTrigCanvas, animateAdvancedTrig, 60);
 }
 
 animateAdvancedTrig();`,
@@ -1770,7 +1838,7 @@ function animateEasing() {
         info.textContent = \`\${currentEasing}: See how the movement feels different with easing!\`;
     }
 
-    requestAnimationFrame(animateEasing);
+    nextFrame(easingCanvas, animateEasing, 60);
 }
 
 animateEasing();`,
@@ -1874,9 +1942,9 @@ window.addEventListener('keyup', (e) => {
 });
 
 gameCanvas.addEventListener('click', (e) => {
-    const rect = gameCanvas.getBoundingClientRect();
-    const targetX = e.clientX - rect.left;
-    const targetY = e.clientY - rect.top;
+    const at = canvasPoint(gameCanvas, e);
+    const targetX = at.x;
+    const targetY = at.y;
 
     const direction = new Vector2D(targetX - player.position.x, targetY - player.position.y);
     direction.normalize().multiply(8);
@@ -1945,7 +2013,7 @@ function animateGame() {
 
     info.textContent = \`Score: \${score} | Use WASD to move, Click to shoot!\`;
 
-    requestAnimationFrame(animateGame);
+    nextFrame(gameCanvas, animateGame, 60);
 }
 
 // Add initial enemies
@@ -2122,9 +2190,8 @@ class HomingMissile {
 }
 
 // Mouse tracking
-homingMissileCanvas.addEventListener('mousemove', (e) => {
-    const rect = homingMissileCanvas.getBoundingClientRect();
-    mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+homingMissileCanvas.addEventListener('pointermove', (e) => {
+    mousePos = canvasPoint(homingMissileCanvas, e);
 });
 
 // Launch missile on click or space
@@ -2265,7 +2332,7 @@ function animateHomingMissiles() {
     let fuelText = useFuel ? ' [FUEL LIMITED]' : '';
     info.textContent = \`Active missiles: \${missiles.length}\${modeText}\${fuelText} - Move mouse to control target!\`;
 
-    requestAnimationFrame(animateHomingMissiles);
+    nextFrame(homingMissileCanvas, animateHomingMissiles, 60);
 }
 
 animateHomingMissiles();`,
@@ -2337,7 +2404,7 @@ function animateMatrix() {
 
     drawShape(ctx, shape, matrix, '#4fc3f7');
 
-    requestAnimationFrame(animateMatrix);
+    nextFrame(matrixCanvas, animateMatrix, 60);
 }
 
 document.getElementById('btnRotate').addEventListener('click', () => {

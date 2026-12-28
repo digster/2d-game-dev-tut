@@ -25,7 +25,7 @@
         .rl-inv .key { color: #4fc3f7; width: 1.4em; }
         .rl-inv .eq { color: #66bb6a; } .rl-inv .uid { color: #ab47bc; } .rl-inv .muted { color: #6b7488; }
         .rl-play-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
-        .rl-play-row > .rl-col { flex: 1; min-width: 300px; }
+        .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
         .gen-controls label { color: #c9d1d9; display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; }
     </style>
 </head>
@@ -90,8 +90,8 @@
                 queries the world by component to label each item.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:420px;">
-                    <div class="diagram"><canvas id="rlItemsCanvas" class="rl-canvas" width="660" height="308" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(420px, 100%);">
+                    <div class="diagram"><canvas id="rlItemsCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight x:Drop" class="rl-canvas" width="660" height="308" tabindex="0"></canvas></div>
                     <div id="rlItemsHud" class="info-display" style="font-family:monospace; margin-top:10px;">click, then walk onto items (g grab · d drop)</div>
                 </div>
                 <div class="rl-col">
@@ -159,8 +159,8 @@ class Item {
                 watch your attack die grow.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:300px;">
-                    <div class="diagram" style="padding:14px;"><canvas id="rlInvCanvas" class="rl-canvas" width="300" height="220" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(300px, 100%);">
+                    <div class="diagram" style="padding:14px;"><canvas id="rlInvCanvas" data-keys="1 2 3 4" class="rl-canvas" width="300" height="220" tabindex="0"></canvas></div>
                     <div id="rlInvHud" class="info-display" style="font-family:monospace; margin-top:10px;">click, then press 1–9 to equip…</div>
                 </div>
                 <div class="rl-col">
@@ -192,8 +192,8 @@ class Item {
                 effects <strong>tick every turn</strong> — poison bleeds you, regen heals you.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:320px;">
-                    <div class="diagram" style="padding:14px;"><canvas id="rlStatusCanvas" class="rl-canvas" width="320" height="220" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(320px, 100%);">
+                    <div class="diagram" style="padding:14px;"><canvas id="rlStatusCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait 1 2 3" class="rl-canvas" width="320" height="220" tabindex="0"></canvas></div>
                     <div id="rlStatusHud" class="info-display" style="font-family:monospace; margin-top:10px;">click, then quaff a potion…</div>
                     <h4 style="margin:14px 0 8px 0; color:#4fc3f7;">Potions (press a number)</h4>
                     <div class="rl-inv" id="rlStatusInv"></div>
@@ -261,7 +261,7 @@ function tickStatuses(actor: { hp: number; maxHp: number; statuses: Status[] }, 
                 a <span style="color:#9e6b6b">zombie</span> (speed 50) acts half as often. <strong>Click to
                 focus</strong> and take steps — watch the energy bars fill and the action counts diverge.
             </p>
-            <div class="diagram"><canvas id="rlEnergyCanvas" class="rl-canvas" width="660" height="240" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="rlEnergyCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="660" height="240" tabindex="0"></canvas></div>
             <div class="controls gen-controls">
                 <button id="rlEnergyReset">↻ Reset counts</button>
             </div>
@@ -319,7 +319,7 @@ function runScheduler(player: Actor, monsters: Actor[], actOne: (m: Actor) =&gt;
                 line of sight, hold a 3–5 tile range, and loose an arrow when it can. <strong>Click to
                 focus</strong> and move — each monster's current state is labelled above it.
             </p>
-            <div class="diagram"><canvas id="rlAiCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+            <div class="diagram"><canvas id="rlAiCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
             <div class="controls gen-controls">
                 <label>Seed <input type="number" id="rlAiSeed" value="42" min="1" max="999999" style="width:90px;"></label>
                 <button id="rlAiReset">↻ New room</button>
@@ -391,8 +391,8 @@ class Selector { constructor(private kids: any[]) {}
                 <code style="color:#ffd166">&gt;</code> alive.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:440px;">
-                    <div class="diagram"><canvas id="rlArmedCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(440px, 100%);">
+                    <div class="diagram"><canvas id="rlArmedCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait 1 2 3" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlArmedSeed" value="1337" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlArmedRestart">↻ New run (apply seed)</button>
@@ -443,7 +443,11 @@ class Selector { constructor(private kids: any[]) {}
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils, the full roguelike engine (RogueRng; grid;
          actor toolkit; dungeon generator; vision: FOV/LOS/Dijkstra), then this

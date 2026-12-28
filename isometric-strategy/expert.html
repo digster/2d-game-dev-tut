@@ -135,7 +135,7 @@ class Selection {
                 Double-click a unit to grab all of the same type. <strong>Shift+click</strong> on a unit adds/removes from the selection.
             </p>
             <div class="diagram">
-                <canvas id="selectionDemo" width="800" height="420"></canvas>
+                <canvas id="selectionDemo" data-drag width="800" height="420"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSelClear">Clear selection</button>
@@ -842,7 +842,7 @@ function tickUnit(u: Unit, dt: number): void {
             </details>
 
             <div class="diagram">
-                <canvas id="skirmishDemo" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="skirmishDemo" data-drag width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnSkirmishStart">▶ Start / Resume</button>
@@ -874,7 +874,10 @@ function tickUnit(u: Unit, dt: number): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <script src="../shared/utils.js"></script>
     <script src="../shared/code-tabs.js"></script>

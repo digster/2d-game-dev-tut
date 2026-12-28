@@ -147,7 +147,7 @@ function bhResolveShotsVsBoss(shots, boss, dmg) {
         hud.innerHTML = `boss HP <b style="color:#ff5d8f">${Math.max(0, Math.ceil(boss.hp))}</b>/${boss.maxHp} · `
             + `grazes <b style="color:#7CF2C8">${grazes}</b> · the boss has HP, moves, and fires`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -203,7 +203,7 @@ function bhResolveShotsVsBoss(shots, boss, dmg) {
         hud.innerHTML = `card <b style="color:#4fc3f7">${card.name}</b> · now: <b>${card.label}</b> · `
             + `t = ${card.t.toFixed(1)}s / ${card.duration}s (loops) · grazes ${grazes}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -288,7 +288,7 @@ function bhResolveShotsVsBoss(shots, boss, dmg) {
         hud.innerHTML = `<b style="color:#4fc3f7">Phase ${phase + 1}/2</b> — ${cards[phase].name} · `
             + `HP ${Math.max(0, Math.ceil(boss.hp))}/${boss.maxHp} · crossing 50% swaps the card + clears the screen`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -361,7 +361,7 @@ function bhResolveShotsVsBoss(shots, boss, dmg) {
         hud.innerHTML = `carrier airbursts: <b style="color:#ffd166">${bursts}</b> · live ${enemy.count} · `
             + `bullets that spawn bullets + an orbiting turret · grazes ${grazes}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -426,7 +426,7 @@ function bhResolveShotsVsBoss(shots, boss, dmg) {
             + (invuln > 0 ? '<span style="color:#7CF2C8">INVULNERABLE</span> · ' : '')
             + `press <b>X</b> to clear the screen (i-frames + 1 stock)`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -553,5 +553,5 @@ function bhResolveShotsVsBoss(shots, boss, dmg) {
             + `score <b style="color:#7CF2C8">${score}</b> · `
             + `captures ${captures}/2 ${faulted ? '<span style="color:#ef5350">(this card faulted)</span>' : '<span style="color:#66bb6a">(clean so far)</span>'}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();

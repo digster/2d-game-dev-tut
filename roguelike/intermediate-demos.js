@@ -22,15 +22,6 @@
 // reusable core will graduate to engine/ — the ARCHITECTURE.md rule's trigger.)
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // GENERATION TOOLKIT (tier-local — the subject of this tier)
 // =============================================================================
@@ -394,9 +385,9 @@ function readSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
             for (const w of drunk.walkers) ctx.fillRect(w.x * cell + 2, w.y * cell + 2, cell - 4, cell - 4);
         }
         updateHud();
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -578,7 +569,7 @@ function readSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         for (const m of monsters) if (!m.dead) rlHpBar(ctx, 0, 0, cell, m.x, m.y, m.hp / m.maxHp, RL.bad);
         if (!player.dead) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();

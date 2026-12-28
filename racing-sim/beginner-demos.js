@@ -28,19 +28,6 @@
 // safety rail we add in the Beginner tier.
 // =============================================================================
 
-(function setupScrollToTop() {
-    // Reused on every page in the project — same behavior as beginner-demos.js
-    // in the project root, just kept local so this file stands alone.
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Shared palette so all racing-sim demos read as one visual family.
 // Top-level `const` (and `class` below) don't attach to window — they live in
@@ -208,7 +195,7 @@ function attachKeyInputs(canvas) {
     window.addEventListener('keydown', (e) => onKey(e, true));
     window.addEventListener('keyup',   (e) => onKey(e, false));
     // Make the canvas focusable on click so the keys feel "owned" by it.
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
 
     return () => {
         // Throttle: forward presses give +1, back presses give -1. Brake-wins
@@ -226,7 +213,7 @@ function attachKeyInputs(canvas) {
 
 // Per-frame loop helper. Wraps requestAnimationFrame with a clamped dt and a
 // running-flag so callers can stop a demo cleanly if they ever need to.
-function startFrameLoop(stepFn) {
+function startFrameLoop(canvas, stepFn) {
     let last = performance.now();
     let running = true;
     function frame(now) {
@@ -235,9 +222,9 @@ function startFrameLoop(stepFn) {
         const dt = Math.min(rawDt, MAX_DT);
         last = now;
         stepFn(dt);
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);     // sleeps while the canvas is off-screen
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
     return { stop: () => { running = false; } };
 }
 
@@ -415,7 +402,7 @@ function startFrameLoop(stepFn) {
         ctx.fillText('WASD / arrows to drive. No friction — release throttle and you coast.', 14, canvas.height - 14);
     }
 
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         const { throttle, steer } = readInput();
         integrate(car, throttle, steer, dt);
         render();
@@ -525,7 +512,7 @@ function startFrameLoop(stepFn) {
         drawCarSprite(ctx, carBroken,  { body: RACING_COLORS.carBodyAlt });
     }
 
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         const now = performance.now();
         if (capFps > 0) {
             const minStep = 1000 / capFps;
@@ -736,7 +723,7 @@ function startFrameLoop(stepFn) {
         ctx.fillText('WASD / arrows to drive. Skid marks persist until you Clear them.', 28, canvas.height - 28);
     }
 
-    startFrameLoop((dt) => {
+    startFrameLoop(canvas, (dt) => {
         const { throttle, steer } = readInput();
         integrate(car, throttle, steer, dt);
         clampToBounds();

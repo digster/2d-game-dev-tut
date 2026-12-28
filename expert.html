@@ -958,7 +958,7 @@ class NoiseGenerator {
 
             <h3>Interactive Demo: Procedural Terrain</h3>
             <div class="diagram">
-                <canvas id="procgenDemo" width="800" height="500"></canvas>
+                <canvas id="procgenDemo" data-raw-pixels width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnNewSeed">New Random Seed</button>
@@ -1263,7 +1263,7 @@ class TerrainGenerator {
 
             <h3>Interactive Demo: Terrain Generation</h3>
             <div class="diagram">
-                <canvas id="noiseDemo" width="800" height="500"></canvas>
+                <canvas id="noiseDemo" data-raw-pixels width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnNewNoiseSeed">New Seed</button>
@@ -1442,7 +1442,7 @@ class Tilemap {
 
             <h3>Interactive Demo: Tilemap Editor</h3>
             <div class="diagram">
-                <canvas id="tilemapDemo" width="800" height="500"></canvas>
+                <canvas id="tilemapDemo" data-drag width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnGrass">Paint Grass</button>
@@ -2142,7 +2142,7 @@ class AudioManager {
 
             <h3>Interactive Demo: Sound Propagation</h3>
             <div class="diagram">
-                <canvas id="soundDemo" width="800" height="500"></canvas>
+                <canvas id="soundDemo" data-keys="w a s d" width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddSoundSource">Add Sound Source</button>
@@ -2432,7 +2432,7 @@ class PredictedPlayer {
 
             <h3>Interactive Demo: Network Simulation</h3>
             <div class="diagram">
-                <canvas id="networkDemo" width="800" height="500"></canvas>
+                <canvas id="networkDemo" data-keys="w a s d" width="800" height="500"></canvas>
             </div>
             <div class="controls">
                 <button id="btnAddLatency">Add 100ms Latency</button>
@@ -2813,7 +2813,11 @@ requestAnimationFrame(gameLoop);</code></pre>
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="shared/page.js"></script>
+    <script src="shared/canvas-setup.js"></script>
+    <script src="shared/touch-keys.js"></script>
 
     <!-- Load shared utilities -->
     <script src="shared/utils.js"></script>

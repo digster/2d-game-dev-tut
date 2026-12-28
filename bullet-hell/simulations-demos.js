@@ -197,7 +197,7 @@ function bhPatternFromSpec(spec) {
             + `<b style="color:${synced ? '#66bb6a' : '#ef5350'}">${maxDiff.toFixed(3)}</b> `
             + (synced ? '— bit-identical ✓' : '— diverged (right side is non-deterministic)');
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -273,7 +273,7 @@ function bhPatternFromSpec(spec) {
         else tail = 'press ● Record';
         hud.innerHTML = `seed ${SEED}${bar} · ${tail}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -337,7 +337,7 @@ function bhPatternFromSpec(spec) {
         for (const b of field.bullets) bhDrawBullet(ctx, b);
         ctx.fillStyle = BH.bad; ctx.beginPath(); ctx.arc(em.pos.x, em.pos.y, 8, 0, BH.TAU); ctx.fill();
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -412,7 +412,7 @@ function bhPatternFromSpec(spec) {
         bhFocusHint(ctx, bounds, keys.focused, 'Click · Z to shoot the dummy down · toggle the juice');
         hud.innerHTML = `kills ${kills} · toggle <b>hitstop / shake / particles / ♪</b> and feel the difference` + (freeze > 0 ? ' · <span style="color:#ffd166">FREEZE</span>' : '');
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -458,7 +458,7 @@ function bhPatternFromSpec(spec) {
         hud.innerHTML = `live bullets ${enemy.count} · score <b style="color:#7CF2C8">${score}</b>`
             + (lastCancel ? ` · last cancel: <b style="color:#ffd166">${lastCancel}</b> bullets → +${lastCancel * 50}` : '');
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();
 
 // =============================================================================
@@ -611,5 +611,5 @@ function bhPatternFromSpec(spec) {
             + ` · bombs <b style="color:#7CF2C8">${'✸'.repeat(bombs) || '—'}</b> · score <b style="color:#7CF2C8">${score}</b> · `
             + `captures ${captures}/2 · HP ${Math.max(0, Math.ceil(boss.hp))}`;
     }
-    bhLoop(update, render).start();
+    bhLoop(update, render, { canvas }).start();
 })();

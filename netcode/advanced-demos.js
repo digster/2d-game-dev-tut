@@ -31,17 +31,6 @@
 //   quantize, dequantize, estimateBytes, HISTORY_DEPTH
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => {
-        btn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-    });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // ---------------------------------------------------------------------------
 // Palette + base constants — same as Intermediate. Each tier page loads only
 // its own *-demos.js, so the redeclaration is harmless and keeps source files
@@ -175,7 +164,7 @@ function drawGhost(ctx, ox, oy, p, color, radius = 10) {
 // ---------------------------------------------------------------------------
 function attachKeyboardInput(canvas, input) {
     canvas.tabIndex = 0; canvas.style.outline = 'none';
-    canvas.addEventListener('mousedown', () => canvas.focus());
+    canvas.addEventListener('pointerdown', () => canvas.focus());
     const keys = new Set();
     function update() {
         input.ax = (keys.has('right') ? 1 : 0) - (keys.has('left') ? 1 : 0);
@@ -198,9 +187,9 @@ function attachButtonInput(buttons, input) {
         if (!el) return;
         const down = () => { input[axis] = delta; };
         const up   = () => { if (input[axis] === delta) input[axis] = 0; };
-        el.addEventListener('mousedown', down);
-        el.addEventListener('mouseup', up);
-        el.addEventListener('mouseleave', up);
+        el.addEventListener('pointerdown', down);
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointerleave', up);
         el.addEventListener('touchstart', e => { e.preventDefault(); down(); }, { passive: false });
         el.addEventListener('touchend', up);
     }
@@ -368,9 +357,9 @@ function attachButtonInput(buttons, input) {
             `last snap distance ${lastSnapDistance.toFixed(1)} px · ` +
             `avg ${avgSnapDistance.toFixed(1)} px over ${snapSamples} snaps`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -584,7 +573,7 @@ function attachButtonInput(buttons, input) {
         for (let i = shotsA.length - 1; i >= 0; i--) if (now - shotsA[i].startedAt > 500) shotsA.splice(i, 1);
         for (let i = shotsB.length - 1; i >= 0; i--) if (now - shotsB[i].startedAt > 500) shotsB.splice(i, 1);
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
 
     function renderedTarget(snaps, serverTime) {
@@ -617,7 +606,7 @@ function attachButtonInput(buttons, input) {
         }
     }
 
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -785,9 +774,9 @@ function attachButtonInput(buttons, input) {
 
         els.info.textContent = `current error: ${err.toFixed(3)} world units · ${err < 1 ? 'imperceptible' : err < 5 ? 'visible' : 'obvious chunking'}`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();
 
 // =============================================================================
@@ -937,10 +926,10 @@ function attachButtonInput(buttons, input) {
 
     // Mouse aim + click-to-fire.
     let mouseX = WORLD_W / 2, mouseY = WORLD_H / 2;
-    canvas.addEventListener('mousemove', e => {
-        const rect = canvas.getBoundingClientRect();
-        mouseX = e.clientX - rect.left - oxC;
-        mouseY = e.clientY - rect.top - oy;
+    canvas.addEventListener('pointermove', e => {
+        const at = canvasPoint(canvas, e);
+        mouseX = at.x - oxC;
+        mouseY = at.y - oy;
     });
     canvas.addEventListener('click', () => fireLocal());
     els.fire.addEventListener('click', () => fireLocal());
@@ -1130,7 +1119,7 @@ function attachButtonInput(buttons, input) {
         els.info.textContent = `[${flags.join(' · ')}]   hits dealt ${counters.dealt} / shots ${counters.shots} · hits taken ${counters.taken} · buffered ${inputBuffer.length}`;
         els.bandwidth.textContent = `bandwidth: ${counters.kbps.toFixed(1)} kbps  ·  network: sent ${net.stats.sent} · delivered ${net.stats.delivered} · dropped ${net.stats.dropped}`;
 
-        requestAnimationFrame(frame);
+        nextFrame(canvas, frame);
     }
-    requestAnimationFrame(frame);
+    nextFrame(canvas, frame);
 })();

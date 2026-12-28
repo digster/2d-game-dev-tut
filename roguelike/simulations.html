@@ -24,7 +24,7 @@
         .rl-inv .row { display: flex; gap: 8px; } .rl-inv .key { color: #4fc3f7; width: 1.4em; }
         .rl-inv .eq { color: #66bb6a; } .rl-inv .muted { color: #6b7488; }
         .rl-play-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-start; justify-content: center; }
-        .rl-play-row > .rl-col { flex: 1; min-width: 300px; }
+        .rl-play-row > .rl-col { flex: 1; min-width: min(300px, 100%); }
         .gen-controls label { color: #c9d1d9; display: inline-flex; align-items: center; gap: 8px; margin-right: 6px; }
         .gen-controls .val { font-family: monospace; color: #4fc3f7; min-width: 46px; }
     </style>
@@ -225,8 +225,8 @@ const THEMES: Theme[] = [
                 and its final state is compared to yours. It lands bit-identical, every time.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:440px;">
-                    <div class="diagram"><canvas id="rlDetCanvas" class="rl-canvas" width="700" height="360" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(440px, 100%);">
+                    <div class="diagram"><canvas id="rlDetCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait" class="rl-canvas" width="700" height="360" tabindex="0"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlDetSeed" value="2026" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlDetReplay">✓ Verify replay</button>
@@ -266,8 +266,8 @@ const THEMES: Theme[] = [
                 <strong>depth 8</strong> to escape with your life — and a score. Same seed, same run.
             </p>
             <div class="rl-play-row">
-                <div class="rl-col" style="min-width:460px;">
-                    <div class="diagram"><canvas id="rlDescentCanvas" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
+                <div class="rl-col" style="min-width:min(460px, 100%);">
+                    <div class="diagram"><canvas id="rlDescentCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight Space:Wait &gt;:Stairs 1 2 3" class="rl-canvas" width="700" height="420" tabindex="0"></canvas></div>
                     <div class="controls gen-controls" style="margin-top:10px;">
                         <label>Seed <input type="number" id="rlDescentSeed" value="1337" min="1" max="999999" style="width:90px;"></label>
                         <button id="rlDescentRestart">↻ New game (apply seed)</button>
@@ -315,7 +315,11 @@ const THEMES: Theme[] = [
         </div>
     </div>
 
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load order: shared utils, then the full roguelike engine (RogueRng;
          grid; actor toolkit; dungeon generator; vision FOV/LOS/Dijkstra; the

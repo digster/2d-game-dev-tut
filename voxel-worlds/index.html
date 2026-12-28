@@ -302,23 +302,15 @@
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
 
     <script>
-        // Scroll-to-top behavior. Mirrors the script at the bottom of the root index.html
         // so the button behaves identically on every page in the project.
-        const scrollToTopBtn = document.getElementById('scrollToTop');
 
-        scrollToTopBtn.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
 
-        window.addEventListener('scroll', () => {
-            scrollToTopBtn.style.opacity = window.pageYOffset > 300 ? '1' : '0';
-        });
 
-        scrollToTopBtn.style.opacity = '0';
-        scrollToTopBtn.style.transition = 'opacity 0.3s';
 
         // Locked tier cards must not navigate. We intercept the click rather than removing
         // the href so the URL is still visible on hover (helpful for sanity-checking paths).

@@ -484,11 +484,11 @@ function drawIsoTile(
 }
 
 // Inside a mousemove handler:
-canvas.addEventListener('mousemove', (e) =&gt; {
-    const rect = canvas.getBoundingClientRect();
+canvas.addEventListener('pointermove', (e) =&gt; {
+    const at = canvasPoint(canvas, e);
     const tile = pickTileFromMouse(
-        e.clientX - rect.left,
-        e.clientY - rect.top,
+        at.x,
+        at.y,
         originX, originY, tileW, tileH
     );
     console.log('Hovering tile', tile.x, tile.y);
@@ -506,7 +506,7 @@ canvas.addEventListener('mousemove', (e) =&gt; {
 }
 
 // Inside a mousemove handler:
-canvas.addEventListener('mousemove', (e: MouseEvent) =&gt; {
+canvas.addEventListener('pointermove', (e: MouseEvent) =&gt; {
     const rect: DOMRect = canvas.getBoundingClientRect();
     const tile = pickTileFromMouse(
         e.clientX - rect.left,
@@ -577,18 +577,18 @@ function paintAt(mouseX, mouseY) {
     if (t) tiles[t.y][t.x] = currentColor;
 }
 
-canvas.addEventListener('mousedown', (e) =&gt; {
+canvas.addEventListener('pointerdown', (e) =&gt; {
     isPainting = true;
-    const r = canvas.getBoundingClientRect();
-    paintAt(e.clientX - r.left, e.clientY - r.top);
+    const at = canvasPoint(canvas, e);
+    paintAt(at.x, at.y);
 });
-canvas.addEventListener('mousemove', (e) =&gt; {
+canvas.addEventListener('pointermove', (e) =&gt; {
     if (!isPainting) return;
-    const r = canvas.getBoundingClientRect();
-    paintAt(e.clientX - r.left, e.clientY - r.top);
+    const at = canvasPoint(canvas, e);
+    paintAt(at.x, at.y);
 });
-canvas.addEventListener('mouseup',   () =&gt; { isPainting = false; });
-canvas.addEventListener('mouseleave', () =&gt; { isPainting = false; });
+canvas.addEventListener('pointerup',   () =&gt; { isPainting = false; });
+canvas.addEventListener('pointerleave', () =&gt; { isPainting = false; });
 
 function render() {
     clearCanvas(ctx, canvas.width, canvas.height);
@@ -620,24 +620,24 @@ function paintAt(mouseX: number, mouseY: number): void {
     if (t) tiles[t.y][t.x] = currentColor;
 }
 
-canvas.addEventListener('mousedown', (e: MouseEvent) =&gt; {
+canvas.addEventListener('pointerdown', (e: MouseEvent) =&gt; {
     isPainting = true;
     const r: DOMRect = canvas.getBoundingClientRect();
     paintAt(e.clientX - r.left, e.clientY - r.top);
 });
-canvas.addEventListener('mousemove', (e: MouseEvent) =&gt; {
+canvas.addEventListener('pointermove', (e: MouseEvent) =&gt; {
     if (!isPainting) return;
     const r: DOMRect = canvas.getBoundingClientRect();
     paintAt(e.clientX - r.left, e.clientY - r.top);
 });
-canvas.addEventListener('mouseup',    () =&gt; { isPainting = false; });
-canvas.addEventListener('mouseleave', () =&gt; { isPainting = false; });</code></pre>
+canvas.addEventListener('pointerup',    () =&gt; { isPainting = false; });
+canvas.addEventListener('pointerleave', () =&gt; { isPainting = false; });</code></pre>
                 </div>
             </details>
 
             <h3>The editor</h3>
             <div class="diagram">
-                <canvas id="paintGrid" width="800" height="460"></canvas>
+                <canvas id="paintGrid" data-drag width="800" height="460"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPaintGrass" class="active" style="background-color: #66bb6a;">🌿 Grass</button>
@@ -679,7 +679,10 @@ canvas.addEventListener('mouseleave', () =&gt; { isPainting = false; });</code><
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this subdirectory. -->
     <script src="../shared/utils.js"></script>

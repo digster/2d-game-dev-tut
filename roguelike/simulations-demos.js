@@ -13,15 +13,6 @@
 //   (rpg.js gives Item/ACTION/attackDice/defenseOf/status*/speedOf/applyConsumable)
 // =============================================================================
 
-(function setupScrollToTop() {
-    const btn = document.getElementById('scrollToTop');
-    if (!btn) return;
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    window.addEventListener('scroll', () => { btn.style.opacity = window.pageYOffset > 300 ? '1' : '0'; });
-    btn.style.opacity = '0';
-    btn.style.transition = 'opacity 0.3s';
-})();
-
 // =============================================================================
 // CAVE + THEME TOOLKIT (this tier's lesson)
 // =============================================================================
@@ -127,9 +118,9 @@ function readSimSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         else if (iter >= total && connectEl.checked && !connected) { dgKeepLargest(level); connected = true; updateHud(); }
         clearCanvas(ctx, canvas.width, canvas.height, RL.bg);
         drawGlyphGrid(ctx, level, { cell });
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -240,9 +231,9 @@ function readSimSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         for (const r of live.rats) if (!r.dead) rlHpBar(ctx, 0, 0, cell, r.x, r.y, r.hp / r.maxHp, RL.bad);
         if (!live.player.dead) rlHpBar(ctx, 0, 0, cell, live.player.x, live.player.y, live.player.hp / live.player.maxHp, RL.good);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();
 
 // =============================================================================
@@ -410,7 +401,7 @@ function readSimSeed(el) { return Math.max(1, parseInt(el.value, 10) || 1); }
         for (const m of monsters) if (!m.dead && vis[level.idx(m.x, m.y)]) rlHpBar(ctx, 0, 0, cell, m.x, m.y, m.hp / m.maxHp, RL.bad);
         if (!player.dead) rlHpBar(ctx, 0, 0, cell, player.x, player.y, player.hp / player.maxHp, RL.good);
         rlFocusHint(ctx, canvas.width, canvas.height, focus.focused);
-        requestAnimationFrame(render);
+        nextFrame(canvas, render);
     }
-    requestAnimationFrame(render);
+    nextFrame(canvas, render);
 })();

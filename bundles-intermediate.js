@@ -271,13 +271,83 @@ function clamp(value, min, max) {
  */
 function randomFloat(min, max) {
     return Math.random() * (max - min) + min;
+}`,
+
+    canvasPoint: `/**
+ * Where a mouse, pen or touch event happened, in the canvas's own drawing coordinates.
+ *
+ * \`event.clientX - rect.left\` alone is not enough: CSS can show an 800px-wide canvas at 300px
+ * on a phone, and the canvas has a border. This removes the border, then scales the shown size
+ * back up to the drawing size.
+ *
+ * @param {HTMLCanvasElement} canvas
+ * @param {{clientX: number, clientY: number}} event - Any mouse or pointer event
+ * @returns {Vector2D}
+ */
+function canvasPoint(canvas, event) {
+    const rect = canvas.getBoundingClientRect();
+    return new Vector2D(
+        (event.clientX - rect.left - canvas.clientLeft) * (canvas.width / canvas.clientWidth),
+        (event.clientY - rect.top - canvas.clientTop) * (canvas.height / canvas.clientHeight)
+    );
+}`,
+
+    frameSchedulers: `const frameSchedulers = new WeakMap();`,
+
+    nextFrame: `/**
+ * requestAnimationFrame for demos, with two extras:
+ *
+ *  1. It sleeps while the canvas is off-screen. A lesson page holds many demos, and running all
+ *     of them at once wastes battery and slows down the one being used.
+ *  2. An optional frame rate limit. A demo that moves "a bit every frame" runs 2.4x too fast on
+ *     a 144 Hz screen; \`nextFrame(canvas, animate, 60)\` keeps it at the speed it was made for.
+ *     Demos that multiply by delta time do not need the limit.
+ *
+ * Use it exactly like requestAnimationFrame, at the end of the animation function.
+ *
+ * @param {HTMLCanvasElement} canvas - The canvas the demo draws on
+ * @param {(now: number) => void} callback - The animation function
+ * @param {number} [fps] - Highest frame rate to run at (default: every screen refresh)
+ */
+function nextFrame(canvas, callback, fps = Infinity) {
+    let scheduler = frameSchedulers.get(canvas);
+    if (!scheduler) {
+        scheduler = { visible: true, queue: new Map(), due: new WeakMap(), raf: 0 };
+        frameSchedulers.set(canvas, scheduler);
+        const wake = () => {
+            if (scheduler.visible && scheduler.queue.size && !scheduler.raf) scheduler.raf = requestAnimationFrame(run);
+        };
+        const run = (now) => {
+            scheduler.raf = 0;
+            if (!scheduler.visible) return;             // callbacks stay queued until we scroll back
+            const batch = [...scheduler.queue];
+            scheduler.queue.clear();
+            for (const [callback, fps] of batch) {
+                const due = scheduler.due.get(callback) ?? now;
+                if (now < due - 2) {                    // too early (2ms of slack for uneven frames)
+                    scheduler.queue.set(callback, fps);
+                    continue;
+                }
+                scheduler.due.set(callback, Math.max(due + 1000 / fps, now));
+                callback(now);
+            }
+            wake();
+        };
+        scheduler.wake = wake;
+        new IntersectionObserver((entries) => {
+            scheduler.visible = entries.at(-1).isIntersecting;
+            wake();
+        }, { rootMargin: '100px' }).observe(canvas);
+    }
+    scheduler.queue.set(callback, fps);
+    scheduler.wake();
 }`
 };
 
 const DEMO_HTML = {
     lerp: {
         title: "Linear Interpolation (Lerp) Demo",
-        deps: ["Vector2D","drawGrid","clearCanvas"],
+        deps: ["Vector2D","drawGrid","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="lerpDemo" width="800" height="400"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnSlowLerp">Slow (t=0.02)</button>
@@ -289,7 +359,7 @@ const DEMO_HTML = {
     },
     physics: {
         title: "Physics Simulation Demo",
-        deps: ["Vector2D","drawVector","clearCanvas","clamp","randomFloat"],
+        deps: ["Vector2D","drawVector","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="physicsDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddBall">Add Ball</button>
@@ -301,7 +371,7 @@ const DEMO_HTML = {
     },
     spaceship: {
         title: "Spaceship Controller Demo",
-        deps: ["Vector2D","drawVector","clearCanvas","clamp","randomFloat"],
+        deps: ["Vector2D","drawVector","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="spaceshipDemo" width="800" height="600"></canvas>`,
         controlsHTML: `<div class="controls">
     <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 600px; margin: 0 auto;">
@@ -317,8 +387,8 @@ const DEMO_HTML = {
     },
     spring: {
         title: "Spring Physics Demo",
-        deps: ["Vector2D","clearCanvas"],
-        canvasTag: `<canvas id="springDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="springDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnTightSpring">Strong Spring (k=0.2)</button>
     <button id="btnLooseSpring">Weak Spring (k=0.08)</button>
@@ -329,8 +399,8 @@ const DEMO_HTML = {
     },
     verlet: {
         title: "Verlet Physics Demo",
-        deps: ["Vector2D","drawGrid","clearCanvas","randomFloat"],
-        canvasTag: `<canvas id="verletDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","drawGrid","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="verletDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddRope">Add Rope</button>
     <button id="btnAddCloth">Create Cloth</button>
@@ -343,7 +413,7 @@ const DEMO_HTML = {
     },
     procedural: {
         title: "Procedural Animation Demo",
-        deps: ["Vector2D","drawGrid","clearCanvas","randomFloat"],
+        deps: ["Vector2D","drawGrid","clearCanvas","randomFloat","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="proceduralDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddButterfly">🦋 Add Butterfly</button>
@@ -355,7 +425,7 @@ const DEMO_HTML = {
     },
     wave: {
         title: "Wave Simulation Demo",
-        deps: ["clearCanvas"],
+        deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="waveDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnPhysicalWave">💧 Physical Wave</button>
@@ -368,7 +438,7 @@ const DEMO_HTML = {
     },
     friction: {
         title: "Friction Demo",
-        deps: ["Vector2D","clearCanvas"],
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="frictionDemo" width="800" height="400"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnNoFriction">No Friction</button>
@@ -380,8 +450,8 @@ const DEMO_HTML = {
     },
     collision: {
         title: "Collision Detection Demo",
-        deps: ["Vector2D","clearCanvas","clamp","randomFloat"],
-        canvasTag: `<canvas id="collisionDemo" width="800" height="500"></canvas>`,
+        deps: ["Vector2D","clearCanvas","clamp","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="collisionDemo" data-drag width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddCircle">Add Circle</button>
     <button id="btnAddRect">Add Rectangle</button>
@@ -391,7 +461,7 @@ const DEMO_HTML = {
     },
     reflection: {
         title: "Bouncing & Reflection Demo",
-        deps: ["Vector2D","clearCanvas"],
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="reflectionDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnPerfectBounce">Perfect Bounce (1.0)</button>
@@ -403,7 +473,7 @@ const DEMO_HTML = {
     },
     raycasting: {
         title: "Raycasting Demo",
-        deps: ["Vector2D","clearCanvas","randomFloat"],
+        deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="raycastDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnAddObstacle">Add Obstacle</button>
@@ -413,7 +483,7 @@ const DEMO_HTML = {
     },
     particles: {
         title: "Particle System Demo",
-        deps: ["Vector2D","clearCanvas","randomFloat"],
+        deps: ["Vector2D","clearCanvas","randomFloat","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="particleDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnExplosion">Explosion</button>
@@ -424,7 +494,7 @@ const DEMO_HTML = {
     },
     advancedParticles: {
         title: "Advanced Particle Effects Demo",
-        deps: ["Vector2D","clearCanvas"],
+        deps: ["Vector2D","clearCanvas","canvasPoint","frameSchedulers","nextFrame"],
         canvasTag: `<canvas id="advancedParticlesDemo" width="800" height="500"></canvas>`,
         controlsHTML: `<div class="controls">
     <button id="btnFire">🔥 Fire</button>
@@ -448,9 +518,9 @@ let target = new Vector2D(600, 200);
 let lerpSpeed = 0.1;
 
 lerpCanvas.addEventListener('click', (e) => {
-    const rect = lerpCanvas.getBoundingClientRect();
-    target.x = e.clientX - rect.left;
-    target.y = e.clientY - rect.top;
+    const at = canvasPoint(lerpCanvas, e);
+    target.x = at.x;
+    target.y = at.y;
 });
 
 document.getElementById('btnSlowLerp').addEventListener('click', () => lerpSpeed = 0.02);
@@ -494,7 +564,7 @@ function animateLerp() {
     const distance = follower.distance(target);
     info.textContent = \`Lerp speed: \${lerpSpeed.toFixed(2)} | Distance to target: \${distance.toFixed(1)}\`;
 
-    requestAnimationFrame(animateLerp);
+    nextFrame(lerpCanvas, animateLerp, 60);
 }
 
 animateLerp();`,
@@ -579,8 +649,7 @@ document.getElementById('btnResetPhysics').addEventListener('click', () => {
 });
 
 physicsCanvas.addEventListener('click', (e) => {
-    const rect = physicsCanvas.getBoundingClientRect();
-    const clickPos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+    const clickPos = canvasPoint(physicsCanvas, e);
 
     balls.forEach(ball => {
         const dist = ball.position.distance(clickPos);
@@ -603,7 +672,7 @@ function animatePhysics() {
 
     info.textContent = \`Balls: \${balls.length} | Gravity: \${gravityEnabled ? 'ON' : 'OFF'} | Wind: \${windEnabled ? 'ON' : 'OFF'}\`;
 
-    requestAnimationFrame(animatePhysics);
+    nextFrame(physicsCanvas, animatePhysics, 60);
 }
 
 // Add some initial balls
@@ -781,24 +850,24 @@ window.addEventListener('keyup', (e) => {
 });
 
 // Button controls
-document.getElementById('btnSpaceshipThrust').addEventListener('mousedown', () => {
+document.getElementById('btnSpaceshipThrust').addEventListener('pointerdown', () => {
     keys['w'] = true;
 });
-document.getElementById('btnSpaceshipThrust').addEventListener('mouseup', () => {
+document.getElementById('btnSpaceshipThrust').addEventListener('pointerup', () => {
     keys['w'] = false;
 });
 
-document.getElementById('btnSpaceshipLeft').addEventListener('mousedown', () => {
+document.getElementById('btnSpaceshipLeft').addEventListener('pointerdown', () => {
     keys['a'] = true;
 });
-document.getElementById('btnSpaceshipLeft').addEventListener('mouseup', () => {
+document.getElementById('btnSpaceshipLeft').addEventListener('pointerup', () => {
     keys['a'] = false;
 });
 
-document.getElementById('btnSpaceshipRight').addEventListener('mousedown', () => {
+document.getElementById('btnSpaceshipRight').addEventListener('pointerdown', () => {
     keys['d'] = true;
 });
-document.getElementById('btnSpaceshipRight').addEventListener('mouseup', () => {
+document.getElementById('btnSpaceshipRight').addEventListener('pointerup', () => {
     keys['d'] = false;
 });
 
@@ -822,9 +891,9 @@ document.getElementById('btnResetSpaceship').addEventListener('click', () => {
 
 // Click to add gravity well
 spaceshipCanvas.addEventListener('click', (e) => {
-    const rect = spaceshipCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(spaceshipCanvas, e);
+    const x = at.x;
+    const y = at.y;
     gravityWells.push(new GravityWell(x, y, 120));
 });
 
@@ -862,7 +931,7 @@ function animateSpaceship() {
     const speed = spaceship.velocity.length();
     info.textContent = \`Speed: \${speed.toFixed(2)} | Gravity Wells: \${gravityWells.length} | Controls: W=Thrust, A/D=Rotate\`;
 
-    requestAnimationFrame(animateSpaceship);
+    nextFrame(spaceshipCanvas, animateSpaceship, 60);
 }
 
 animateSpaceship();`,
@@ -959,9 +1028,8 @@ let stiffness = 0.15; // Spring stiffness constant
 let score = 0;
 
 // Mouse interaction
-springCanvas.addEventListener('mousedown', (e) => {
-    const rect = springCanvas.getBoundingClientRect();
-    const mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+springCanvas.addEventListener('pointerdown', (e) => {
+    const mousePos = canvasPoint(springCanvas, e);
 
     // Check if near anchor
     if (mousePos.distance(anchorPos) < 100) {
@@ -969,11 +1037,11 @@ springCanvas.addEventListener('mousedown', (e) => {
     }
 });
 
-springCanvas.addEventListener('mousemove', (e) => {
+springCanvas.addEventListener('pointermove', (e) => {
     if (isDragging) {
-        const rect = springCanvas.getBoundingClientRect();
-        dragPos.x = e.clientX - rect.left;
-        dragPos.y = e.clientY - rect.top;
+        const at = canvasPoint(springCanvas, e);
+        dragPos.x = at.x;
+        dragPos.y = at.y;
 
         // Limit drag distance
         const displacement = dragPos.subtract(anchorPos);
@@ -984,7 +1052,7 @@ springCanvas.addEventListener('mousemove', (e) => {
     }
 });
 
-springCanvas.addEventListener('mouseup', () => {
+springCanvas.addEventListener('pointerup', () => {
     if (isDragging) {
         // Calculate spring force and launch projectile
         const displacement = anchorPos.subtract(dragPos);
@@ -1188,7 +1256,7 @@ function animateSpring() {
     ctx.font = '12px Arial';
     ctx.fillText('Hit all targets to win. Try different spring stiffness values!', springCanvas.width / 2, 50);
 
-    requestAnimationFrame(animateSpring);
+    nextFrame(springCanvas, animateSpring, 60);
 }
 
 animateSpring();`,
@@ -1565,10 +1633,10 @@ ropes.push(new Rope(400, 50, 15, 20));
 // Mouse interaction
 let mousePos = new Vector2D(0, 0);
 
-verletCanvas.addEventListener('mousemove', (e) => {
-    const rect = verletCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+verletCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(verletCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 
     if (draggedPoint) {
         draggedPoint.position.x = mousePos.x;
@@ -1578,10 +1646,10 @@ verletCanvas.addEventListener('mousemove', (e) => {
     }
 });
 
-verletCanvas.addEventListener('mousedown', (e) => {
-    const rect = verletCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+verletCanvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(verletCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 
     if (cutMode) {
         // Cut mode - find and deactivate nearby constraint
@@ -1623,7 +1691,7 @@ verletCanvas.addEventListener('mousedown', (e) => {
     }
 });
 
-verletCanvas.addEventListener('mouseup', () => {
+verletCanvas.addEventListener('pointerup', () => {
     draggedPoint = null;
 });
 
@@ -1716,7 +1784,7 @@ function animateVerlet() {
         info.textContent = cutMode ? 'CUT MODE: Click constraints to cut!' : 'Drag points to interact with the rope!';
     }
 
-    requestAnimationFrame(animateVerlet);
+    nextFrame(verletCanvas, animateVerlet, 60);
 }
 
 animateVerlet();`,
@@ -2037,7 +2105,7 @@ function animateProcedural(currentTime) {
 
     info.textContent = \`Creatures: \${creatures.length} (🦋 \${butterflyCount} | 🐟 \${fishCount} | 🎐 \${jellyfishCount})\`;
 
-    requestAnimationFrame(animateProcedural);
+    nextFrame(proceduralCanvas, animateProcedural, 60);
 }
 
 animateProcedural(performance.now());`,
@@ -2219,9 +2287,9 @@ function drawWaveField(ctx) {
 
 // Click handler
 waveCanvas.addEventListener('click', (e) => {
-    const rect = waveCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(waveCanvas, e);
+    const x = at.x;
+    const y = at.y;
 
     if (mode === 'physical') {
         // Convert click position to wave index
@@ -2353,7 +2421,7 @@ function animateWaves(currentTime) {
         drawWaveField(ctx);
     }
 
-    requestAnimationFrame(animateWaves);
+    nextFrame(waveCanvas, animateWaves, 60);
 }
 
 animateWaves(performance.now());`,
@@ -2416,9 +2484,9 @@ class FrictionObject {
 }
 
 frictionCanvas.addEventListener('click', (e) => {
-    const rect = frictionCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(frictionCanvas, e);
+    const x = at.x;
+    const y = at.y;
     const angle = Math.random() * Math.PI * 2;
     const speed = 10;
     objects.push(new FrictionObject(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed));
@@ -2463,7 +2531,7 @@ function animateFriction() {
     const movingCount = objects.filter(obj => obj.velocity.length() > 0.5).length;
     info.textContent = \`Friction: \${friction.toFixed(2)} | Objects: \${objects.length} | Moving: \${movingCount}\`;
 
-    requestAnimationFrame(animateFriction);
+    nextFrame(frictionCanvas, animateFriction, 60);
 }
 
 animateFriction();`,
@@ -2545,9 +2613,8 @@ document.getElementById('btnClearCollision').addEventListener('click', () => {
     objects.length = 0;
 });
 
-collisionCanvas.addEventListener('mousedown', (e) => {
-    const rect = collisionCanvas.getBoundingClientRect();
-    const mousePos = new Vector2D(e.clientX - rect.left, e.clientY - rect.top);
+collisionCanvas.addEventListener('pointerdown', (e) => {
+    const mousePos = canvasPoint(collisionCanvas, e);
 
     for (let obj of objects) {
         if (obj instanceof CollidableCircle) {
@@ -2565,15 +2632,15 @@ collisionCanvas.addEventListener('mousedown', (e) => {
     }
 });
 
-collisionCanvas.addEventListener('mousemove', (e) => {
+collisionCanvas.addEventListener('pointermove', (e) => {
     if (dragging) {
-        const rect = collisionCanvas.getBoundingClientRect();
-        dragging.position.x = e.clientX - rect.left;
-        dragging.position.y = e.clientY - rect.top;
+        const at = canvasPoint(collisionCanvas, e);
+        dragging.position.x = at.x;
+        dragging.position.y = at.y;
     }
 });
 
-collisionCanvas.addEventListener('mouseup', () => {
+collisionCanvas.addEventListener('pointerup', () => {
     dragging = null;
 });
 
@@ -2598,7 +2665,7 @@ function animateCollision() {
     const collisionCount = objects.filter(obj => obj.colliding).length;
     info.textContent = \`Objects: \${objects.length} | Colliding: \${collisionCount}\`;
 
-    requestAnimationFrame(animateCollision);
+    nextFrame(collisionCanvas, animateCollision, 60);
 }
 
 // Add initial objects
@@ -2686,9 +2753,9 @@ class BouncingBall {
 }
 
 reflectionCanvas.addEventListener('click', (e) => {
-    const rect = reflectionCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(reflectionCanvas, e);
+    const x = at.x;
+    const y = at.y;
     balls.push(new BouncingBall(x, y));
 });
 
@@ -2726,7 +2793,7 @@ function animateReflection() {
     // Info
     info.textContent = \`Bounciness: \${bounciness.toFixed(1)} | Balls: \${balls.length} | Mode: \${mode}\`;
 
-    requestAnimationFrame(animateReflection);
+    nextFrame(reflectionCanvas, animateReflection, 60);
 }
 
 animateReflection();`,
@@ -2763,10 +2830,10 @@ document.getElementById('btnClearRaycast').addEventListener('click', () => {
     obstacles.length = 0;
 });
 
-raycastCanvas.addEventListener('mousemove', (e) => {
-    const rect = raycastCanvas.getBoundingClientRect();
-    mousePos.x = e.clientX - rect.left;
-    mousePos.y = e.clientY - rect.top;
+raycastCanvas.addEventListener('pointermove', (e) => {
+    const at = canvasPoint(raycastCanvas, e);
+    mousePos.x = at.x;
+    mousePos.y = at.y;
 });
 
 function rayIntersectsCircle(origin, direction, center, radius) {
@@ -2814,7 +2881,7 @@ function animateRaycast() {
 
     info.textContent = \`Obstacles hit: \${hitCount} / \${obstacles.length}\`;
 
-    requestAnimationFrame(animateRaycast);
+    nextFrame(raycastCanvas, animateRaycast, 60);
 }
 
 // Add initial obstacles
@@ -2900,15 +2967,15 @@ document.getElementById('btnTrail').addEventListener('click', () => {
 
 particleCanvas.addEventListener('click', (e) => {
     if (!trailMode) {
-        const rect = particleCanvas.getBoundingClientRect();
-        emit(e.clientX - rect.left, e.clientY - rect.top, 50);
+        const at = canvasPoint(particleCanvas, e);
+        emit(at.x, at.y, 50);
     }
 });
 
-particleCanvas.addEventListener('mousemove', (e) => {
+particleCanvas.addEventListener('pointermove', (e) => {
     if (trailMode) {
-        const rect = particleCanvas.getBoundingClientRect();
-        emit(e.clientX - rect.left, e.clientY - rect.top, 5);
+        const at = canvasPoint(particleCanvas, e);
+        emit(at.x, at.y, 5);
     }
 });
 
@@ -2926,7 +2993,7 @@ function animateParticles() {
 
     info.textContent = \`Active particles: \${particles.length} | Mode: \${currentMode} | Trail: \${trailMode ? 'ON' : 'OFF'}\`;
 
-    requestAnimationFrame(animateParticles);
+    nextFrame(particleCanvas, animateParticles, 60);
 }
 
 animateParticles();`,
@@ -3151,9 +3218,9 @@ if (btnClear) btnClear.addEventListener('click', () => {
 });
 
 advancedParticlesCanvas.addEventListener('click', (e) => {
-    const rect = advancedParticlesCanvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const at = canvasPoint(advancedParticlesCanvas, e);
+    const x = at.x;
+    const y = at.y;
 
     for (let i = 0; i < 20; i++) {
         particles.push(new SparkleParticle(x, y));
@@ -3177,7 +3244,7 @@ function animateAdvancedParticles() {
 
     info.textContent = \`Particles: \${particles.length} | Emitters: \${emitters.length}\`;
 
-    requestAnimationFrame(animateAdvancedParticles);
+    nextFrame(advancedParticlesCanvas, animateAdvancedParticles, 60);
 }
 
 animateAdvancedParticles();`

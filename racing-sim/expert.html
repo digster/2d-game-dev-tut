@@ -474,7 +474,7 @@ function applyPacejkaLateral(
                 you move quickly — that's the lead.
             </p>
             <div class="diagram">
-                <canvas id="followCameraCanvas" width="800" height="400"></canvas>
+                <canvas id="followCameraCanvas" data-drag width="800" height="400"></canvas>
             </div>
             <div class="controls">
                 <div class="slider-row">
@@ -606,7 +606,7 @@ function readGamepad(deadZone: number = 0.08): PadState {
 
             <h3>The hot-lap</h3>
             <div class="diagram">
-                <canvas id="hotLapCanvas" width="800" height="500" tabindex="0"></canvas>
+                <canvas id="hotLapCanvas" data-keys="ArrowUp ArrowLeft ArrowDown ArrowRight" width="800" height="500" tabindex="0"></canvas>
             </div>
             <div class="lap-hud">
                 <span class="pill" id="hotState">PRE-RACE</span>
@@ -658,7 +658,11 @@ function readGamepad(deadZone: number = 0.08): PadState {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../shared/page.js"></script>
+    <script src="../shared/canvas-setup.js"></script>
+    <script src="../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. -->
     <script src="../shared/utils.js"></script>

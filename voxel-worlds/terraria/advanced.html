@@ -142,7 +142,7 @@ function rleDecode(rle: number[], length: number): Uint8Array {
                 The save also survives a full page reload — it's in <code>localStorage</code>.
             </p>
             <div class="diagram">
-                <canvas id="voxPersist" width="720" height="360"></canvas>
+                <canvas id="voxPersist" data-drag width="720" height="360"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPersistSave">💾 Save</button>
@@ -298,7 +298,7 @@ function aStar(world: TileWorld, start: Pt, goal: Pt):
                 — the path re-plans the instant the grid changes.
             </p>
             <div class="diagram">
-                <canvas id="voxPathfind" width="720" height="400"></canvas>
+                <canvas id="voxPathfind" data-drag width="720" height="400"></canvas>
             </div>
             <div class="controls">
                 <button id="btnPathfindReset">🎲 New world</button>
@@ -494,7 +494,7 @@ function setTile(x: number, y: number, id: number): void {
                 off, or carve an escape.
             </p>
             <div class="diagram">
-                <canvas id="voxCapstone" width="760" height="440" tabindex="0"></canvas>
+                <canvas id="voxCapstone" data-keys="ArrowLeft ArrowRight Space:Jump" data-drag width="760" height="440" tabindex="0"></canvas>
             </div>
             <div class="controls">
                 <button id="btnCapstoneReset">🎲 New world</button>
@@ -551,7 +551,11 @@ function setTile(x: number, y: number, id: number): void {
     </div>
 
     <!-- Scroll to Top Button -->
-    <div class="scroll-to-top" id="scrollToTop">↑</div>
+    <button type="button" class="scroll-to-top" id="scrollToTop" aria-label="Back to top">↑</button>
+
+    <script src="../../shared/page.js"></script>
+    <script src="../../shared/canvas-setup.js"></script>
+    <script src="../../shared/touch-keys.js"></script>
 
     <!-- Load shared utilities. Paths are relative to this two-deep subdirectory. -->
     <script src="../../shared/utils.js"></script>

@@ -171,11 +171,13 @@ ${demoCode}
         canvas {
             max-width: 100%;
             height: auto;
+            touch-action: pan-y pinch-zoom;
             border: 2px solid #4fc3f7;
             background: #0d1117;
             border-radius: 8px;
             cursor: crosshair;
         }
+        canvas[data-drag] { touch-action: none; }
         .controls {
             margin: 15px 0;
             display: flex;
