@@ -10,7 +10,8 @@ The guide has two categories of content, both linked from `index.html`:
 
 Math and core systems organized by difficulty tier — read one tier per session.
 
-- `beginner.html` — vectors, trigonometry, easing, basic game systems, matrix transforms
+- `beginner.html` — vectors, trigonometry, easing, a first game, everyday game systems
+  (health, score, inventory, cooldowns, power-ups), matrix transforms
 - `intermediate.html` — lerp, physics, collision, particles, raycasting, springs
 - `advanced.html` — steering, pathfinding, flow fields, state machines, behavior trees, IK
 - `expert.html` — spatial partitioning, ECS, tilemaps, noise, networking, fixed timestep

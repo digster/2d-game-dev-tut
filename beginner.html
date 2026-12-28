@@ -33,6 +33,7 @@
                 <li><a href="#trigonometry">Trigonometry for Game Developers</a></li>
                 <li><a href="#easing">Easing Functions & Smooth Motion</a></li>
                 <li><a href="#game-systems">Building Your First Game System</a></li>
+                <li><a href="#common-systems">Everyday Game Systems (Health, Score, Inventory, Cooldowns, Power-ups)</a></li>
                 <li><a href="#matrices">Matrix Transformations</a></li>
             </ul>
         </nav>
@@ -2624,6 +2625,7 @@ class Player {
                     <li>Create different enemy types</li>
                     <li>Add power-ups that increase speed</li>
                 </ul>
+                <p>Stuck on the score or the power-ups? <a href="#common-systems">Everyday Game Systems</a> builds both.</p>
             </div>
 
             <h3>🚀 Practical Example: Homing Missiles</h3>
@@ -2965,6 +2967,605 @@ class SpiralMissile extends HomingMissile {
                 <strong>🎮 Game Uses:</strong> Heat-seeking missiles, enemy homing attacks, magic spells that follow the player, auto-targeting turrets, guided projectiles in shoot-em-ups!
             </div>
 
+        </div>
+
+        <!-- EVERYDAY GAME SYSTEMS -->
+        <div id="common-systems" class="section">
+            <span class="level-indicator level-beginner">BEGINNER</span>
+            <h2>🧰 Everyday Game Systems</h2>
+
+            <p>Health bars, scores, bags full of loot: nearly every game has them. They look like big features, but each one
+            is just a few numbers and a few simple rules. Let's build five of them.</p>
+
+            <div class="concept-box">
+                <h4>In this section</h4>
+                <ul>
+                    <li><a href="#health-system">Health &amp; Damage</a></li>
+                    <li><a href="#scoring-system">Score &amp; Combos</a></li>
+                    <li><a href="#inventory-system">Inventory</a></li>
+                    <li><a href="#cooldown-system">Timers &amp; Cooldowns</a></li>
+                    <li><a href="#powerup-system">Power-ups</a></li>
+                </ul>
+            </div>
+
+            <div class="concept-box">
+                <h4>One recipe for all five</h4>
+                <ol>
+                    <li><strong>Data:</strong> what do I need to remember? <em>(health = 100)</em></li>
+                    <li><strong>Rules:</strong> what may change it, and what are the limits? <em>(never below 0)</em></li>
+                    <li><strong>Time:</strong> does something run out? <em>(safe for 1 second)</em></li>
+                </ol>
+                <p>Notice that drawing is not on the list. Get the numbers right first, then draw whatever they say.</p>
+            </div>
+
+            <h3 id="health-system">❤️ Health &amp; Damage</h3>
+            <p>Think of the life counter in a board game: hits move it down, potions move it up, and it stops at both ends.
+            In code, <code>Math.max(0, …)</code> is the bottom stop and <code>Math.min(maxHealth, …)</code> is the top one.</p>
+            <p>There is one trap. A game runs about 60 times per second, so touching an enemy for half a second would count as
+            <strong>30 hits</strong>! That is why most games make you safe for a moment after each hit. Gamers call these
+            <em>invincibility frames</em>, or i-frames.</p>
+            <div class="diagram">
+                <svg viewBox="0 0 480 130" width="480" height="130" role="img" aria-label="Timeline: the first hit counts and starts one second of safety. Two hits inside that second are ignored. A later hit counts again." font-family="sans-serif" font-size="14">
+                    <rect x="90" y="42" width="200" height="40" rx="4" fill="#1e3a2f" stroke="#66bb6a"/>
+                    <line x1="30" y1="62" x2="450" y2="62" stroke="#4fc3f7" stroke-width="2"/>
+                    <circle cx="90" cy="62" r="9" fill="#ff7673"/>
+                    <path d="M143 55 L157 69 M157 55 L143 69" stroke="#9e9e9e" stroke-width="3"/>
+                    <path d="M208 55 L222 69 M222 55 L208 69" stroke="#9e9e9e" stroke-width="3"/>
+                    <circle cx="370" cy="62" r="9" fill="#ff7673"/>
+                    <text x="190" y="30" fill="#66bb6a" text-anchor="middle">safe for 1 second</text>
+                    <text x="90" y="104" fill="#ff7673" text-anchor="middle">-10</text>
+                    <text x="182" y="104" fill="#9e9e9e" text-anchor="middle">ignored</text>
+                    <text x="370" y="104" fill="#ff7673" text-anchor="middle">-10</text>
+                    <text x="450" y="50" fill="#4fc3f7" text-anchor="end">time →</text>
+                </svg>
+            </div>
+
+            <details data-demo-id="health">
+                <summary>📝 Click to see: Health System Code</summary>
+                <div class="code-container" data-code-tabs>
+                    <div class="code-tabs" role="tablist">
+                        <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
+                        <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
+                    </div>
+                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">class Character {
+    constructor(x, y, maxHealth) {
+        this.position = new Vector2D(x, y);
+        this.maxHealth = maxHealth;
+        this.currentHealth = maxHealth;
+        this.isAlive = true;
+        this.isInvulnerable = false;
+        this.invulTimer = 0;
+    }
+
+    // Returns true if the hit counted
+    takeDamage(amount) {
+        if (this.isInvulnerable || !this.isAlive) return false;
+
+        this.currentHealth = Math.max(0, this.currentHealth - amount);  // never below 0
+        if (this.currentHealth === 0) this.isAlive = false;
+
+        this.isInvulnerable = true;
+        this.invulTimer = 60;  // safe for 60 updates = 1 second
+        return true;
+    }
+
+    heal(amount) {
+        if (!this.isAlive) return;
+        this.currentHealth = Math.min(this.maxHealth, this.currentHealth + amount);  // never above max
+    }
+
+    // Call once per frame
+    update() {
+        if (this.invulTimer &gt; 0) {
+            this.invulTimer--;
+            if (this.invulTimer === 0) this.isInvulnerable = false;
+        }
+    }
+}
+
+const hero = new Character(400, 200, 100);
+hero.takeDamage(10);  // 90 health left
+hero.takeDamage(10);  // ignored: still in the safe moment</code></pre>
+                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">class Character {
+    position: Vector2D;
+    currentHealth: number;
+    isAlive = true;
+    isInvulnerable = false;
+    private invulTimer = 0;
+
+    constructor(x: number, y: number, public maxHealth: number) {
+        this.position = new Vector2D(x, y);
+        this.currentHealth = maxHealth;
+    }
+
+    // Returns true if the hit counted
+    takeDamage(amount: number): boolean {
+        if (this.isInvulnerable || !this.isAlive) return false;
+
+        this.currentHealth = Math.max(0, this.currentHealth - amount);  // never below 0
+        if (this.currentHealth === 0) this.isAlive = false;
+
+        this.isInvulnerable = true;
+        this.invulTimer = 60;  // safe for 60 updates = 1 second
+        return true;
+    }
+
+    heal(amount: number): void {
+        if (!this.isAlive) return;
+        this.currentHealth = Math.min(this.maxHealth, this.currentHealth + amount);  // never above max
+    }
+
+    // Call once per frame
+    update(): void {
+        if (this.invulTimer &gt; 0) {
+            this.invulTimer--;
+            if (this.invulTimer === 0) this.isInvulnerable = false;
+        }
+    }
+}
+
+const hero = new Character(400, 200, 100);
+hero.takeDamage(10);  // 90 health left
+hero.takeDamage(10);  // ignored: still in the safe moment</code></pre>
+                </div>
+            </details>
+
+            <h4>Interactive Demo: Health &amp; Damage</h4>
+            <div class="diagram">
+                <canvas id="healthDemo" width="800" height="300" role="img" aria-label="Demo: Health &amp; Damage"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btnDamage">Take 10 Damage</button>
+                <button id="btnHeal">Heal 20</button>
+                <button id="btnMaxDamage">Knock Out</button>
+                <button id="btnFullHeal">Revive</button>
+            </div>
+            <div id="healthInfo" class="info-display">Take damage twice in a row, quickly. Did both hits count?</div>
+
+            <div class="thinking-prompt">
+                <h4>🤔 Try This</h4>
+                <p>Click "Take 10 Damage" as fast as you can. Only one hit per second gets through. Then use "Knock Out" and try
+                to heal: the rules say the dead stay down until you revive them.</p>
+            </div>
+
+            <h3 id="scoring-system">⭐ Score &amp; Combos</h3>
+            <p>Adding points is easy. The fun part is rewarding players who are <em>quick</em>. A combo is like clapping a
+            rhythm: keep the beat and it grows, pause too long and it starts over.</p>
+            <div class="formula">points = 100 × (1 + combo × 0.1)</div>
+
+            <details data-demo-id="scoring">
+                <summary>📝 Click to see: Score &amp; Combo Code</summary>
+                <div class="code-container" data-code-tabs>
+                    <div class="code-tabs" role="tablist">
+                        <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
+                        <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
+                    </div>
+                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">class ScoreKeeper {
+    constructor() {
+        this.score = 0;
+        this.highScore = 0;
+        this.combo = 0;
+        this.comboWindow = 2000;  // ms you have to land the next hit
+        this.comboTimer = 0;
+    }
+
+    // 1.0x, 1.1x, 1.2x ... each hit in a row is worth a little more
+    get multiplier() {
+        return 1 + this.combo * 0.1;
+    }
+
+    hit(points = 100) {
+        this.score += Math.round(points * this.multiplier);
+        this.highScore = Math.max(this.highScore, this.score);
+        this.combo++;
+        this.comboTimer = this.comboWindow;  // the clock starts again
+    }
+
+    // deltaTime = milliseconds since the last frame
+    update(deltaTime) {
+        this.comboTimer = Math.max(0, this.comboTimer - deltaTime);
+        if (this.comboTimer === 0) this.combo = 0;  // too slow!
+    }
+
+    reset() {
+        this.score = 0;
+        this.combo = 0;
+        this.comboTimer = 0;
+        // highScore stays: that is the whole point of it
+    }
+}</code></pre>
+                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">class ScoreKeeper {
+    score = 0;
+    highScore = 0;
+    combo = 0;
+    readonly comboWindow = 2000;  // ms you have to land the next hit
+    comboTimer = 0;
+
+    // 1.0x, 1.1x, 1.2x ... each hit in a row is worth a little more
+    get multiplier(): number {
+        return 1 + this.combo * 0.1;
+    }
+
+    hit(points: number = 100): void {
+        this.score += Math.round(points * this.multiplier);
+        this.highScore = Math.max(this.highScore, this.score);
+        this.combo++;
+        this.comboTimer = this.comboWindow;  // the clock starts again
+    }
+
+    // deltaTime = milliseconds since the last frame
+    update(deltaTime: number): void {
+        this.comboTimer = Math.max(0, this.comboTimer - deltaTime);
+        if (this.comboTimer === 0) this.combo = 0;  // too slow!
+    }
+
+    reset(): void {
+        this.score = 0;
+        this.combo = 0;
+        this.comboTimer = 0;
+        // highScore stays: that is the whole point of it
+    }
+}</code></pre>
+                </div>
+                <div class="key-point">
+                    <strong>💡 Why Math.round?</strong> Computers store decimals with tiny errors. <code>100 * 2.3</code> gives
+                    <code>229.99999999999997</code>, so simply cutting off the decimals would pay 229 points instead of 230.
+                </div>
+            </details>
+
+            <h4>Interactive Demo: Score &amp; Combos</h4>
+            <div class="diagram">
+                <canvas id="scoringDemo" width="800" height="360" role="img" aria-label="Demo: Score &amp; Combos"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btnScore">Hit a Random Target</button>
+                <button id="btnResetScore">Reset Score</button>
+            </div>
+            <div id="scoringInfo" class="info-display">Hit the targets quickly to build a combo!</div>
+
+            <h3 id="inventory-system">🎒 Inventory</h3>
+            <p>An inventory is a list with two limits: how many <strong>slots</strong> the bag has, and how many of the same item
+            fit in one slot (a <strong>stack</strong>). Picking something up asks two questions, in this order:</p>
+            <ol>
+                <li>Is there already a stack of this item <em>with room left</em>? Add to it.</li>
+                <li>If not, is there a free slot? Start a new stack. Otherwise the bag is full.</li>
+            </ol>
+
+            <details data-demo-id="inventory">
+                <summary>📝 Click to see: Inventory Code</summary>
+                <div class="code-container" data-code-tabs>
+                    <div class="code-tabs" role="tablist">
+                        <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
+                        <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
+                    </div>
+                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">// The rules for each kind of item live in one table
+const ITEM_TYPES = {
+    potion: { name: 'Health Potion', maxStack: 10 },
+    sword:  { name: 'Iron Sword',    maxStack: 1 },   // 1 = does not stack
+    coin:   { name: 'Gold Coin',     maxStack: 99 }
+};
+
+class Inventory {
+    constructor(capacity) {
+        this.capacity = capacity;
+        this.slots = [];  // each slot: { type, quantity }
+    }
+
+    // Returns false when there is no room
+    add(type) {
+        const { maxStack } = ITEM_TYPES[type];
+
+        // 1. Top up a stack that still has room
+        const stack = this.slots.find(slot =&gt; slot.type === type &amp;&amp; slot.quantity &lt; maxStack);
+        if (stack) {
+            stack.quantity++;
+            return true;
+        }
+
+        // 2. Otherwise start a new slot, if one is free
+        if (this.slots.length &gt;= this.capacity) return false;
+        this.slots.push({ type, quantity: 1 });
+        return true;
+    }
+
+    // Returns false when the slot is empty
+    use(index) {
+        const slot = this.slots[index];
+        if (!slot) return false;
+        slot.quantity--;
+        if (slot.quantity === 0) this.slots.splice(index, 1);  // remove the empty slot
+        return true;
+    }
+}
+
+const bag = new Inventory(12);
+if (!bag.add('potion')) console.log('Inventory full!');</code></pre>
+                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">// The rules for each kind of item live in one table
+const ITEM_TYPES = {
+    potion: { name: 'Health Potion', maxStack: 10 },
+    sword:  { name: 'Iron Sword',    maxStack: 1 },   // 1 = does not stack
+    coin:   { name: 'Gold Coin',     maxStack: 99 }
+};
+type ItemType = keyof typeof ITEM_TYPES;  // 'potion' | 'sword' | 'coin'
+
+interface Slot { type: ItemType; quantity: number }
+
+class Inventory {
+    slots: Slot[] = [];
+
+    constructor(public capacity: number) {}
+
+    // Returns false when there is no room
+    add(type: ItemType): boolean {
+        const { maxStack } = ITEM_TYPES[type];
+
+        // 1. Top up a stack that still has room
+        const stack = this.slots.find(slot =&gt; slot.type === type &amp;&amp; slot.quantity &lt; maxStack);
+        if (stack) {
+            stack.quantity++;
+            return true;
+        }
+
+        // 2. Otherwise start a new slot, if one is free
+        if (this.slots.length &gt;= this.capacity) return false;
+        this.slots.push({ type, quantity: 1 });
+        return true;
+    }
+
+    // Returns false when the slot is empty
+    use(index: number): boolean {
+        const slot = this.slots[index];
+        if (!slot) return false;
+        slot.quantity--;
+        if (slot.quantity === 0) this.slots.splice(index, 1);  // remove the empty slot
+        return true;
+    }
+}
+
+const bag = new Inventory(12);
+if (!bag.add('potion')) console.log('Inventory full!');</code></pre>
+                </div>
+                <div class="key-point">
+                    <strong>💡 Easy bug to make:</strong> forgetting "with room left" in question 1. The search then keeps finding
+                    the first stack, sees that it is full, and gives every new potion a slot of its own.
+                </div>
+            </details>
+
+            <h4>Interactive Demo: Inventory</h4>
+            <div class="diagram">
+                <canvas id="inventoryDemo" width="800" height="420" role="img" aria-label="Demo: Inventory"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btnPickupPotion">🧪 Pick Up Potion</button>
+                <button id="btnPickupSword">⚔️ Pick Up Sword</button>
+                <button id="btnPickupCoin">💰 Pick Up Coin</button>
+                <button id="btnUseItem">Use Selected</button>
+                <button id="btnClearInventory">Empty Bag</button>
+            </div>
+            <div id="inventoryInfo" class="info-display">Click an item to select it</div>
+
+            <div class="thinking-prompt">
+                <h4>🤔 Try This</h4>
+                <p>Pick up 14 potions. How many slots do they take? Now do the same with swords.</p>
+            </div>
+
+            <h3 id="cooldown-system">⏳ Timers &amp; Cooldowns</h3>
+            <p>A cooldown is a microwave timer: using the ability sets it, every frame ticks it down, and you can go again when it
+            reaches zero. The one number you need is <code>remaining</code>.</p>
+            <p>How much do you tick down each frame? The time that has really passed, called <code>deltaTime</code>. Then a
+            2-second cooldown takes 2 seconds on a slow computer and on a fast one.</p>
+
+            <details data-demo-id="cooldown">
+                <summary>📝 Click to see: Cooldown Code</summary>
+                <div class="code-container" data-code-tabs>
+                    <div class="code-tabs" role="tablist">
+                        <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
+                        <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
+                    </div>
+                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">class Cooldown {
+    constructor(name, duration, icon) {
+        this.name = name;
+        this.duration = duration;  // ms to recharge
+        this.icon = icon;
+        this.remaining = 0;        // 0 = ready
+    }
+
+    // Returns true if the ability fired
+    use() {
+        if (!this.isReady()) return false;
+        this.remaining = this.duration;
+        return true;
+    }
+
+    // deltaTime = milliseconds since the last frame
+    update(deltaTime) {
+        this.remaining = Math.max(0, this.remaining - deltaTime);
+    }
+
+    isReady() {
+        return this.remaining === 0;
+    }
+
+    // 0 = just used, 1 = ready. Perfect for drawing the dark overlay
+    getProgress() {
+        return 1 - this.remaining / this.duration;
+    }
+}
+
+const fireball = new Cooldown('Fireball', 2000, '🔥');
+if (fireball.use()) shootFireball();  // only runs when it is ready</code></pre>
+                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">declare function shootFireball(): void;
+
+class Cooldown {
+    remaining = 0;  // 0 = ready
+
+    constructor(
+        public name: string,
+        public duration: number,  // ms to recharge
+        public icon: string
+    ) {}
+
+    // Returns true if the ability fired
+    use(): boolean {
+        if (!this.isReady()) return false;
+        this.remaining = this.duration;
+        return true;
+    }
+
+    // deltaTime = milliseconds since the last frame
+    update(deltaTime: number): void {
+        this.remaining = Math.max(0, this.remaining - deltaTime);
+    }
+
+    isReady(): boolean {
+        return this.remaining === 0;
+    }
+
+    // 0 = just used, 1 = ready. Perfect for drawing the dark overlay
+    getProgress(): number {
+        return 1 - this.remaining / this.duration;
+    }
+}
+
+const fireball = new Cooldown('Fireball', 2000, '🔥');
+if (fireball.use()) shootFireball();  // only runs when it is ready</code></pre>
+                </div>
+            </details>
+
+            <h4>Interactive Demo: Ability Cooldowns</h4>
+            <div class="diagram">
+                <canvas id="timerDemo" width="800" height="260" role="img" aria-label="Demo: Ability Cooldowns"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btnFireball">🔥 Fireball (2s)</button>
+                <button id="btnIceBlast">❄️ Ice Blast (3s)</button>
+                <button id="btnLightning">⚡ Lightning (5s)</button>
+                <button id="btnUltimate">💥 Ultimate (10s)</button>
+            </div>
+            <div id="timerInfo" class="info-display">Use an ability, then try to use it again right away</div>
+
+            <div class="key-point">
+                <strong>🎮 Game Uses:</strong> Spells, reloading, dash moves, attack speed, respawn timers, and the safe moment
+                after a hit from the health system above.
+            </div>
+
+            <h3 id="powerup-system">🍄 Power-ups</h3>
+            <p>A power-up is an effect with a cooldown-style timer attached. The trick is to keep all active effects in
+            <strong>one list</strong>, and let the player ask that list questions like "am I shielded?" or "how fast am I?".
+            Adding a new power-up then means adding one line of data, not changing the player.</p>
+            <p>Two details worth copying:</p>
+            <ul>
+                <li><strong>Same power-up twice?</strong> Restart its timer instead of adding a second one.</li>
+                <li><strong>No power-up?</strong> The multiplier is 1, because anything times 1 stays the same. No special case needed.</li>
+            </ul>
+
+            <details data-demo-id="powerups">
+                <summary>📝 Click to see: Power-up Code</summary>
+                <div class="code-container" data-code-tabs>
+                    <div class="code-tabs" role="tablist">
+                        <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
+                        <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
+                    </div>
+                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">class ActiveEffects {
+    constructor() {
+        this.list = [];
+    }
+
+    // powerUp: { name, duration, effect: { ... } }
+    add(powerUp) {
+        const running = this.list.find(active =&gt; active.name === powerUp.name);
+        if (running) running.timeRemaining = powerUp.duration;  // same kind: restart its timer
+        else this.list.push({ ...powerUp, timeRemaining: powerUp.duration });
+    }
+
+    update(deltaTime) {
+        this.list.forEach(active =&gt; active.timeRemaining -= deltaTime);
+        this.list = this.list.filter(active =&gt; active.timeRemaining &gt; 0);  // drop the expired ones
+    }
+
+    has(effectName) {
+        return this.list.some(active =&gt; effectName in active.effect);
+    }
+
+    // 1 means "no change", so callers can always multiply by the result
+    multiplier(effectName) {
+        return this.list.reduce((total, active) =&gt; total * (active.effect[effectName] ?? 1), 1);
+    }
+}
+
+const effects = new ActiveEffects();
+effects.add({ name: 'Speed Boost', duration: 5000, effect: { speedMultiplier: 1.5 } });
+effects.add({ name: 'Shield',      duration: 8000, effect: { invulnerable: true } });
+
+// The player never counts time. It only asks questions:
+const baseSpeed = 3;
+const speed = baseSpeed * effects.multiplier('speedMultiplier');  // 4.5 now, 3 later
+const isSafe = effects.has('invulnerable');</code></pre>
+                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">interface Effect {
+    speedMultiplier?: number;
+    damageMultiplier?: number;
+    invulnerable?: boolean;
+}
+interface PowerUpConfig { name: string; duration: number; effect: Effect }
+interface ActiveEffect extends PowerUpConfig { timeRemaining: number }
+
+class ActiveEffects {
+    list: ActiveEffect[] = [];
+
+    add(powerUp: PowerUpConfig): void {
+        const running = this.list.find(active =&gt; active.name === powerUp.name);
+        if (running) running.timeRemaining = powerUp.duration;  // same kind: restart its timer
+        else this.list.push({ ...powerUp, timeRemaining: powerUp.duration });
+    }
+
+    update(deltaTime: number): void {
+        this.list.forEach(active =&gt; active.timeRemaining -= deltaTime);
+        this.list = this.list.filter(active =&gt; active.timeRemaining &gt; 0);  // drop the expired ones
+    }
+
+    has(effectName: keyof Effect): boolean {
+        return this.list.some(active =&gt; effectName in active.effect);
+    }
+
+    // 1 means "no change", so callers can always multiply by the result
+    multiplier(effectName: 'speedMultiplier' | 'damageMultiplier'): number {
+        return this.list.reduce((total, active) =&gt; total * (active.effect[effectName] ?? 1), 1);
+    }
+}
+
+const effects = new ActiveEffects();
+effects.add({ name: 'Speed Boost', duration: 5000, effect: { speedMultiplier: 1.5 } });
+effects.add({ name: 'Shield',      duration: 8000, effect: { invulnerable: true } });
+
+// The player never counts time. It only asks questions:
+const baseSpeed = 3;
+const speed = baseSpeed * effects.multiplier('speedMultiplier');  // 4.5 now, 3 later
+const isSafe = effects.has('invulnerable');</code></pre>
+                </div>
+            </details>
+
+            <h4>Interactive Demo: Power-ups</h4>
+            <div class="diagram">
+                <canvas id="powerupDemo" data-keys="w a s d" width="800" height="450" role="application" aria-label="Demo: Power-ups"></canvas>
+            </div>
+            <div class="controls">
+                <button id="btnSpawnSpeed">⚡ Speed</button>
+                <button id="btnSpawnShield">🛡️ Shield</button>
+                <button id="btnSpawnDamage">🔥 Damage</button>
+                <button id="btnSpawnHealth">❤️ Health Pack</button>
+                <button id="btnClearPowerups">Reset</button>
+            </div>
+            <div id="powerupInfo" class="info-display">Drop some power-ups, then use WASD to collect them</div>
+
+            <div class="challenge-box">
+                <h4>🏆 Challenge: Combine Them!</h4>
+                <ul>
+                    <li>Make the shield power-up call the health system, so hits are ignored while it is active</li>
+                    <li>Add a "poison" effect that removes 5 health every second for 4 seconds</li>
+                    <li>Give each target a chance to drop a potion into the inventory</li>
+                    <li>Keep the high score after a page reload with <code>localStorage</code></li>
+                </ul>
+            </div>
         </div>
 
         <!-- MATRICES -->

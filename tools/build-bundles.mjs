@@ -32,6 +32,11 @@ const DEMOS = {
         easing: ['easingDemo', 'Easing Functions Demo'],
         game: ['gameDemo', 'Simple Game Demo'],
         homingMissile: ['homingMissileDemo', 'Homing Missile Demo'],
+        health: ['healthDemo', 'Health System Demo'],
+        scoring: ['scoringDemo', 'Score & Combo Demo'],
+        inventory: ['inventoryDemo', 'Inventory Demo'],
+        cooldown: ['timerDemo', 'Ability Cooldown Demo'],
+        powerups: ['powerupDemo', 'Power-up Demo'],
         matrix: ['matrixDemo', 'Matrix Transformations Demo'],
     },
     intermediate: {

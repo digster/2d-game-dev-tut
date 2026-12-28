@@ -30,6 +30,20 @@ test('every internal link and anchor resolves', () => {
     assert.deepEqual(broken, []);
 });
 
+test('every demo a script draws has its canvas on the page', () => {
+    // Demos quietly skip themselves when their canvas is missing, so a forgotten one is invisible.
+    const hidden = [];
+    for (const page of pages) {
+        const ids = new Set(idsOf(page));
+        for (const [, src] of markup(page).matchAll(/<script\b[^>]*\ssrc="([\w-]+-demos\.js)/g)) {
+            for (const [, name, id] of read(path.posix.join(path.posix.dirname(page), src)).matchAll(/const (\w*[cC]anvas) = document\.getElementById\('([^']+)'\)/g)) {
+                if (!ids.has(id)) hidden.push(`${page}: ${name} looks for #${id}`);
+            }
+        }
+    }
+    assert.deepEqual(hidden, []);
+});
+
 test('ids are unique within each page', () => {
     const duplicates = pages.flatMap((page) => {
         const ids = idsOf(page);

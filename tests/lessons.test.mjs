@@ -240,3 +240,67 @@ test('displayed canvas code calls beginPath() before arc()', () => {
         }
     }
 });
+
+// ---- Everyday game systems (beginner.html#common-systems) ----
+
+test('health: one hit, then a moment of safety; the dead do not heal', () => {
+    // Another lesson has its own, unrelated Character class.
+    const copies = copiesOf('Character').filter(({ code }) => code.includes('takeDamage'));
+    assert.equal(copies.length, 3, 'live demo, JS snippet and TS snippet');
+    copies.forEach(({ where, code }) => {
+        const run = (steps) => sandbox(utils, code)(`(() => { const c = new Character(0, 0, 100); ${steps} return [c.currentHealth, c.isAlive]; })()`);
+        assert.deepEqual([...run('c.takeDamage(10); c.takeDamage(10);')], [90, true], `${where}: second hit is ignored`);
+        assert.deepEqual([...run('c.takeDamage(10); for (let i = 0; i < 60; i++) c.update(); c.takeDamage(10);')], [80, true], `${where}: vulnerable again after 60 updates`);
+        assert.deepEqual([...run('c.takeDamage(999); c.heal(50);')], [0, false], `${where}: health stops at zero and stays there`);
+        assert.deepEqual([...run('c.takeDamage(10); c.heal(500);')], [100, true], `${where}: healing stops at the maximum`);
+    });
+});
+
+test('score: combos multiply points exactly, and end when time runs out', () => {
+    eachCopy('ScoreKeeper', 3, ({ where, code }) => {
+        const [points, combo, after, high] = sandbox(code)(`(() => { const s = new ScoreKeeper(), points = [];
+            for (let i = 0; i < 60; i++) { const before = s.score; s.hit(); points.push(s.score - before); }
+            const combo = s.combo; s.update(1999); const kept = s.combo === combo; s.update(2);
+            const high = s.score; s.reset(); return [points, kept, s.combo, s.highScore === high]; })()`);
+        points.forEach((value, i) => assert.equal(value, 100 + i * 10, `${where} hit ${i + 1}`));
+        assert.equal(combo, true, `${where}: combo survives inside the window`);
+        assert.equal(after, 0, `${where}: combo ends after the window`);
+        assert.equal(high, true, `${where}: reset keeps the high score`);
+    });
+});
+
+test('inventory: tops up a stack before starting a new slot, and respects capacity', () => {
+    const items = 'var ITEM_TYPES = { potion: { maxStack: 10 }, sword: { maxStack: 1 } };';
+    eachCopy('Inventory', 3, ({ where, code }) => {
+        const run = (steps) => sandbox(items, code)(`(() => { const bag = new Inventory(4); let ok = true; ${steps} return [bag.slots.map((s) => s.quantity), ok]; })()`);
+        const quantities = (steps) => [...run(steps)[0]];
+        assert.deepEqual(quantities("for (let i = 0; i < 14; i++) bag.add('potion');"), [10, 4], `${where}: potions`);
+        assert.deepEqual(quantities("bag.add('sword'); bag.add('sword');"), [1, 1], `${where}: swords do not stack`);
+        assert.equal(run("for (let i = 0; i < 5; i++) ok = bag.add('sword');")[1], false, `${where}: a full bag refuses`);
+        assert.deepEqual(quantities("bag.add('potion'); bag.add('potion'); bag.use(0); bag.add('sword'); bag.use(0);"), [1], `${where}: an empty slot disappears`);
+        assert.equal(run('ok = bag.use(3);')[1], false, `${where}: using an empty slot does nothing`);
+    });
+});
+
+test('cooldown: blocks until the time has passed, at any frame rate', () => {
+    eachCopy('Cooldown', 3, ({ where, code }) => {
+        for (const step of [4, 16, 50]) {
+            const [first, second, early, late] = sandbox(code)(`(() => { const c = new Cooldown('Fireball', 2000, '');
+                const first = c.use(), second = c.use();
+                for (let t = 0; t < 1900; t += ${step}) c.update(${step}); const early = c.isReady();
+                for (let t = 0; t < 200; t += ${step}) c.update(${step}); return [first, second, early, c.isReady() && c.getProgress() === 1]; })()`);
+            assert.deepEqual([first, second, early, late], [true, false, false, true], `${where} at ${step}ms per frame`);
+        }
+    });
+});
+
+test('power-ups: refresh instead of doubling up, combine, and expire', () => {
+    eachCopy('ActiveEffects', 3, ({ where, code }) => {
+        const speed = "{ name: 'Speed Boost', duration: 5000, effect: { speedMultiplier: 1.5 } }";
+        const run = (steps, result) => sandbox(code)(`(() => { const fx = new ActiveEffects(); ${steps} return ${result}; })()`);
+        assert.equal(run(`fx.add(${speed}); fx.update(4000); fx.add(${speed});`, 'fx.list.length'), 1, `${where}: one entry per kind`);
+        assert.equal(run(`fx.add(${speed}); fx.update(4000); fx.add(${speed}); fx.update(4000);`, "fx.multiplier('speedMultiplier')"), 1.5, `${where}: the timer restarted`);
+        assert.equal(run(`fx.add(${speed}); fx.update(5000);`, "fx.multiplier('speedMultiplier')"), 1, `${where}: expires`);
+        assert.equal(run(`fx.add(${speed}); fx.add({ name: 'Shield', duration: 8000, effect: { invulnerable: true } });`, "fx.has('invulnerable') && fx.multiplier('speedMultiplier') === 1.5"), true, `${where}: different kinds combine`);
+    });
+});

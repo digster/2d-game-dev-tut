@@ -780,58 +780,72 @@ if (scoringCanvas) {
     const ctx = scoringCanvas.getContext('2d');
     const info = document.getElementById('scoringInfo');
 
-    let score = 0;
-    let combo = 0;
-    let comboTimer = 0;
-    let highScore = 0;
-    let lastTime = Date.now();
+    class ScoreKeeper {
+        constructor() {
+            this.score = 0;
+            this.highScore = 0;
+            this.combo = 0;
+            this.comboWindow = 2000;    // ms you have to land the next hit
+            this.comboTimer = 0;
+        }
 
-    const targets = [];
-    for (let i = 0; i < 5; i++) {
-        targets.push({
-            x: randomFloat(100, scoringCanvas.width - 100),
-            y: randomFloat(100, scoringCanvas.height - 100),
-            radius: 30,
-            hit: false
-        });
+        get multiplier() {
+            return 1 + this.combo * 0.1;
+        }
+
+        hit(points = 100) {
+            // round(), not floor(): 100 * 2.3 is 229.99999999999997 in floating point
+            this.score += Math.round(points * this.multiplier);
+            this.highScore = Math.max(this.highScore, this.score);
+            this.combo++;
+            this.comboTimer = this.comboWindow;
+        }
+
+        update(deltaTime) {
+            this.comboTimer = Math.max(0, this.comboTimer - deltaTime);
+            if (this.comboTimer === 0) this.combo = 0;
+        }
+
+        reset() {
+            this.score = 0;
+            this.combo = 0;
+            this.comboTimer = 0;
+        }
     }
 
-    document.getElementById('btnScore').addEventListener('click', () => {
-        const multiplier = 1 + (combo * 0.1);
-        const points = Math.floor(100 * multiplier);
-        score += points;
-        combo++;
-        comboTimer = 2000; // 2 seconds
+    const keeper = new ScoreKeeper();
+    let lastTime = Date.now();
 
-        if (score > highScore) highScore = score;
+    // Right of the score text, so nothing overlaps
+    const targets = [[470, 90], [620, 70], [720, 170], [560, 200], [430, 280], [680, 300]]
+        .map(([x, y]) => ({ x, y, radius: 30, hit: false }));
 
-        // Visual feedback
-        const target = targets[Math.floor(Math.random() * targets.length)];
-        target.hit = true;
+    function hitTarget(target) {
+        keeper.hit();
+        target.hit = true;                              // flash for a moment
         setTimeout(() => target.hit = false, 200);
+    }
+
+    scoringCanvas.addEventListener('pointerdown', (e) => {
+        const at = canvasPoint(scoringCanvas, e);
+        const target = targets.find(t => at.distance(t) <= t.radius);
+        if (target) hitTarget(target);
     });
 
-    document.getElementById('btnResetScore').addEventListener('click', () => {
-        score = 0;
-        combo = 0;
-        comboTimer = 0;
+    document.getElementById('btnScore').addEventListener('click', () => {
+        hitTarget(targets[Math.floor(Math.random() * targets.length)]);
     });
+
+    document.getElementById('btnResetScore').addEventListener('click', () => keeper.reset());
 
     function animateScoring() {
         clearCanvas(ctx, scoringCanvas.width, scoringCanvas.height);
 
         const now = Date.now();
-        const deltaTime = now - lastTime;
+        const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
         lastTime = now;
 
-        // Update combo timer
-        if (comboTimer > 0) {
-            comboTimer -= deltaTime;
-            if (comboTimer <= 0) {
-                combo = 0;
-                comboTimer = 0;
-            }
-        }
+        keeper.update(deltaTime);
 
         // Draw targets
         targets.forEach(target => {
@@ -849,20 +863,20 @@ if (scoringCanvas) {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 48px monospace';
         ctx.textAlign = 'left';
-        ctx.fillText(`Score: ${score}`, 20, 60);
+        ctx.fillText(`Score: ${keeper.score}`, 20, 60);
 
         // Draw combo
-        if (combo > 0) {
-            const comboAlpha = Math.min(1, comboTimer / 500);
+        if (keeper.combo > 0) {
+            const comboAlpha = Math.min(1, keeper.comboTimer / 500);
             ctx.globalAlpha = comboAlpha;
             ctx.fillStyle = '#ffeb3b';
             ctx.font = 'bold 36px monospace';
-            ctx.fillText(`Combo x${combo}`, 20, 110);
+            ctx.fillText(`Combo x${keeper.combo}`, 20, 110);
             ctx.globalAlpha = 1;
 
             // Combo timer bar
             const barWidth = 200;
-            const progress = comboTimer / 2000;
+            const progress = keeper.comboTimer / keeper.comboWindow;
             ctx.fillStyle = 'rgba(255, 235, 59, 0.3)';
             ctx.fillRect(20, 120, barWidth, 8);
             ctx.fillStyle = '#ffeb3b';
@@ -872,9 +886,9 @@ if (scoringCanvas) {
         // Draw high score
         ctx.fillStyle = '#999';
         ctx.font = '20px monospace';
-        ctx.fillText(`High Score: ${highScore}`, 20, 160);
+        ctx.fillText(`High Score: ${keeper.highScore}`, 20, 160);
 
-        info.textContent = `Click "Hit Target" quickly to build combos! Multiplier: ${(1 + combo * 0.1).toFixed(1)}x`;
+        info.textContent = `Hit the targets quickly to build a combo! Next hit: ${keeper.multiplier.toFixed(1)}x points`;
 
         nextFrame(scoringCanvas, animateScoring, 60);
     }
@@ -890,65 +904,68 @@ if (inventoryCanvas) {
     const ctx = inventoryCanvas.getContext('2d');
     const info = document.getElementById('inventoryInfo');
 
-    class Item {
-        constructor(id, name, icon, stackable, maxStack) {
-            this.id = id;
-            this.name = name;
-            this.icon = icon;
-            this.stackable = stackable;
-            this.maxStack = maxStack;
-            this.quantity = 1;
+    // The rules for each kind of item live in one table, separate from the bag itself
+    const ITEM_TYPES = {
+        potion: { name: 'Health Potion', icon: '🧪', maxStack: 10 },
+        sword: { name: 'Iron Sword', icon: '⚔️', maxStack: 1 },     // 1 = does not stack
+        coin: { name: 'Gold Coin', icon: '💰', maxStack: 99 }
+    };
+
+    class Inventory {
+        constructor(capacity) {
+            this.capacity = capacity;
+            this.slots = [];            // each slot: { type, quantity }
         }
-    }
 
-    const inventory = {
-        items: [],
-        capacity: 12,
-        selectedIndex: -1
-    };
+        // Returns false when there is no room
+        add(type) {
+            const { maxStack } = ITEM_TYPES[type];
 
-    const itemTypes = {
-        potion: { name: 'Health Potion', icon: '🧪', stackable: true, maxStack: 10 },
-        sword: { name: 'Iron Sword', icon: '⚔️', stackable: false, maxStack: 1 },
-        coin: { name: 'Gold Coin', icon: '💰', stackable: true, maxStack: 99 }
-    };
-
-    function addItem(type) {
-        const template = itemTypes[type];
-
-        if (template.stackable) {
-            const existing = inventory.items.find(i => i.id === type);
-            if (existing && existing.quantity < existing.maxStack) {
-                existing.quantity++;
+            // 1. Top up a stack that still has room
+            const stack = this.slots.find(slot => slot.type === type && slot.quantity < maxStack);
+            if (stack) {
+                stack.quantity++;
                 return true;
             }
-        }
 
-        if (inventory.items.length < inventory.capacity) {
-            inventory.items.push(new Item(type, template.name, template.icon, template.stackable, template.maxStack));
+            // 2. Otherwise start a new slot, if one is free
+            if (this.slots.length >= this.capacity) return false;
+            this.slots.push({ type, quantity: 1 });
             return true;
         }
-        return false;
+
+        // Returns false when the slot is empty
+        use(index) {
+            const slot = this.slots[index];
+            if (!slot) return false;
+            slot.quantity--;
+            if (slot.quantity === 0) this.slots.splice(index, 1);
+            return true;
+        }
     }
 
-    document.getElementById('btnPickupPotion').addEventListener('click', () => addItem('potion'));
-    document.getElementById('btnPickupSword').addEventListener('click', () => addItem('sword'));
-    document.getElementById('btnPickupCoin').addEventListener('click', () => addItem('coin'));
+    const inventory = new Inventory(12);
+    let selectedIndex = -1;
+    let message = '';
+
+    function pickUp(type) {
+        message = inventory.add(type) ? '' : ' | Inventory full!';
+    }
+
+    document.getElementById('btnPickupPotion').addEventListener('click', () => pickUp('potion'));
+    document.getElementById('btnPickupSword').addEventListener('click', () => pickUp('sword'));
+    document.getElementById('btnPickupCoin').addEventListener('click', () => pickUp('coin'));
 
     document.getElementById('btnUseItem').addEventListener('click', () => {
-        if (inventory.selectedIndex >= 0 && inventory.selectedIndex < inventory.items.length) {
-            const item = inventory.items[inventory.selectedIndex];
-            item.quantity--;
-            if (item.quantity <= 0) {
-                inventory.items.splice(inventory.selectedIndex, 1);
-                inventory.selectedIndex = -1;
-            }
-        }
+        const slotsBefore = inventory.slots.length;
+        message = inventory.use(selectedIndex) ? '' : ' | Click an item to select it first';
+        if (inventory.slots.length < slotsBefore) selectedIndex = -1;   // that slot is gone
     });
 
     document.getElementById('btnClearInventory').addEventListener('click', () => {
-        inventory.items = [];
-        inventory.selectedIndex = -1;
+        inventory.slots = [];
+        selectedIndex = -1;
+        message = '';
     });
 
     inventoryCanvas.addEventListener('click', (e) => {
@@ -969,7 +986,8 @@ if (inventoryCanvas) {
             const slotY = startY + row * (slotSize + padding);
 
             if (x >= slotX && x < slotX + slotSize && y >= slotY && y < slotY + slotSize) {
-                inventory.selectedIndex = i < inventory.items.length ? i : -1;
+                selectedIndex = i < inventory.slots.length ? i : -1;
+                message = '';
                 break;
             }
         }
@@ -982,6 +1000,7 @@ if (inventoryCanvas) {
         ctx.fillStyle = '#fff';
         ctx.font = 'bold 24px monospace';
         ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';    // the item icons below change this every frame
         ctx.fillText('Inventory', inventoryCanvas.width / 2, 50);
 
         // Draw inventory grid
@@ -998,7 +1017,7 @@ if (inventoryCanvas) {
             const y = startY + row * (slotSize + padding);
 
             // Draw slot
-            const isSelected = i === inventory.selectedIndex;
+            const isSelected = i === selectedIndex;
             ctx.fillStyle = isSelected ? '#4fc3f7' : '#333';
             ctx.fillRect(x, y, slotSize, slotSize);
 
@@ -1007,13 +1026,13 @@ if (inventoryCanvas) {
             ctx.strokeRect(x, y, slotSize, slotSize);
 
             // Draw item if exists
-            if (i < inventory.items.length) {
-                const item = inventory.items[i];
+            if (i < inventory.slots.length) {
+                const item = inventory.slots[i];
                 ctx.font = '40px monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#fff';
-                ctx.fillText(item.icon, x + slotSize / 2, y + slotSize / 2 - 5);
+                ctx.fillText(ITEM_TYPES[item.type].icon, x + slotSize / 2, y + slotSize / 2 - 5);
 
                 // Draw quantity
                 if (item.quantity > 1) {
@@ -1026,11 +1045,9 @@ if (inventoryCanvas) {
             }
         }
 
-        const itemName = inventory.selectedIndex >= 0 && inventory.selectedIndex < inventory.items.length
-            ? inventory.items[inventory.selectedIndex].name
-            : 'None';
-
-        info.textContent = `Slots: ${inventory.items.length}/${inventory.capacity} | Selected: ${itemName}`;
+        const selected = inventory.slots[selectedIndex];
+        const itemName = selected ? ITEM_TYPES[selected.type].name : 'None';
+        info.textContent = `Slots: ${inventory.slots.length}/${inventory.capacity} | Selected: ${itemName}${message}`;
 
         nextFrame(inventoryCanvas, animateInventory, 60);
     }
@@ -1096,7 +1113,7 @@ if (timerCanvas) {
         clearCanvas(ctx, timerCanvas.width, timerCanvas.height);
 
         const now = Date.now();
-        const deltaTime = now - lastTime;
+        const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
         lastTime = now;
 
         abilities.forEach(ability => ability.update(deltaTime));
@@ -1257,6 +1274,34 @@ if (powerupCanvas) {
         }
     }
 
+    // Timed effects. The player only asks "what is active?" and never counts time itself.
+    class ActiveEffects {
+        constructor() {
+            this.list = [];
+        }
+
+        // powerUp: { name, duration, effect: { ... } }
+        add(powerUp) {
+            const running = this.list.find(active => active.name === powerUp.name);
+            if (running) running.timeRemaining = powerUp.duration;      // same kind: restart its timer
+            else this.list.push({ ...powerUp, timeRemaining: powerUp.duration });
+        }
+
+        update(deltaTime) {
+            this.list.forEach(active => active.timeRemaining -= deltaTime);
+            this.list = this.list.filter(active => active.timeRemaining > 0);
+        }
+
+        has(effectName) {
+            return this.list.some(active => effectName in active.effect);
+        }
+
+        // 1 means "no change", so callers can always multiply by the result
+        multiplier(effectName) {
+            return this.list.reduce((total, active) => total * (active.effect[effectName] ?? 1), 1);
+        }
+    }
+
     // Player with power-up effects
     class PowerUpPlayer {
         constructor(x, y) {
@@ -1264,21 +1309,14 @@ if (powerupCanvas) {
             this.radius = 20;
             this.baseSpeed = 3;
             this.speed = this.baseSpeed;
-            this.activePowerUps = [];
-            this.health = 100;
+            this.effects = new ActiveEffects();
             this.maxHealth = 100;
+            this.health = 40;           // hurt, so a health pack has something to do
         }
 
         update(deltaTime) {
-            // Update active power-ups
-            this.activePowerUps = this.activePowerUps.filter(powerUp => {
-                powerUp.timeRemaining -= deltaTime;
-                return powerUp.timeRemaining > 0;
-            });
-
-            // Apply speed multiplier
-            const speedMultiplier = this.getMultiplier('speedMultiplier');
-            this.speed = this.baseSpeed * speedMultiplier;
+            this.effects.update(deltaTime);
+            this.speed = this.baseSpeed * this.effects.multiplier('speedMultiplier');
 
             // Move based on keys
             const direction = new Vector2D(0, 0);
@@ -1298,33 +1336,14 @@ if (powerupCanvas) {
         }
 
         collectPowerUp(powerUp) {
-            if (powerUp.config.duration > 0) {
-                // Timed power-up
-                this.activePowerUps.push({
-                    type: powerUp.type,
-                    config: powerUp.config,
-                    timeRemaining: powerUp.config.duration
-                });
-            } else {
-                // Instant effect (health)
-                if (powerUp.config.effect.healAmount) {
-                    this.health = Math.min(this.maxHealth, this.health + powerUp.config.effect.healAmount);
-                }
-            }
-        }
-
-        hasEffect(effectName) {
-            return this.activePowerUps.some(p => p.config.effect[effectName] !== undefined);
-        }
-
-        getMultiplier(multiplierName) {
-            const powerUp = this.activePowerUps.find(p => p.config.effect[multiplierName] !== undefined);
-            return powerUp ? powerUp.config.effect[multiplierName] : 1;
+            const { duration, effect } = powerUp.config;
+            if (duration > 0) this.effects.add(powerUp.config);                         // lasts a while
+            else this.health = Math.min(this.maxHealth, this.health + effect.healAmount);    // instant
         }
 
         draw(ctx) {
             // Shield effect
-            if (this.hasEffect('invulnerable')) {
+            if (this.effects.has('invulnerable')) {
                 ctx.strokeStyle = '#66bb6a';
                 ctx.lineWidth = 4;
                 ctx.globalAlpha = 0.6;
@@ -1335,7 +1354,7 @@ if (powerupCanvas) {
             }
 
             // Speed effect (trailing)
-            if (this.hasEffect('speedMultiplier')) {
+            if (this.effects.has('speedMultiplier')) {
                 ctx.fillStyle = '#4fc3f7';
                 ctx.globalAlpha = 0.3;
                 ctx.beginPath();
@@ -1345,7 +1364,7 @@ if (powerupCanvas) {
             }
 
             // Damage effect (flames)
-            if (this.hasEffect('damageMultiplier')) {
+            if (this.effects.has('damageMultiplier')) {
                 ctx.fillStyle = '#ef5350';
                 ctx.globalAlpha = 0.5;
                 ctx.beginPath();
@@ -1412,8 +1431,8 @@ if (powerupCanvas) {
         const btn = document.getElementById(btnId);
         if (btn) {
             btn.addEventListener('click', () => {
-                const x = Math.random() * (powerupCanvas.width - 100) + 50;
-                const y = Math.random() * (powerupCanvas.height - 100) + 50;
+                const x = randomFloat(260, powerupCanvas.width - 50);     // clear of the status panel
+                const y = randomFloat(50, powerupCanvas.height - 50);
                 powerups.push(new PowerUp(type, x, y));
             });
         }
@@ -1423,7 +1442,8 @@ if (powerupCanvas) {
     if (clearBtn) {
         clearBtn.addEventListener('click', () => {
             powerups.length = 0;
-            player.activePowerUps.length = 0;
+            player.effects.list = [];
+            player.health = 40;
         });
     }
 
@@ -1432,7 +1452,7 @@ if (powerupCanvas) {
         clearCanvas(ctx, powerupCanvas.width, powerupCanvas.height);
 
         const now = Date.now();
-        const deltaTime = now - lastTime;
+        const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
         lastTime = now;
 
         // Update powerups
@@ -1461,25 +1481,27 @@ if (powerupCanvas) {
         ctx.textAlign = 'left';
         ctx.fillText('Active Power-ups:', 20, 30);
 
-        player.activePowerUps.forEach((powerUp, i) => {
+        player.effects.list.forEach((active, i) => {
             const y = 60 + i * 30;
-            const timeLeft = (powerUp.timeRemaining / 1000).toFixed(1);
+            const progress = active.timeRemaining / active.duration;
 
-            ctx.fillStyle = powerUp.config.color;
+            // Dim bar, bright part = time left, then the text on top
+            ctx.fillStyle = active.color;
+            ctx.globalAlpha = 0.35;
             ctx.fillRect(20, y - 15, 200, 20);
-
-            ctx.fillStyle = '#000';
-            ctx.font = 'bold 12px monospace';
-            ctx.fillText(`${powerUp.config.icon} ${powerUp.config.name}: ${timeLeft}s`, 25, y);
-
-            // Progress bar
-            const progress = powerUp.timeRemaining / powerUp.config.duration;
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
+            ctx.globalAlpha = 1;
             ctx.fillRect(20, y - 15, 200 * progress, 20);
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 12px monospace';
+            ctx.strokeStyle = '#0d1117';
+            ctx.lineWidth = 3;
+            const label = `${active.icon} ${active.name}: ${(active.timeRemaining / 1000).toFixed(1)}s`;
+            ctx.strokeText(label, 25, y);       // dark outline keeps it readable on any colour
+            ctx.fillText(label, 25, y);
         });
 
         // Info text
-        const activeCount = player.activePowerUps.length;
+        const activeCount = player.effects.list.length;
         const availableCount = powerups.length;
         info.textContent = `Power-ups: ${availableCount} available, ${activeCount} active | Health: ${player.health}/${player.maxHealth}`;
 

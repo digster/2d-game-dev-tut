@@ -525,6 +525,66 @@ const DEMO_HTML = {
 </div>
 <div id="missileInfo" class="info-display">Move your mouse to control the target! Click "Launch Missile" or press SPACE</div>`
     },
+    health: {
+        title: "Health System Demo",
+        deps: ["Vector2D","clearCanvas","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="healthDemo" width="800" height="300" role="img" aria-label="Demo: Health &amp; Damage"></canvas>`,
+        controlsHTML: `<div class="controls">
+    <button id="btnDamage">Take 10 Damage</button>
+    <button id="btnHeal">Heal 20</button>
+    <button id="btnMaxDamage">Knock Out</button>
+    <button id="btnFullHeal">Revive</button>
+</div>
+<div id="healthInfo" class="info-display">Take damage twice in a row, quickly. Did both hits count?</div>`
+    },
+    scoring: {
+        title: "Score & Combo Demo",
+        deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="scoringDemo" width="800" height="360" role="img" aria-label="Demo: Score &amp; Combos"></canvas>`,
+        controlsHTML: `<div class="controls">
+    <button id="btnScore">Hit a Random Target</button>
+    <button id="btnResetScore">Reset Score</button>
+</div>
+<div id="scoringInfo" class="info-display">Hit the targets quickly to build a combo!</div>`
+    },
+    inventory: {
+        title: "Inventory Demo",
+        deps: ["clearCanvas","Vector2D","canvasPoint","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="inventoryDemo" width="800" height="420" role="img" aria-label="Demo: Inventory"></canvas>`,
+        controlsHTML: `<div class="controls">
+    <button id="btnPickupPotion">🧪 Pick Up Potion</button>
+    <button id="btnPickupSword">⚔️ Pick Up Sword</button>
+    <button id="btnPickupCoin">💰 Pick Up Coin</button>
+    <button id="btnUseItem">Use Selected</button>
+    <button id="btnClearInventory">Empty Bag</button>
+</div>
+<div id="inventoryInfo" class="info-display">Click an item to select it</div>`
+    },
+    cooldown: {
+        title: "Ability Cooldown Demo",
+        deps: ["clearCanvas","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="timerDemo" width="800" height="260" role="img" aria-label="Demo: Ability Cooldowns"></canvas>`,
+        controlsHTML: `<div class="controls">
+    <button id="btnFireball">🔥 Fireball (2s)</button>
+    <button id="btnIceBlast">❄️ Ice Blast (3s)</button>
+    <button id="btnLightning">⚡ Lightning (5s)</button>
+    <button id="btnUltimate">💥 Ultimate (10s)</button>
+</div>
+<div id="timerInfo" class="info-display">Use an ability, then try to use it again right away</div>`
+    },
+    powerups: {
+        title: "Power-up Demo",
+        deps: ["Vector2D","clearCanvas","randomFloat","frameSchedulers","nextFrame"],
+        canvasTag: `<canvas id="powerupDemo" data-keys="w a s d" width="800" height="450" role="application" aria-label="Demo: Power-ups"></canvas>`,
+        controlsHTML: `<div class="controls">
+    <button id="btnSpawnSpeed">⚡ Speed</button>
+    <button id="btnSpawnShield">🛡️ Shield</button>
+    <button id="btnSpawnDamage">🔥 Damage</button>
+    <button id="btnSpawnHealth">❤️ Health Pack</button>
+    <button id="btnClearPowerups">Reset</button>
+</div>
+<div id="powerupInfo" class="info-display">Drop some power-ups, then use WASD to collect them</div>`
+    },
     matrix: {
         title: "Matrix Transformations Demo",
         deps: ["Vector2D","Matrix2D","drawGrid","clearCanvas","frameSchedulers","nextFrame"],
@@ -2336,6 +2396,845 @@ function animateHomingMissiles() {
 }
 
 animateHomingMissiles();`,
+
+    health: `const healthCanvas = document.getElementById('healthDemo');
+const ctx = healthCanvas.getContext('2d');
+const info = document.getElementById('healthInfo');
+
+class Character {
+    constructor(x, y, maxHealth) {
+        this.position = new Vector2D(x, y);
+        this.maxHealth = maxHealth;
+        this.currentHealth = maxHealth;
+        this.isAlive = true;
+        this.isInvulnerable = false;
+        this.invulTimer = 0;
+        this.flashTimer = 0;
+    }
+
+    takeDamage(amount) {
+        if (this.isInvulnerable || !this.isAlive) return false;
+
+        this.currentHealth -= amount;
+        this.currentHealth = Math.max(0, this.currentHealth);
+        this.isInvulnerable = true;
+        this.invulTimer = 60; // 1 second at 60fps
+        this.flashTimer = 30;
+
+        if (this.currentHealth <= 0) {
+            this.isAlive = false;
+        }
+        return true;
+    }
+
+    heal(amount) {
+        if (!this.isAlive) return;
+        this.currentHealth = Math.min(this.maxHealth, this.currentHealth + amount);
+    }
+
+    update() {
+        if (this.invulTimer > 0) {
+            this.invulTimer--;
+            if (this.invulTimer === 0) this.isInvulnerable = false;
+        }
+        if (this.flashTimer > 0) this.flashTimer--;
+    }
+
+    draw(ctx) {
+        const x = this.position.x;
+        const y = this.position.y;
+
+        // Draw character
+        if (!this.isAlive || (this.flashTimer > 0 && Math.floor(this.flashTimer / 5) % 2 === 0)) {
+            ctx.globalAlpha = 0.5;
+        }
+
+        ctx.fillStyle = this.isAlive ? '#4fc3f7' : '#666';
+        ctx.beginPath();
+        ctx.arc(x, y, 40, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = 1;
+
+        // Draw health bar
+        const barWidth = 100;
+        const barHeight = 12;
+        const healthPercent = this.currentHealth / this.maxHealth;
+
+        // Background
+        ctx.fillStyle = '#333';
+        ctx.fillRect(x - barWidth / 2, y - 70, barWidth, barHeight);
+
+        // Health
+        const healthColor = healthPercent > 0.5 ? '#66bb6a' : healthPercent > 0.25 ? '#ffeb3b' : '#f44336';
+        ctx.fillStyle = healthColor;
+        ctx.fillRect(x - barWidth / 2, y - 70, barWidth * healthPercent, barHeight);
+
+        // Border
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x - barWidth / 2, y - 70, barWidth, barHeight);
+
+        // Text
+        ctx.fillStyle = '#fff';
+        ctx.font = '14px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(\`\${Math.floor(this.currentHealth)}/\${this.maxHealth}\`, x, y - 75);
+    }
+}
+
+const character = new Character(400, 200, 100);
+
+document.getElementById('btnDamage').addEventListener('click', () => {
+    character.takeDamage(10);
+});
+
+document.getElementById('btnHeal').addEventListener('click', () => {
+    character.heal(20);
+});
+
+document.getElementById('btnMaxDamage').addEventListener('click', () => {
+    character.takeDamage(999);
+});
+
+document.getElementById('btnFullHeal').addEventListener('click', () => {
+    character.currentHealth = character.maxHealth;
+    character.isAlive = true;
+});
+
+function animateHealth() {
+    clearCanvas(ctx, healthCanvas.width, healthCanvas.height);
+
+    character.update();
+    character.draw(ctx);
+
+    const status = character.isAlive ? 'Alive' : 'Dead';
+    const invuln = character.isInvulnerable ? ' | Invulnerable!' : '';
+    info.textContent = \`Health: \${Math.floor(character.currentHealth)}/\${character.maxHealth} | Status: \${status}\${invuln}\`;
+
+    nextFrame(healthCanvas, animateHealth, 60);
+}
+
+animateHealth();`,
+
+    scoring: `const scoringCanvas = document.getElementById('scoringDemo');
+const ctx = scoringCanvas.getContext('2d');
+const info = document.getElementById('scoringInfo');
+
+class ScoreKeeper {
+    constructor() {
+        this.score = 0;
+        this.highScore = 0;
+        this.combo = 0;
+        this.comboWindow = 2000;    // ms you have to land the next hit
+        this.comboTimer = 0;
+    }
+
+    get multiplier() {
+        return 1 + this.combo * 0.1;
+    }
+
+    hit(points = 100) {
+        // round(), not floor(): 100 * 2.3 is 229.99999999999997 in floating point
+        this.score += Math.round(points * this.multiplier);
+        this.highScore = Math.max(this.highScore, this.score);
+        this.combo++;
+        this.comboTimer = this.comboWindow;
+    }
+
+    update(deltaTime) {
+        this.comboTimer = Math.max(0, this.comboTimer - deltaTime);
+        if (this.comboTimer === 0) this.combo = 0;
+    }
+
+    reset() {
+        this.score = 0;
+        this.combo = 0;
+        this.comboTimer = 0;
+    }
+}
+
+const keeper = new ScoreKeeper();
+let lastTime = Date.now();
+
+// Right of the score text, so nothing overlaps
+const targets = [[470, 90], [620, 70], [720, 170], [560, 200], [430, 280], [680, 300]]
+    .map(([x, y]) => ({ x, y, radius: 30, hit: false }));
+
+function hitTarget(target) {
+    keeper.hit();
+    target.hit = true;                              // flash for a moment
+    setTimeout(() => target.hit = false, 200);
+}
+
+scoringCanvas.addEventListener('pointerdown', (e) => {
+    const at = canvasPoint(scoringCanvas, e);
+    const target = targets.find(t => at.distance(t) <= t.radius);
+    if (target) hitTarget(target);
+});
+
+document.getElementById('btnScore').addEventListener('click', () => {
+    hitTarget(targets[Math.floor(Math.random() * targets.length)]);
+});
+
+document.getElementById('btnResetScore').addEventListener('click', () => keeper.reset());
+
+function animateScoring() {
+    clearCanvas(ctx, scoringCanvas.width, scoringCanvas.height);
+
+    const now = Date.now();
+    const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
+    lastTime = now;
+
+    keeper.update(deltaTime);
+
+    // Draw targets
+    targets.forEach(target => {
+        ctx.fillStyle = target.hit ? '#ffeb3b' : '#66bb6a';
+        ctx.beginPath();
+        ctx.arc(target.x, target.y, target.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+    });
+
+    // Draw score
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 48px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(\`Score: \${keeper.score}\`, 20, 60);
+
+    // Draw combo
+    if (keeper.combo > 0) {
+        const comboAlpha = Math.min(1, keeper.comboTimer / 500);
+        ctx.globalAlpha = comboAlpha;
+        ctx.fillStyle = '#ffeb3b';
+        ctx.font = 'bold 36px monospace';
+        ctx.fillText(\`Combo x\${keeper.combo}\`, 20, 110);
+        ctx.globalAlpha = 1;
+
+        // Combo timer bar
+        const barWidth = 200;
+        const progress = keeper.comboTimer / keeper.comboWindow;
+        ctx.fillStyle = 'rgba(255, 235, 59, 0.3)';
+        ctx.fillRect(20, 120, barWidth, 8);
+        ctx.fillStyle = '#ffeb3b';
+        ctx.fillRect(20, 120, barWidth * progress, 8);
+    }
+
+    // Draw high score
+    ctx.fillStyle = '#999';
+    ctx.font = '20px monospace';
+    ctx.fillText(\`High Score: \${keeper.highScore}\`, 20, 160);
+
+    info.textContent = \`Hit the targets quickly to build a combo! Next hit: \${keeper.multiplier.toFixed(1)}x points\`;
+
+    nextFrame(scoringCanvas, animateScoring, 60);
+}
+
+animateScoring();`,
+
+    inventory: `const inventoryCanvas = document.getElementById('inventoryDemo');
+const ctx = inventoryCanvas.getContext('2d');
+const info = document.getElementById('inventoryInfo');
+
+// The rules for each kind of item live in one table, separate from the bag itself
+const ITEM_TYPES = {
+    potion: { name: 'Health Potion', icon: '🧪', maxStack: 10 },
+    sword: { name: 'Iron Sword', icon: '⚔️', maxStack: 1 },     // 1 = does not stack
+    coin: { name: 'Gold Coin', icon: '💰', maxStack: 99 }
+};
+
+class Inventory {
+    constructor(capacity) {
+        this.capacity = capacity;
+        this.slots = [];            // each slot: { type, quantity }
+    }
+
+    // Returns false when there is no room
+    add(type) {
+        const { maxStack } = ITEM_TYPES[type];
+
+        // 1. Top up a stack that still has room
+        const stack = this.slots.find(slot => slot.type === type && slot.quantity < maxStack);
+        if (stack) {
+            stack.quantity++;
+            return true;
+        }
+
+        // 2. Otherwise start a new slot, if one is free
+        if (this.slots.length >= this.capacity) return false;
+        this.slots.push({ type, quantity: 1 });
+        return true;
+    }
+
+    // Returns false when the slot is empty
+    use(index) {
+        const slot = this.slots[index];
+        if (!slot) return false;
+        slot.quantity--;
+        if (slot.quantity === 0) this.slots.splice(index, 1);
+        return true;
+    }
+}
+
+const inventory = new Inventory(12);
+let selectedIndex = -1;
+let message = '';
+
+function pickUp(type) {
+    message = inventory.add(type) ? '' : ' | Inventory full!';
+}
+
+document.getElementById('btnPickupPotion').addEventListener('click', () => pickUp('potion'));
+document.getElementById('btnPickupSword').addEventListener('click', () => pickUp('sword'));
+document.getElementById('btnPickupCoin').addEventListener('click', () => pickUp('coin'));
+
+document.getElementById('btnUseItem').addEventListener('click', () => {
+    const slotsBefore = inventory.slots.length;
+    message = inventory.use(selectedIndex) ? '' : ' | Click an item to select it first';
+    if (inventory.slots.length < slotsBefore) selectedIndex = -1;   // that slot is gone
+});
+
+document.getElementById('btnClearInventory').addEventListener('click', () => {
+    inventory.slots = [];
+    selectedIndex = -1;
+    message = '';
+});
+
+inventoryCanvas.addEventListener('click', (e) => {
+    const at = canvasPoint(inventoryCanvas, e);
+    const x = at.x;
+    const y = at.y;
+
+    const cols = 4;
+    const slotSize = 80;
+    const padding = 20;
+    const startX = (inventoryCanvas.width - (cols * slotSize + (cols - 1) * padding)) / 2;
+    const startY = 100;
+
+    for (let i = 0; i < inventory.capacity; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const slotX = startX + col * (slotSize + padding);
+        const slotY = startY + row * (slotSize + padding);
+
+        if (x >= slotX && x < slotX + slotSize && y >= slotY && y < slotY + slotSize) {
+            selectedIndex = i < inventory.slots.length ? i : -1;
+            message = '';
+            break;
+        }
+    }
+});
+
+function animateInventory() {
+    clearCanvas(ctx, inventoryCanvas.width, inventoryCanvas.height);
+
+    // Title
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 24px monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';    // the item icons below change this every frame
+    ctx.fillText('Inventory', inventoryCanvas.width / 2, 50);
+
+    // Draw inventory grid
+    const cols = 4;
+    const slotSize = 80;
+    const padding = 20;
+    const startX = (inventoryCanvas.width - (cols * slotSize + (cols - 1) * padding)) / 2;
+    const startY = 100;
+
+    for (let i = 0; i < inventory.capacity; i++) {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+        const x = startX + col * (slotSize + padding);
+        const y = startY + row * (slotSize + padding);
+
+        // Draw slot
+        const isSelected = i === selectedIndex;
+        ctx.fillStyle = isSelected ? '#4fc3f7' : '#333';
+        ctx.fillRect(x, y, slotSize, slotSize);
+
+        ctx.strokeStyle = '#666';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, slotSize, slotSize);
+
+        // Draw item if exists
+        if (i < inventory.slots.length) {
+            const item = inventory.slots[i];
+            ctx.font = '40px monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fff';
+            ctx.fillText(ITEM_TYPES[item.type].icon, x + slotSize / 2, y + slotSize / 2 - 5);
+
+            // Draw quantity
+            if (item.quantity > 1) {
+                ctx.font = 'bold 14px monospace';
+                ctx.fillStyle = '#ffeb3b';
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(item.quantity, x + slotSize - 5, y + slotSize - 5);
+            }
+        }
+    }
+
+    const selected = inventory.slots[selectedIndex];
+    const itemName = selected ? ITEM_TYPES[selected.type].name : 'None';
+    info.textContent = \`Slots: \${inventory.slots.length}/\${inventory.capacity} | Selected: \${itemName}\${message}\`;
+
+    nextFrame(inventoryCanvas, animateInventory, 60);
+}
+
+animateInventory();`,
+
+    cooldown: `const timerCanvas = document.getElementById('timerDemo');
+const ctx = timerCanvas.getContext('2d');
+const info = document.getElementById('timerInfo');
+
+class Cooldown {
+    constructor(name, duration, icon) {
+        this.name = name;
+        this.duration = duration;
+        this.remaining = 0;
+        this.icon = icon;
+    }
+
+    use() {
+        if (this.isReady()) {
+            this.remaining = this.duration;
+            return true;
+        }
+        return false;
+    }
+
+    update(deltaTime) {
+        if (this.remaining > 0) {
+            this.remaining -= deltaTime;
+            if (this.remaining < 0) this.remaining = 0;
+        }
+    }
+
+    isReady() {
+        return this.remaining === 0;
+    }
+
+    getProgress() {
+        return 1 - (this.remaining / this.duration);
+    }
+}
+
+const abilities = [
+    new Cooldown('Fireball', 2000, '🔥'),
+    new Cooldown('Ice Blast', 3000, '❄️'),
+    new Cooldown('Lightning', 5000, '⚡'),
+    new Cooldown('Ultimate', 10000, '💥')
+];
+
+let lastTime = Date.now();
+
+document.getElementById('btnFireball').addEventListener('click', () => abilities[0].use());
+document.getElementById('btnIceBlast').addEventListener('click', () => abilities[1].use());
+document.getElementById('btnLightning').addEventListener('click', () => abilities[2].use());
+document.getElementById('btnUltimate').addEventListener('click', () => abilities[3].use());
+
+function animateTimer() {
+    clearCanvas(ctx, timerCanvas.width, timerCanvas.height);
+
+    const now = Date.now();
+    const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
+    lastTime = now;
+
+    abilities.forEach(ability => ability.update(deltaTime));
+
+    // Draw abilities
+    const slotSize = 100;
+    const padding = 30;
+    const totalWidth = abilities.length * slotSize + (abilities.length - 1) * padding;
+    const startX = (timerCanvas.width - totalWidth) / 2;
+    const y = timerCanvas.height / 2 - slotSize / 2;
+
+    abilities.forEach((ability, i) => {
+        const x = startX + i * (slotSize + padding);
+
+        // Draw slot
+        ctx.fillStyle = ability.isReady() ? '#66bb6a' : '#333';
+        ctx.fillRect(x, y, slotSize, slotSize);
+
+        ctx.strokeStyle = ability.isReady() ? '#fff' : '#666';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(x, y, slotSize, slotSize);
+
+        // Draw icon
+        ctx.font = '48px monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (!ability.isReady()) ctx.globalAlpha = 0.5;
+        ctx.fillStyle = '#fff';
+        ctx.fillText(ability.icon, x + slotSize / 2, y + slotSize / 2);
+        ctx.globalAlpha = 1;
+
+        // Draw cooldown overlay
+        if (!ability.isReady()) {
+            const progress = ability.getProgress();
+            const overlayHeight = slotSize * (1 - progress);
+
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(x, y, slotSize, overlayHeight);
+
+            // Draw time remaining
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 24px monospace';
+            ctx.fillText(Math.ceil(ability.remaining / 1000) + 's', x + slotSize / 2, y + slotSize / 2);
+        }
+
+        // Draw ability name
+        ctx.fillStyle = '#999';
+        ctx.font = '12px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(ability.name, x + slotSize / 2, y + slotSize + 20);
+    });
+
+    const readyCount = abilities.filter(a => a.isReady()).length;
+    info.textContent = \`Ready Abilities: \${readyCount}/\${abilities.length}\`;
+
+    nextFrame(timerCanvas, animateTimer, 60);
+}
+
+animateTimer();`,
+
+    powerups: `const powerupCanvas = document.getElementById('powerupDemo');
+const ctx = powerupCanvas.getContext('2d');
+const info = document.getElementById('powerupInfo');
+
+// Power-up class
+class PowerUp {
+    constructor(type, x, y) {
+        this.type = type;
+        this.position = new Vector2D(x, y);
+        this.radius = 15;
+        this.rotation = 0;
+        this.config = this.getConfig(type);
+        this.pulseTime = 0;
+    }
+
+    getConfig(type) {
+        const configs = {
+            'speed': {
+                color: '#4fc3f7',
+                icon: '⚡',
+                name: 'Speed Boost',
+                duration: 5000,
+                effect: { speedMultiplier: 1.5 }
+            },
+            'shield': {
+                color: '#66bb6a',
+                icon: '🛡️',
+                name: 'Shield',
+                duration: 8000,
+                effect: { invulnerable: true }
+            },
+            'damage': {
+                color: '#ef5350',
+                icon: '🔥',
+                name: 'Damage Boost',
+                duration: 6000,
+                effect: { damageMultiplier: 2 }
+            },
+            'health': {
+                color: '#ffa726',
+                icon: '❤️',
+                name: 'Health Pack',
+                duration: 0,
+                effect: { healAmount: 50 }
+            }
+        };
+        return configs[type];
+    }
+
+    update(deltaTime) {
+        this.rotation += deltaTime * 0.002;
+        this.pulseTime += deltaTime * 0.003;
+    }
+
+    checkCollision(playerPos, playerRadius) {
+        const distance = this.position.distance(playerPos);
+        return distance < (this.radius + playerRadius);
+    }
+
+    draw(ctx) {
+        ctx.save();
+        ctx.translate(this.position.x, this.position.y);
+        ctx.rotate(this.rotation);
+
+        // Pulsing glow
+        const pulse = Math.sin(this.pulseTime) * 0.3 + 0.7;
+        const glowSize = this.radius + 5 + pulse * 3;
+
+        ctx.fillStyle = this.config.color;
+        ctx.globalAlpha = 0.3 * pulse;
+        ctx.beginPath();
+        ctx.arc(0, 0, glowSize, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Main circle
+        ctx.globalAlpha = 1;
+        ctx.beginPath();
+        ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Border
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Icon
+        ctx.font = '20px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(this.config.icon, 0, 0);
+
+        ctx.restore();
+    }
+}
+
+// Timed effects. The player only asks "what is active?" and never counts time itself.
+class ActiveEffects {
+    constructor() {
+        this.list = [];
+    }
+
+    // powerUp: { name, duration, effect: { ... } }
+    add(powerUp) {
+        const running = this.list.find(active => active.name === powerUp.name);
+        if (running) running.timeRemaining = powerUp.duration;      // same kind: restart its timer
+        else this.list.push({ ...powerUp, timeRemaining: powerUp.duration });
+    }
+
+    update(deltaTime) {
+        this.list.forEach(active => active.timeRemaining -= deltaTime);
+        this.list = this.list.filter(active => active.timeRemaining > 0);
+    }
+
+    has(effectName) {
+        return this.list.some(active => effectName in active.effect);
+    }
+
+    // 1 means "no change", so callers can always multiply by the result
+    multiplier(effectName) {
+        return this.list.reduce((total, active) => total * (active.effect[effectName] ?? 1), 1);
+    }
+}
+
+// Player with power-up effects
+class PowerUpPlayer {
+    constructor(x, y) {
+        this.position = new Vector2D(x, y);
+        this.radius = 20;
+        this.baseSpeed = 3;
+        this.speed = this.baseSpeed;
+        this.effects = new ActiveEffects();
+        this.maxHealth = 100;
+        this.health = 40;           // hurt, so a health pack has something to do
+    }
+
+    update(deltaTime) {
+        this.effects.update(deltaTime);
+        this.speed = this.baseSpeed * this.effects.multiplier('speedMultiplier');
+
+        // Move based on keys
+        const direction = new Vector2D(0, 0);
+        if (powerupKeys.w) direction.y -= 1;
+        if (powerupKeys.s) direction.y += 1;
+        if (powerupKeys.a) direction.x -= 1;
+        if (powerupKeys.d) direction.x += 1;
+
+        if (direction.length() > 0) {
+            direction.normalize();
+            this.position.add(direction.multiply(this.speed));
+        }
+
+        // Keep in bounds
+        this.position.x = Math.max(this.radius, Math.min(powerupCanvas.width - this.radius, this.position.x));
+        this.position.y = Math.max(this.radius, Math.min(powerupCanvas.height - this.radius, this.position.y));
+    }
+
+    collectPowerUp(powerUp) {
+        const { duration, effect } = powerUp.config;
+        if (duration > 0) this.effects.add(powerUp.config);                         // lasts a while
+        else this.health = Math.min(this.maxHealth, this.health + effect.healAmount);    // instant
+    }
+
+    draw(ctx) {
+        // Shield effect
+        if (this.effects.has('invulnerable')) {
+            ctx.strokeStyle = '#66bb6a';
+            ctx.lineWidth = 4;
+            ctx.globalAlpha = 0.6;
+            ctx.beginPath();
+            ctx.arc(this.position.x, this.position.y, this.radius + 10, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+        }
+
+        // Speed effect (trailing)
+        if (this.effects.has('speedMultiplier')) {
+            ctx.fillStyle = '#4fc3f7';
+            ctx.globalAlpha = 0.3;
+            ctx.beginPath();
+            ctx.arc(this.position.x, this.position.y, this.radius + 5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+
+        // Damage effect (flames)
+        if (this.effects.has('damageMultiplier')) {
+            ctx.fillStyle = '#ef5350';
+            ctx.globalAlpha = 0.5;
+            ctx.beginPath();
+            ctx.arc(this.position.x, this.position.y, this.radius + 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        }
+
+        // Player body
+        ctx.fillStyle = '#4fc3f7';
+        ctx.beginPath();
+        ctx.arc(this.position.x, this.position.y, this.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Health bar
+        const barWidth = 60;
+        const barHeight = 6;
+        const barX = this.position.x - barWidth / 2;
+        const barY = this.position.y - this.radius - 15;
+
+        ctx.fillStyle = '#333';
+        ctx.fillRect(barX, barY, barWidth, barHeight);
+
+        const healthPercent = this.health / this.maxHealth;
+        ctx.fillStyle = healthPercent > 0.5 ? '#66bb6a' : healthPercent > 0.25 ? '#ffa726' : '#ef5350';
+        ctx.fillRect(barX, barY, barWidth * healthPercent, barHeight);
+
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(barX, barY, barWidth, barHeight);
+    }
+}
+
+// Game state
+const player = new PowerUpPlayer(powerupCanvas.width / 2, powerupCanvas.height / 2);
+const powerups = [];
+const powerupKeys = { w: false, a: false, s: false, d: false };
+let lastTime = Date.now();
+
+// Input handling
+window.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    if (key in powerupKeys) powerupKeys[key] = true;
+});
+
+window.addEventListener('keyup', (e) => {
+    const key = e.key.toLowerCase();
+    if (key in powerupKeys) powerupKeys[key] = false;
+});
+
+// Button handlers
+const spawnButtons = {
+    btnSpawnSpeed: 'speed',
+    btnSpawnShield: 'shield',
+    btnSpawnDamage: 'damage',
+    btnSpawnHealth: 'health'
+};
+
+Object.entries(spawnButtons).forEach(([btnId, type]) => {
+    const btn = document.getElementById(btnId);
+    if (btn) {
+        btn.addEventListener('click', () => {
+            const x = randomFloat(260, powerupCanvas.width - 50);     // clear of the status panel
+            const y = randomFloat(50, powerupCanvas.height - 50);
+            powerups.push(new PowerUp(type, x, y));
+        });
+    }
+});
+
+const clearBtn = document.getElementById('btnClearPowerups');
+if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+        powerups.length = 0;
+        player.effects.list = [];
+        player.health = 40;
+    });
+}
+
+// Animation loop
+function animatePowerup() {
+    clearCanvas(ctx, powerupCanvas.width, powerupCanvas.height);
+
+    const now = Date.now();
+    const deltaTime = Math.min(now - lastTime, 100);    // no jump after the demo was off-screen
+    lastTime = now;
+
+    // Update powerups
+    powerups.forEach(powerup => powerup.update(deltaTime));
+
+    // Check collisions
+    for (let i = powerups.length - 1; i >= 0; i--) {
+        if (powerups[i].checkCollision(player.position, player.radius)) {
+            player.collectPowerUp(powerups[i]);
+            powerups.splice(i, 1);
+        }
+    }
+
+    // Update player
+    player.update(deltaTime);
+
+    // Draw powerups
+    powerups.forEach(powerup => powerup.draw(ctx));
+
+    // Draw player
+    player.draw(ctx);
+
+    // Draw active power-ups UI
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('Active Power-ups:', 20, 30);
+
+    player.effects.list.forEach((active, i) => {
+        const y = 60 + i * 30;
+        const progress = active.timeRemaining / active.duration;
+
+        // Dim bar, bright part = time left, then the text on top
+        ctx.fillStyle = active.color;
+        ctx.globalAlpha = 0.35;
+        ctx.fillRect(20, y - 15, 200, 20);
+        ctx.globalAlpha = 1;
+        ctx.fillRect(20, y - 15, 200 * progress, 20);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 12px monospace';
+        ctx.strokeStyle = '#0d1117';
+        ctx.lineWidth = 3;
+        const label = \`\${active.icon} \${active.name}: \${(active.timeRemaining / 1000).toFixed(1)}s\`;
+        ctx.strokeText(label, 25, y);       // dark outline keeps it readable on any colour
+        ctx.fillText(label, 25, y);
+    });
+
+    // Info text
+    const activeCount = player.effects.list.length;
+    const availableCount = powerups.length;
+    info.textContent = \`Power-ups: \${availableCount} available, \${activeCount} active | Health: \${player.health}/\${player.maxHealth}\`;
+
+    nextFrame(powerupCanvas, animatePowerup, 60);
+}
+
+animatePowerup();`,
 
     matrix: `const matrixCanvas = document.getElementById('matrixDemo');
 const ctx = matrixCanvas.getContext('2d');

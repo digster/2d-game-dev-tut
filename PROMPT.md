@@ -1545,3 +1545,10 @@ recurring pitfalls are in the new LEARNINGS.md.
 
 Fixed all audit findings: lessons in every copy, exports, touch/tablet/144 Hz/off-screen/high-resolution
 behaviour, accessibility, reading order and docs, with tests and CI. Details in memory/2026-12-28.md.
+
+# 2026-12-28 (pass 3) — Add the hidden Beginner demos
+
+"add the beginner demos."
+
+Added the "Everyday Game Systems" section with the five demos that existed in code but not on the page
+(health, scoring, inventory, cooldowns, power-ups), and fixed the bugs they had. memory/2026-12-28.md pass 3.

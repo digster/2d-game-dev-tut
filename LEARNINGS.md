@@ -18,3 +18,7 @@
 - **Check CDN URLs return 200.** "Blocked in the sandbox" is not the same as working.
 - **Reused ids fail silently.** `getElementById` returns the first match, so the second button looks fine and
   does nothing. `tests/static.test.mjs` catches this.
+- **A demo without its canvas fails silently.** Five Beginner demos were invisible for months, and collected bugs
+  nobody could see. `tests/static.test.mjs` now checks that every canvas a script looks for exists.
+- **Inventory stacks:** look for a stack *with room left*, not just the first stack of that item.
+- **Round, do not floor, computed points:** `100 * 2.3` is `229.99999999999997`.
