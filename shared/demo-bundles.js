@@ -85,6 +85,11 @@ class Ball {
         this.acceleration.add(f);
     }
 
+    // Weight = mass × gravity, so dividing by mass cancels out: all balls fall alike
+    applyGravity(gravity) {
+        this.applyForce(gravity.copy().multiply(this.mass));
+    }
+
     update() {
         this.velocity.add(this.acceleration);
         this.velocity.multiply(0.99);
@@ -156,7 +161,7 @@ function animate() {
     clearCanvas(ctx, canvas.width, canvas.height);
 
     balls.forEach(ball => {
-        if (gravityEnabled) ball.applyForce(gravity);
+        if (gravityEnabled) ball.applyGravity(gravity);
         if (windEnabled) ball.applyForce(wind);
         ball.update();
         ball.draw(ctx);
@@ -1294,14 +1299,14 @@ class BouncingBall {
         if (speed > 0) return;
 
         const impulse = (2 * speed) / (this.mass + other.mass);
-        this.velocity.subtract(normal.copy().multiply(impulse * other.mass * bounciness));
+        this.velocity.add(normal.copy().multiply(-impulse * other.mass * bounciness));
         other.velocity.add(normal.copy().multiply(impulse * this.mass * bounciness));
 
         const overlap = (this.radius + other.radius) - this.position.distance(other.position);
         if (overlap > 0) {
             const separation = normal.copy().multiply(overlap / 2);
             this.position.add(separation);
-            other.position.subtract(separation);
+            other.position.add(separation.multiply(-1));
         }
     }
 }
@@ -1611,7 +1616,10 @@ function rayIntersectsCircle(origin, direction, center, radius) {
     const a = direction.dot(direction);
     const b = 2 * oc.dot(direction);
     const c = oc.dot(oc) - radius * radius;
-    return b * b - 4 * a * c >= 0;
+    const discriminant = b * b - 4 * a * c;
+    if (discriminant < 0) return false;
+    // Far intersection: negative means the whole circle is behind the ray
+    return -b + Math.sqrt(discriminant) >= 0;
 }
 
 function animate() {
@@ -2596,7 +2604,8 @@ function animateAdvancedVector() {
         ctx.font = 'bold 20px Arial';
         ctx.textAlign = 'center';
         ctx.fillStyle = cross > 0 ? '#66bb6a' : '#ef5350';
-        const turnText = cross > 0 ? '← TURN LEFT' : (cross < 0 ? 'TURN RIGHT →' : 'STRAIGHT');
+        // Canvas Y points down, so a positive cross product means clockwise = right
+        const turnText = cross > 0 ? 'TURN RIGHT →' : (cross < 0 ? '← TURN LEFT' : 'STRAIGHT');
         ctx.fillText(turnText, 400, 450);
         ctx.font = '14px monospace';
         ctx.fillStyle = '#9e9e9e';
@@ -4266,9 +4275,10 @@ class NoiseGenerator {
     }
 
     hash(x, y) {
-        let h = this.seed + x * 374761393 + y * 668265263;
-        h = (h ^ (h >> 13)) * 1274126177;
-        return (h ^ (h >> 16)) / 2147483648 + 0.5;
+        // Math.imul multiplies as 32-bit integers; >>> 0 makes the result unsigned
+        let h = this.seed + Math.imul(x, 374761393) + Math.imul(y, 668265263);
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967295;  // 0 to 1
     }
 
     smoothstep(t) {
@@ -4373,7 +4383,12 @@ let showContours = false;
 class PerlinNoise {
     constructor() {
         this.p = [];
-        for (let i = 0; i < 256; i++) this.p[i] = Math.floor(Math.random() * 256);
+        for (let i = 0; i < 256; i++) this.p[i] = i;
+        // Shuffle, so every value 0-255 appears exactly once
+        for (let i = 255; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [this.p[i], this.p[j]] = [this.p[j], this.p[i]];
+        }
         this.p = this.p.concat(this.p);
     }
 

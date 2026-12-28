@@ -734,9 +734,9 @@ enemy.position.add(direction);
             <div class="concept-box">
                 <p><strong>What it tells you:</strong> In 2D, the cross product tells you if something is on the left or right side of a vector.</p>
                 <ul>
-                    <li><strong>Positive:</strong> Point is on the left side</li>
+                    <li><strong>Positive:</strong> Point is on the right side (clockwise)</li>
                     <li><strong>Zero:</strong> Point is on the line</li>
-                    <li><strong>Negative:</strong> Point is on the right side</li>
+                    <li><strong>Negative:</strong> Point is on the left side (counter-clockwise)</li>
                 </ul>
             </div>
 
@@ -773,10 +773,11 @@ const toTarget = target.subtract(player.position).normalize();
 // Which way to turn?
 const crossProduct = forward.cross(toTarget);
 
+// On a canvas Y points DOWN, so positive = clockwise = right
 if (crossProduct > 0) {
-    console.log("Turn left!");
-} else if (crossProduct < 0) {
     console.log("Turn right!");
+} else if (crossProduct < 0) {
+    console.log("Turn left!");
 } else {
     console.log("Go straight!");
 }</code></pre>
@@ -793,10 +794,11 @@ const toTarget: Vector2D = target.subtract(player.position).normalize();
 // Which way to turn?
 const crossProduct: number = forward.cross(toTarget);
 
+// On a canvas Y points DOWN, so positive = clockwise = right
 if (crossProduct > 0) {
-    console.log("Turn left!");
-} else if (crossProduct &lt; 0) {
     console.log("Turn right!");
+} else if (crossProduct &lt; 0) {
+    console.log("Turn left!");
 } else {
     console.log("Go straight!");
 }</code></pre>
@@ -804,7 +806,10 @@ if (crossProduct > 0) {
                 </div>
 
                 <div class="key-point">
-                    <strong>💡 Use case:</strong> AI pathfinding, determining if an object is "ahead" or "behind", steering behaviors!
+                    <strong>💡 Use case:</strong> Turning AI toward a target, homing missiles, steering behaviors!
+                    (For "ahead or behind", use the dot product.)
+                    <br><strong>⚠️ Watch out:</strong> maths books draw Y pointing <em>up</em>, where positive means left.
+                    Canvas Y points <em>down</em>, which flips it.
                 </div>
             </details>
 
@@ -1009,6 +1014,7 @@ function animate() {
 
         // Draw enemy and direction vector
         ctx.fillStyle = '#ef5350';
+        ctx.beginPath();
         ctx.arc(enemy.x, enemy.y, 20, 0, Math.PI * 2);
         ctx.fill();
         drawVector(ctx, enemy, player, '#ffa726', 2);
@@ -1019,8 +1025,8 @@ function animate() {
         const toTarget = mousePos.subtract(center).normalize();
         const cross = forward.cross(toTarget);
 
-        // cross > 0 = turn left, cross < 0 = turn right
-        const turnText = cross > 0 ? 'TURN LEFT' : 'TURN RIGHT';
+        // Y points down on a canvas: cross > 0 = turn right, cross < 0 = turn left
+        const turnText = cross > 0 ? 'TURN RIGHT' : 'TURN LEFT';
     }
     else if (currentDemo === 'project') {
         // PROJECTION: Wall sliding
@@ -1054,9 +1060,11 @@ function animate() {
 
         // Draw ball and velocity vector
         ctx.fillStyle = '#4fc3f7';
+        ctx.beginPath();
         ctx.arc(ball.x, ball.y, 15, 0, Math.PI * 2);
         ctx.fill();
-        drawVector(ctx, ball, ball.add(ballVelocity.multiply(10)), '#ffa726');
+        // copy() first: add() and multiply() would change the real ball
+        drawVector(ctx, ball, ball.copy().add(ballVelocity.copy().multiply(10)), '#ffa726');
     }
 
     requestAnimationFrame(animate);
@@ -1442,7 +1450,7 @@ enemy.rotation = Math.atan2(direction.y, direction.x);
                     </div>
                     <pre class="code-pane active" data-lang="js"><code class="language-javascript">function shootProjectile(startPos, targetPos, launchAngle = 45) {
     const angle = launchAngle * Math.PI / 180;  // Convert to radians
-    const distance = startPos.distance(targetPos);
+    const distance = startPos.distance(targetPos);  // assumes both are at the same height
 
     // Calculate initial velocity needed
     const gravity = 9.8;
@@ -1452,7 +1460,7 @@ enemy.rotation = Math.atan2(direction.y, direction.x);
 
     // Velocity components
     const vx = velocity * Math.cos(angle);
-    const vy = velocity * Math.sin(angle);
+    const vy = -velocity * Math.sin(angle);  // negative Y is up on a canvas
 
     return { vx, vy };
 }</code></pre>
@@ -1464,7 +1472,7 @@ function shootProjectile(
     launchAngle: number = 45
 ): ProjectileVelocity {
     const angle = launchAngle * Math.PI / 180;  // Convert to radians
-    const distance = startPos.distance(targetPos);
+    const distance = startPos.distance(targetPos);  // assumes both are at the same height
 
     // Calculate initial velocity needed
     const gravity = 9.8;
@@ -1474,7 +1482,7 @@ function shootProjectile(
 
     // Velocity components
     const vx = velocity * Math.cos(angle);
-    const vy = velocity * Math.sin(angle);
+    const vy = -velocity * Math.sin(angle);  // negative Y is up on a canvas
 
     return { vx, vy };
 }</code></pre>
@@ -1536,10 +1544,12 @@ function animate() {
 
             // Draw orbit path and object
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.beginPath();
             ctx.arc(center.x, center.y, obj.radius, 0, Math.PI * 2);
             ctx.stroke();
 
             ctx.fillStyle = obj.color;
+            ctx.beginPath();
             ctx.arc(x, y, 15, 0, Math.PI * 2);
             ctx.fill();
         });
@@ -1552,6 +1562,7 @@ function animate() {
             const y = obj.baseY + offset;
 
             ctx.fillStyle = '#4fc3f7';
+            ctx.beginPath();
             ctx.arc(obj.x, y, 12, 0, Math.PI * 2);
             ctx.fill();
         });
@@ -1594,6 +1605,7 @@ function animate() {
             if (y > canvas.height) break;
 
             ctx.fillStyle = `rgba(79, 195, 247, ${1 - t/100})`;
+            ctx.beginPath();
             ctx.arc(x, y, 3, 0, Math.PI * 2);
             ctx.fill();
         }
@@ -2940,23 +2952,35 @@ class SpiralMissile extends HomingMissile {
     rotate(angle) {
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
-        // Apply rotation transformation
-        // ... matrix math here ...
+        const { a, b, c, d } = this;  // keep the old values while we overwrite them
+        this.a = a * cos + b * sin;
+        this.b = b * cos - a * sin;
+        this.c = c * cos + d * sin;
+        this.d = d * cos - c * sin;
         return this;
     }
 
     scale(sx, sy) {
         this.a *= sx;
-        this.b *= sx;
-        this.c *= sy;
+        this.b *= sy;
+        this.c *= sx;
         this.d *= sy;
         return this;
     }
 
-    translate(tx, ty) {
-        this.tx += tx;
-        this.ty += ty;
+    // Move along the matrix's own (already rotated and scaled) axes
+    translate(x, y) {
+        this.tx += this.a * x + this.b * y;
+        this.ty += this.c * x + this.d * y;
         return this;
+    }
+
+    // Run a point through the matrix
+    transformPoint(point) {
+        return new Vector2D(
+            point.x * this.a + point.y * this.b + this.tx,
+            point.x * this.c + point.y * this.d + this.ty
+        );
     }
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">class Matrix2D {
@@ -2967,27 +2991,52 @@ class SpiralMissile extends HomingMissile {
     rotate(angle: number): this {
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
-        // Apply rotation transformation
-        // ... matrix math here ...
+        const { a, b, c, d } = this;  // keep the old values while we overwrite them
+        this.a = a * cos + b * sin;
+        this.b = b * cos - a * sin;
+        this.c = c * cos + d * sin;
+        this.d = d * cos - c * sin;
         return this;
     }
 
     scale(sx: number, sy: number): this {
         this.a *= sx;
-        this.b *= sx;
-        this.c *= sy;
+        this.b *= sy;
+        this.c *= sx;
         this.d *= sy;
         return this;
     }
 
-    translate(tx: number, ty: number): this {
-        this.tx += tx;
-        this.ty += ty;
+    // Move along the matrix's own (already rotated and scaled) axes
+    translate(x: number, y: number): this {
+        this.tx += this.a * x + this.b * y;
+        this.ty += this.c * x + this.d * y;
         return this;
+    }
+
+    // Run a point through the matrix
+    transformPoint(point: Vector2D): Vector2D {
+        return new Vector2D(
+            point.x * this.a + point.y * this.b + this.tx,
+            point.x * this.c + point.y * this.d + this.ty
+        );
     }
 }</code></pre>
                 </div>
             </details>
+
+            <div class="concept-box">
+                <h4>Order Matters!</h4>
+                <p>Put on your socks, then your shoes. Swap the order and you get a very different result.
+                Matrices work the same way:</p>
+                <ul>
+                    <li><strong>Move, then rotate:</strong> walk to a spot and spin there. The object turns in place.</li>
+                    <li><strong>Rotate, then move:</strong> turn first, then walk <em>forward in the new direction</em>.
+                        As the angle changes, the object swings around in a circle, like a moon around a planet.</li>
+                </ul>
+                <p>Try <strong>Rotate</strong> and then <strong>Orbit</strong> below: same two steps, swapped order.
+                This is also how <code>ctx.translate()</code> and <code>ctx.rotate()</code> behave on a canvas.</p>
+            </div>
 
             <h3>Interactive Demo: Transformations</h3>
             <div class="diagram">
@@ -2998,6 +3047,7 @@ class SpiralMissile extends HomingMissile {
                 <button id="btnScale">Scale</button>
                 <button id="btnTranslate">Translate</button>
                 <button id="btnCombined">Combined Transform</button>
+                <button id="btnMatrixOrbit">Orbit (Order Swapped)</button>
             </div>
             <div id="matrixInfo" class="info-display">Watch how different transformations affect the shape</div>
         </div>

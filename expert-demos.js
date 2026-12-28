@@ -389,9 +389,10 @@ if (procgenCanvas) {
         }
 
         hash(x, y) {
-            let h = this.seed + x * 374761393 + y * 668265263;
-            h = (h ^ (h >> 13)) * 1274126177;
-            return (h ^ (h >> 16)) / 2147483648 + 0.5;
+            // Math.imul multiplies as 32-bit integers; >>> 0 makes the result unsigned
+            let h = this.seed + Math.imul(x, 374761393) + Math.imul(y, 668265263);
+            h = Math.imul(h ^ (h >>> 13), 1274126177);
+            return ((h ^ (h >>> 16)) >>> 0) / 4294967295;  // 0 to 1
         }
 
         smoothstep(t) {
@@ -1117,8 +1118,11 @@ if (noiseCanvas) {
     class PerlinNoise {
         constructor() {
             this.p = [];
-            for (let i = 0; i < 256; i++) {
-                this.p[i] = Math.floor(Math.random() * 256);
+            for (let i = 0; i < 256; i++) this.p[i] = i;
+            // Shuffle, so every value 0-255 appears exactly once
+            for (let i = 255; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [this.p[i], this.p[j]] = [this.p[j], this.p[i]];
             }
             this.p = this.p.concat(this.p);
         }
@@ -1253,7 +1257,7 @@ if (noiseCanvas) {
     }
 
     // Button handlers
-    const btnNewSeed = document.getElementById('btnNewSeed');
+    const btnNewSeed = document.getElementById('btnNewNoiseSeed');
     const btnIncreaseScale = document.getElementById('btnIncreaseScale');
     const btnDecreaseScale = document.getElementById('btnDecreaseScale');
     const btnToggleHeight = document.getElementById('btnToggleHeight');

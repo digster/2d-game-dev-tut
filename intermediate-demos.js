@@ -104,6 +104,11 @@ if (physicsCanvas) {
             this.acceleration.add(f);
         }
 
+        // Weight = mass × gravity, so dividing by mass cancels out: all balls fall alike
+        applyGravity(gravity) {
+            this.applyForce(gravity.copy().multiply(this.mass));
+        }
+
         update() {
             this.velocity.add(this.acceleration);
             this.velocity.multiply(0.99); // Air resistance
@@ -177,7 +182,7 @@ if (physicsCanvas) {
         clearCanvas(ctx, physicsCanvas.width, physicsCanvas.height);
 
         balls.forEach(ball => {
-            if (gravityEnabled) ball.applyForce(gravity);
+            if (gravityEnabled) ball.applyGravity(gravity);
             if (windEnabled) ball.applyForce(wind);
             ball.update();
             ball.draw(ctx);
@@ -648,7 +653,9 @@ if (raycastCanvas) {
         const b = 2 * oc.dot(direction);
         const c = oc.dot(oc) - radius * radius;
         const discriminant = b * b - 4 * a * c;
-        return discriminant >= 0;
+        if (discriminant < 0) return false;
+        // Far intersection: negative means the whole circle is behind the ray
+        return -b + Math.sqrt(discriminant) >= 0;
     }
 
     function animateRaycast() {
@@ -2502,7 +2509,7 @@ if (reflectionCanvas) {
 
             const impulse = (2 * speed) / (this.mass + other.mass);
 
-            this.velocity.subtract(normal.copy().multiply(impulse * other.mass * bounciness));
+            this.velocity.add(normal.copy().multiply(-impulse * other.mass * bounciness));
             other.velocity.add(normal.copy().multiply(impulse * this.mass * bounciness));
 
             // Separate overlapping balls
@@ -2510,7 +2517,7 @@ if (reflectionCanvas) {
             if (overlap > 0) {
                 const separation = normal.copy().multiply(overlap / 2);
                 this.position.add(separation);
-                other.position.subtract(separation);
+                other.position.add(separation.multiply(-1));
             }
         }
     }

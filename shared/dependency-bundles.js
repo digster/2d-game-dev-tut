@@ -255,28 +255,27 @@ class Matrix2D {
     rotate(angle) {
         const cos = Math.cos(angle);
         const sin = Math.sin(angle);
-        const a = this.a * cos - this.c * sin;
-        const c = this.a * sin + this.c * cos;
-        const b = this.b * cos - this.d * sin;
-        const d = this.b * sin + this.d * cos;
-        this.a = a; this.b = b;
-        this.c = c; this.d = d;
+        const { a, b, c, d } = this;    // keep the old values while we overwrite them
+        this.a = a * cos + b * sin;
+        this.b = b * cos - a * sin;
+        this.c = c * cos + d * sin;
+        this.d = d * cos - c * sin;
         return this;
     }
 
     // Scale by sx and sy
     scale(sx, sy) {
         this.a *= sx;
-        this.b *= sx;
-        this.c *= sy;
+        this.b *= sy;
+        this.c *= sx;
         this.d *= sy;
         return this;
     }
 
-    // Translate by tx and ty
-    translate(tx, ty) {
-        this.tx += tx;
-        this.ty += ty;
+    // Move by (x, y), measured along this matrix's own rotated and scaled axes
+    translate(x, y) {
+        this.tx += this.a * x + this.b * y;
+        this.ty += this.c * x + this.d * y;
         return this;
     }
 

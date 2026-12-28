@@ -933,7 +933,8 @@ flowField.generateFlowField(30, 20);
 // Each unit follows the flow
 units.forEach(unit => {
     const direction = flowField.getFlowDirection(unit.x, unit.y);
-    unit.velocity = direction.multiply(unit.maxSpeed);
+    // copy() first: direction IS the field's own vector, and multiply() changes it
+    unit.velocity = direction.copy().multiply(unit.maxSpeed);
     unit.update();
 });</code></pre>
                 </div>
@@ -1079,7 +1080,7 @@ class Entity {
                     <li>More modular and reusable than state machines</li>
                     <li>Easier to visualize and debug</li>
                     <li>Can handle complex decision-making</li>
-                    <li>Used in many AAA games (Halo, Sp</li>ore, etc.)</li>
+                    <li>Used in many AAA games (Halo, Spore, etc.)</li>
                 </ul>
                 <p><strong>Node Types:</strong></p>
                 <ul>
@@ -1205,8 +1206,9 @@ class Inverter extends BTNode {
 
                 <div class="example-box">
                     <h4>🎮 Example: Enemy AI Behavior Tree</h4>
-                    <pre><code class="language-javascript">// Build behavior tree for enemy
-const enemyBehavior = new Selector(
+                    <pre><code class="language-javascript">// Build a behavior tree. Each enemy needs its OWN tree, because a Sequence
+// remembers which child it is on. Sharing one tree would mix enemies up.
+const createEnemyBehavior = () => new Selector(
     // Option 1: Attack if player is close
     new Sequence(
         new Condition(agent => agent.isPlayerNear()),
@@ -1229,10 +1231,14 @@ const enemyBehavior = new Selector(
     new Action(agent => agent.flee())
 );
 
-// Run behavior tree each frame
+enemies.forEach(enemy => {
+    enemy.behavior = createEnemyBehavior();
+});
+
+// Run each enemy's tree every frame
 function update() {
     enemies.forEach(enemy => {
-        enemyBehavior.execute(enemy);
+        enemy.behavior.execute(enemy);
     });
 }</code></pre>
                 </div>
@@ -1310,17 +1316,20 @@ function update() {
 
         // Target is out of reach - stretch toward it
         if (distance >= maxReach) {
+            // copy() before every add/multiply: they change the vector they are called on
             const direction = toTarget.normalize();
-            this.joint = this.base.add(direction.multiply(this.length1));
-            this.end = this.joint.add(direction.multiply(this.length2));
+            this.joint = this.base.copy().add(direction.copy().multiply(this.length1));
+            this.end = this.joint.copy().add(direction.copy().multiply(this.length2));
             return;
         }
 
         // Target is too close
         if (distance < Math.abs(this.length1 - this.length2)) {
+            // Fold the arm flat: the longer bone points one way, the shorter comes back
             const direction = toTarget.normalize();
-            this.joint = this.base.add(direction.multiply(this.length1));
-            this.end = target;
+            const side = this.length1 >= this.length2 ? 1 : -1;
+            this.joint = this.base.copy().add(direction.copy().multiply(side * this.length1));
+            this.end = this.joint.copy().add(direction.copy().multiply(-side * this.length2));
             return;
         }
 
@@ -1443,7 +1452,8 @@ function update() {
             Math.sin(angle)
         );
 
-        const rayEnd = source.add(direction.multiply(maxDistance));
+        // copy() so the light itself stays where it is
+        const rayEnd = source.copy().add(direction.multiply(maxDistance));
 
         let closestIntersection = rayEnd;
         let closestDistance = maxDistance;

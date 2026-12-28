@@ -623,6 +623,11 @@ if (matrixCanvas) {
             matrix.scale(scale, scale);
             info.textContent = 'Combined: Rotation + Scale together';
         }
+        else if (currentTransform === 'orbit') {
+            // Same steps as "rotate", but the move happens AFTER the turn
+            matrix.rotate(time).translate(130, 0);
+            info.textContent = 'Orbit: rotate first, then move. Swapping the order changes the result!';
+        }
 
         drawShape(ctx, shape, matrix, '#4fc3f7');
 
@@ -646,6 +651,11 @@ if (matrixCanvas) {
 
     document.getElementById('btnCombined').addEventListener('click', () => {
         currentTransform = 'combined';
+        time = 0;
+    });
+
+    document.getElementById('btnMatrixOrbit').addEventListener('click', () => {
+        currentTransform = 'orbit';
         time = 0;
     });
 
@@ -2055,7 +2065,8 @@ if (advancedVectorCanvas) {
             ctx.font = 'bold 20px Arial';
             ctx.textAlign = 'center';
             ctx.fillStyle = cross > 0 ? '#66bb6a' : '#ef5350';
-            const turnText = cross > 0 ? '← TURN LEFT' : (cross < 0 ? 'TURN RIGHT →' : 'STRAIGHT');
+            // Canvas Y points down, so a positive cross product means clockwise = right
+            const turnText = cross > 0 ? 'TURN RIGHT →' : (cross < 0 ? '← TURN LEFT' : 'STRAIGHT');
             ctx.fillText(turnText, 400, 450);
 
             ctx.font = '14px monospace';

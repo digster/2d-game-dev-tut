@@ -151,8 +151,8 @@ if (steeringCanvas) {
                 steer.divide(count);
                 steer.normalize();
                 steer.multiply(this.maxSpeed);
-                steer.subtract(this.velocity);
-                steer.limit(this.maxForce);
+                // subtract() returns a new vector, so keep the result
+                return steer.subtract(this.velocity).limit(this.maxForce);
             }
 
             return steer;
@@ -1146,9 +1146,11 @@ if (ikCanvas) {
             }
 
             if (distance < Math.abs(this.length1 - this.length2)) {
+                // Fold flat: the longer bone points one way, the shorter comes back
                 const direction = toTarget.normalize();
-                this.joint = this.base.copy().add(direction.multiply(this.length1));
-                this.end = target.copy();
+                const side = this.length1 >= this.length2 ? 1 : -1;
+                this.joint = this.base.copy().add(direction.copy().multiply(side * this.length1));
+                this.end = this.joint.copy().add(direction.copy().multiply(-side * this.length2));
                 return;
             }
 

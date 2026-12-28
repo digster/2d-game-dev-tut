@@ -140,7 +140,7 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
             <div id="lerpInfo" class="info-display">Click anywhere to set a new target</div>
 
             <div class="key-point">
-                <strong>💡 Pro Tip:</strong> Smaller t values (0.01-0.05) create slower, smoother movement. Larger values (0.2-0.5) are snappier. Never use t >= 1 in lerp - it can cause overshooting!
+                <strong>💡 Pro Tip:</strong> Smaller t values (0.01-0.05) create slower, smoother movement. Larger values (0.2-0.5) are snappier. At t = 1 you jump straight to the target, and above 1 you overshoot it. <br><strong>⏱️ Frame rate:</strong> calling <code>lerp(target, 0.1)</code> every frame moves faster on a 144 Hz screen than on a 60 Hz one. For the same feel everywhere, use <code>t = 1 - Math.pow(0.9, dt * 60)</code>, where <code>dt</code> is seconds since the last frame.
             </div>
         </div>
 
@@ -184,6 +184,12 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
         this.acceleration.add(f);
     }
 
+    applyGravity(gravity) {
+        // Weight = mass × gravity. applyForce() then divides by mass again,
+        // so heavy and light objects fall at the same rate.
+        this.applyForce(gravity.copy().multiply(this.mass));
+    }
+
     update() {
         // Update velocity based on acceleration
         this.velocity.add(this.acceleration);
@@ -214,6 +220,12 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
         this.acceleration.add(f);
     }
 
+    applyGravity(gravity: Vector2D): void {
+        // Weight = mass × gravity. applyForce() then divides by mass again,
+        // so heavy and light objects fall at the same rate.
+        this.applyForce(gravity.copy().multiply(this.mass));
+    }
+
     update(): void {
         // Update velocity based on acceleration
         this.velocity.add(this.acceleration);
@@ -234,21 +246,21 @@ Vector2D.prototype.lerp = function (this: Vector2D, target: Vector2D, t: number)
                             <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                             <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                         </div>
-                        <pre class="code-pane active" data-lang="js"><code class="language-javascript">const gravity = new Vector2D(0, 0.5);  // Downward force
+                        <pre class="code-pane active" data-lang="js"><code class="language-javascript">const gravity = new Vector2D(0, 0.5);  // Downward acceleration
 
 function gameLoop() {
     entities.forEach(entity => {
-        entity.applyForce(gravity);
+        entity.applyGravity(gravity);
         entity.update();
     });
 }</code></pre>
                         <pre class="code-pane" data-lang="ts"><code class="language-typescript">declare const entities: PhysicsEntity[];
 
-const gravity: Vector2D = new Vector2D(0, 0.5);  // Downward force
+const gravity: Vector2D = new Vector2D(0, 0.5);  // Downward acceleration
 
 function gameLoop(): void {
     entities.forEach(entity => {
-        entity.applyForce(gravity);
+        entity.applyGravity(gravity);
         entity.update();
     });
 }</code></pre>
@@ -276,6 +288,12 @@ class Ball {
         // F = ma, so a = F/m
         const f = force.copy().divide(this.mass);
         this.acceleration.add(f);
+    }
+
+    applyGravity(gravity) {
+        // Weight = mass × gravity. applyForce() then divides by mass again,
+        // so heavy and light objects fall at the same rate.
+        this.applyForce(gravity.copy().multiply(this.mass));
     }
 
     update() {
@@ -364,7 +382,7 @@ function animate() {
     clearCanvas(ctx, canvas.width, canvas.height);
 
     balls.forEach(ball => {
-        if (gravityEnabled) ball.applyForce(gravity);
+        if (gravityEnabled) ball.applyGravity(gravity);
         if (windEnabled) ball.applyForce(wind);
         ball.update();
         ball.draw(ctx);
@@ -1289,6 +1307,7 @@ class VerletPoint {
         // Calculate current distance between points
         const diff = this.p2.position.copy().subtract(this.p1.position);
         const currentDistance = diff.length();
+        if (currentDistance === 0) return;  // same spot: no direction to push in
 
         // Calculate how much to correct
         const correction = (currentDistance - this.length) / currentDistance;
@@ -1301,7 +1320,8 @@ class VerletPoint {
         }
 
         if (!this.p2.pinned) {
-            this.p2.position.subtract(correctionVector);
+            // subtract() returns a new vector, so add the opposite instead
+            this.p2.position.add(correctionVector.copy().multiply(-1));
         }
     }
 }</code></pre>
@@ -1321,6 +1341,7 @@ class VerletPoint {
         // Calculate current distance between points
         const diff = this.p2.position.copy().subtract(this.p1.position);
         const currentDistance = diff.length();
+        if (currentDistance === 0) return;  // same spot: no direction to push in
 
         // Calculate how much to correct
         const correction = (currentDistance - this.length) / currentDistance;
@@ -1333,7 +1354,8 @@ class VerletPoint {
         }
 
         if (!this.p2.pinned) {
-            this.p2.position.subtract(correctionVector);
+            // subtract() returns a new vector, so add the opposite instead
+            this.p2.position.add(correctionVector.copy().multiply(-1));
         }
     }
 }</code></pre>
@@ -2887,7 +2909,8 @@ function bounceCircles(a, b, elasticity = 0.9) {
     const impulse = (2 * speed) / (a.mass + b.mass);
 
     // Apply impulse to both objects
-    a.velocity.subtract(normal.copy().multiply(impulse * b.mass * elasticity));
+    // (add the opposite: subtract() would return a new vector and leave a unchanged)
+    a.velocity.add(normal.copy().multiply(-impulse * b.mass * elasticity));
     b.velocity.add(normal.copy().multiply(impulse * a.mass * elasticity));
 
     // Separate objects to prevent overlap
@@ -2895,7 +2918,7 @@ function bounceCircles(a, b, elasticity = 0.9) {
     if (overlap > 0) {
         const separation = normal.copy().multiply(overlap / 2);
         a.position.add(separation);
-        b.position.subtract(separation);
+        b.position.add(separation.multiply(-1));
     }
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">interface Bounds { left: number; right: number; top: number; bottom: number }
@@ -2963,7 +2986,8 @@ function bounceCircles(a: CircleBody, b: CircleBody, elasticity: number = 0.9): 
     const impulse = (2 * speed) / (a.mass + b.mass);
 
     // Apply impulse to both objects
-    a.velocity.subtract(normal.copy().multiply(impulse * b.mass * elasticity));
+    // (add the opposite: subtract() would return a new vector and leave a unchanged)
+    a.velocity.add(normal.copy().multiply(-impulse * b.mass * elasticity));
     b.velocity.add(normal.copy().multiply(impulse * a.mass * elasticity));
 
     // Separate objects to prevent overlap
@@ -2971,7 +2995,7 @@ function bounceCircles(a: CircleBody, b: CircleBody, elasticity: number = 0.9): 
     if (overlap > 0) {
         const separation = normal.copy().multiply(overlap / 2);
         a.position.add(separation);
-        b.position.subtract(separation);
+        b.position.add(separation.multiply(-1));
     }
 }</code></pre>
                 </div>
@@ -3056,7 +3080,7 @@ class Ball {
             <div id="reflectionInfo" class="info-display">Click to add bouncing balls</div>
 
             <div class="key-point">
-                <strong>💡 Bounciness Values:</strong> 1.0 = perfect elastic collision (no energy loss), 0.5 = loses half the energy, 0.0 = no bounce (sticks to surface). Real materials: rubber ≈ 0.8, wood ≈ 0.5, clay ≈ 0.1
+                <strong>💡 Bounciness Values:</strong> 1.0 = perfect elastic collision (no energy loss), 0.5 = keeps half the <em>speed</em> (only a quarter of the energy, because energy grows with speed squared), 0.0 = no bounce (sticks to surface). Real materials: rubber ≈ 0.8, wood ≈ 0.5, clay ≈ 0.1
             </div>
         </div>
 
@@ -3097,7 +3121,12 @@ class Ball {
         const c = oc.dot(oc) - radius * radius;
 
         const discriminant = b * b - 4 * a * c;
-        return discriminant >= 0;
+        if (discriminant < 0) return false;  // The line misses the circle
+
+        // Distance along the ray to the far side of the circle.
+        // Negative means the whole circle is behind the ray's origin.
+        const farHit = (-b + Math.sqrt(discriminant)) / (2 * a);
+        return farHit >= 0;
     }
 
     // Get point along ray at distance t
@@ -3125,7 +3154,12 @@ class Ball {
         const c = oc.dot(oc) - radius * radius;
 
         const discriminant = b * b - 4 * a * c;
-        return discriminant >= 0;
+        if (discriminant < 0) return false;  // The line misses the circle
+
+        // Distance along the ray to the far side of the circle.
+        // Negative means the whole circle is behind the ray's origin.
+        const farHit = (-b + Math.sqrt(discriminant)) / (2 * a);
+        return farHit >= 0;
     }
 
     // Get point along ray at distance t
@@ -3317,12 +3351,12 @@ class ParticleSystem {
         super(x, y);
 
         // Fire rises and spreads
-        this.velocity.y = -random(1, 3);  // Upward
-        this.velocity.x = random(-0.5, 0.5);  // Slight spread
+        this.velocity.y = -randomFloat(1, 3);  // Upward
+        this.velocity.x = randomFloat(-0.5, 0.5);  // Slight spread
 
-        this.size = random(4, 12);
+        this.size = randomFloat(4, 12);
         this.life = 1.0;
-        this.decay = random(0.02, 0.04);
+        this.decay = randomFloat(0.02, 0.04);
 
         // Color transitions: yellow → orange → red → transparent
         this.colors = [
@@ -3361,7 +3395,7 @@ class ParticleSystem {
     }
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">interface RGB { r: number; g: number; b: number }
-declare function random(min: number, max: number): number;
+declare function randomFloat(min: number, max: number): number;
 
 class FireParticle extends Particle {
     colors: RGB[];
@@ -3370,12 +3404,12 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Fire rises and spreads
-        this.velocity.y = -random(1, 3);  // Upward
-        this.velocity.x = random(-0.5, 0.5);  // Slight spread
+        this.velocity.y = -randomFloat(1, 3);  // Upward
+        this.velocity.x = randomFloat(-0.5, 0.5);  // Slight spread
 
-        this.size = random(4, 12);
+        this.size = randomFloat(4, 12);
         this.life = 1.0;
-        this.decay = random(0.02, 0.04);
+        this.decay = randomFloat(0.02, 0.04);
 
         // Color transitions: yellow → orange → red → transparent
         this.colors = [
@@ -3428,16 +3462,16 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Smoke drifts slowly upward
-        this.velocity.y = -random(0.3, 0.8);
-        this.velocity.x = random(-0.3, 0.3);
+        this.velocity.y = -randomFloat(0.3, 0.8);
+        this.velocity.x = randomFloat(-0.3, 0.3);
 
-        this.size = random(8, 20);
+        this.size = randomFloat(8, 20);
         this.life = 1.0;
-        this.decay = random(0.005, 0.015);  // Lasts longer
+        this.decay = randomFloat(0.005, 0.015);  // Lasts longer
 
         // Swirl effect
-        this.angle = random(0, Math.PI * 2);
-        this.swirl = random(-0.02, 0.02);
+        this.angle = randomFloat(0, Math.PI * 2);
+        this.swirl = randomFloat(-0.02, 0.02);
     }
 
     update() {
@@ -3475,16 +3509,16 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Smoke drifts slowly upward
-        this.velocity.y = -random(0.3, 0.8);
-        this.velocity.x = random(-0.3, 0.3);
+        this.velocity.y = -randomFloat(0.3, 0.8);
+        this.velocity.x = randomFloat(-0.3, 0.3);
 
-        this.size = random(8, 20);
+        this.size = randomFloat(8, 20);
         this.life = 1.0;
-        this.decay = random(0.005, 0.015);  // Lasts longer
+        this.decay = randomFloat(0.005, 0.015);  // Lasts longer
 
         // Swirl effect
-        this.angle = random(0, Math.PI * 2);
-        this.swirl = random(-0.02, 0.02);
+        this.angle = randomFloat(0, Math.PI * 2);
+        this.swirl = randomFloat(-0.02, 0.02);
     }
 
     update(): boolean {
@@ -3529,17 +3563,17 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Sparkles burst outward
-        const angle = random(0, Math.PI * 2);
-        const speed = random(2, 5);
+        const angle = randomFloat(0, Math.PI * 2);
+        const speed = randomFloat(2, 5);
         this.velocity.x = Math.cos(angle) * speed;
         this.velocity.y = Math.sin(angle) * speed;
 
-        this.size = random(2, 6);
+        this.size = randomFloat(2, 6);
         this.life = 1.0;
-        this.decay = random(0.03, 0.06);
+        this.decay = randomFloat(0.03, 0.06);
 
         // Random bright color
-        this.hue = random(0, 360);
+        this.hue = randomFloat(0, 360);
 
         // Twinkle effect
         this.twinkle = 0;
@@ -3589,17 +3623,17 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Sparkles burst outward
-        const angle = random(0, Math.PI * 2);
-        const speed = random(2, 5);
+        const angle = randomFloat(0, Math.PI * 2);
+        const speed = randomFloat(2, 5);
         this.velocity.x = Math.cos(angle) * speed;
         this.velocity.y = Math.sin(angle) * speed;
 
-        this.size = random(2, 6);
+        this.size = randomFloat(2, 6);
         this.life = 1.0;
-        this.decay = random(0.03, 0.06);
+        this.decay = randomFloat(0.03, 0.06);
 
         // Random bright color
-        this.hue = random(0, 360);
+        this.hue = randomFloat(0, 360);
     }
 
     update(): boolean {
@@ -3652,10 +3686,10 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Rain falls down with slight wind
-        this.velocity.y = random(5, 10);
-        this.velocity.x = random(-1, 1);  // Wind effect
+        this.velocity.y = randomFloat(5, 10);
+        this.velocity.x = randomFloat(-1, 1);  // Wind effect
 
-        this.length = random(10, 20);
+        this.length = randomFloat(10, 20);
         this.life = 1.0;
         this.decay = 0;  // Doesn't fade until hitting ground
     }
@@ -3690,8 +3724,8 @@ class FireParticle extends Particle {
     createSplash() {
         // Create small splash particles (handled by particle system)
         for (let i = 0; i < 5; i++) {
-            const angle = random(-Math.PI, 0);  // Upward hemisphere
-            const speed = random(1, 3);
+            const angle = randomFloat(-Math.PI, 0);  // Upward hemisphere
+            const speed = randomFloat(1, 3);
             // Emit splash particles...
         }
     }
@@ -3703,10 +3737,10 @@ class FireParticle extends Particle {
         super(x, y);
 
         // Rain falls down with slight wind
-        this.velocity.y = random(5, 10);
-        this.velocity.x = random(-1, 1);  // Wind effect
+        this.velocity.y = randomFloat(5, 10);
+        this.velocity.x = randomFloat(-1, 1);  // Wind effect
 
-        this.length = random(10, 20);
+        this.length = randomFloat(10, 20);
         this.life = 1.0;
         this.decay = 0;  // Doesn't fade until hitting ground
     }
@@ -3741,8 +3775,8 @@ class FireParticle extends Particle {
     createSplash(): void {
         // Create small splash particles (handled by particle system)
         for (let i = 0; i &lt; 5; i++) {
-            const angle = random(-Math.PI, 0);  // Upward hemisphere
-            const speed = random(1, 3);
+            const angle = randomFloat(-Math.PI, 0);  // Upward hemisphere
+            const speed = randomFloat(1, 3);
             // Emit splash particles...
         }
     }

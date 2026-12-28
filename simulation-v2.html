@@ -152,6 +152,10 @@ function rk4Step(state, dt) {
     return state;
 }
 
+// Small helpers: add two lists, or multiply a list by a number
+const addArrays = (a, b) => a.map((value, i) => value + b[i]);
+const scaleArray = (a, s) => a.map(value => value * s);
+
 // The actual physics - Lagrangian equations of motion
 function derivatives([θ1, ω1, θ2, ω2]) {
     const g = 9.81;
@@ -178,8 +182,9 @@ function derivatives([θ1, ω1, θ2, ω2]) {
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">// Fixed-length state vector for the double pendulum: [θ1, ω1, θ2, ω2]
 type State = [number, number, number, number];
-declare function addArrays(a: State, b: State): State;
-declare function scaleArray(a: State, s: number): State;
+// Small helpers: add two lists, or multiply a list by a number
+const addArrays = (a: State, b: State) => a.map((value, i) => value + b[i]) as State;
+const scaleArray = (a: State, s: number) => a.map(value => value * s) as State;
 
 // RK4 is crucial for chaotic systems - Euler would fail!
 // It evaluates derivatives at 4 points per step for accuracy
@@ -548,7 +553,8 @@ function satCollision(bodyA, bodyB) {
     return {
         normal: smallestAxis,
         depth: minOverlap,
-        contactPoint: findContactPoint(cornersA, cornersB, smallestAxis)
+        // Simplified: halfway between the centers. A full engine clips the touching edges.
+        contactPoint: { x: (bodyA.pos.x + bodyB.pos.x) / 2, y: (bodyA.pos.y + bodyB.pos.y) / 2 }
     };
 }
 
@@ -571,7 +577,6 @@ interface SATResult {
     depth: number;
     contactPoint: Vec2;
 }
-declare function findContactPoint(a: Vec2[], b: Vec2[], axis: Vec2): Vec2;
 
 // Separating Axis Theorem - works for ANY convex polygon
 function satCollision(bodyA: ConvexBody, bodyB: ConvexBody): SATResult | null {
@@ -604,7 +609,8 @@ function satCollision(bodyA: ConvexBody, bodyB: ConvexBody): SATResult | null {
     return {
         normal: smallestAxis!,
         depth: minOverlap,
-        contactPoint: findContactPoint(cornersA, cornersB, smallestAxis!)
+        // Simplified: halfway between the centers. A full engine clips the touching edges.
+        contactPoint: { x: (bodyA.pos.x + bodyB.pos.x) / 2, y: (bodyA.pos.y + bodyB.pos.y) / 2 }
     };
 }
 

@@ -117,7 +117,7 @@
 
         // Check objects in this quad
         for (const obj of this.objects) {
-            if (rangeContains(range, obj)) {
+            if (this.rangeContains(range, obj)) {
                 found.push(obj);
             }
         }
@@ -131,6 +131,12 @@
         }
 
         return found;
+    }
+
+    // Is a point inside the search range?
+    rangeContains(range, obj) {
+        return obj.x >= range.x && obj.x <= range.x + range.width &&
+               obj.y >= range.y && obj.y <= range.y + range.height;
     }
 
     contains(object) {
@@ -149,7 +155,6 @@
 }</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">interface Rect { x: number; y: number; width: number; height: number }
 interface Point { x: number; y: number }
-declare function rangeContains(range: Rect, obj: Point): boolean;
 
 class QuadTree {
     boundary: Rect;
@@ -213,7 +218,7 @@ class QuadTree {
 
         // Check objects in this quad
         for (const obj of this.objects) {
-            if (rangeContains(range, obj)) {
+            if (this.rangeContains(range, obj)) {
                 found.push(obj);
             }
         }
@@ -227,6 +232,12 @@ class QuadTree {
         }
 
         return found;
+    }
+
+    // Is a point inside the search range?
+    rangeContains(range: Rect, obj: Point): boolean {
+        return obj.x >= range.x && obj.x &lt;= range.x + range.width &&
+               obj.y >= range.y && obj.y &lt;= range.y + range.height;
     }
 
     contains(object: Point): boolean {
@@ -355,6 +366,12 @@ class QuadTree {
                point.y < this.boundary.y + this.boundary.height;
     }
 
+    // Is a point inside the search range?
+    rangeContains(range, point) {
+        return point.x >= range.x && point.x <= range.x + range.width &&
+               point.y >= range.y && point.y <= range.y + range.height;
+    }
+
     // Query: Find all points within a range
     query(range, found = []) {
         if (!this.intersects(range)) return found;
@@ -429,6 +446,7 @@ function animate() {
     // Draw points (highlight found ones)
     points.forEach(p => {
         ctx.fillStyle = found.includes(p) ? '#ffa726' : '#66bb6a';
+        ctx.beginPath();
         ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
         ctx.fill();
     });
@@ -741,7 +759,9 @@ const particlePool = new ObjectPool(
     // Reset function
     (particle, x, y) => {
         particle.position.set(x, y);
-        particle.velocity = Vector2D.random(randomFloat(2, 5));
+        // Reuse the existing vector: creating a new one here would defeat the pool
+        const angle = randomFloat(0, Math.PI * 2), speed = randomFloat(2, 5);
+        particle.velocity.set(Math.cos(angle) * speed, Math.sin(angle) * speed);
         particle.life = 1.0;
     }
 );
@@ -761,6 +781,7 @@ function animate() {
     particlePool.active.forEach(p => {
         ctx.globalAlpha = p.life;
         ctx.fillStyle = '#4fc3f7';
+        ctx.beginPath();
         ctx.arc(p.position.x, p.position.y, 6, 0, Math.PI * 2);
         ctx.fill();
     });
@@ -818,9 +839,10 @@ class NoiseGenerator {
 
     // Simple hash function for pseudo-random values
     hash(x, y) {
-        let h = this.seed + x * 374761393 + y * 668265263;
-        h = (h ^ (h >> 13)) * 1274126177;
-        return (h ^ (h >> 16)) / 2147483648 + 0.5;
+        // Math.imul multiplies as 32-bit integers; >>> 0 makes the result unsigned
+        let h = this.seed + Math.imul(x, 374761393) + Math.imul(y, 668265263);
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967295;  // 0 to 1
     }
 
     // Smooth interpolation
@@ -880,9 +902,10 @@ class NoiseGenerator {
 
     // Simple hash function for pseudo-random values
     hash(x: number, y: number): number {
-        let h = this.seed + x * 374761393 + y * 668265263;
-        h = (h ^ (h >> 13)) * 1274126177;
-        return (h ^ (h >> 16)) / 2147483648 + 0.5;
+        // Math.imul multiplies as 32-bit integers; >>> 0 makes the result unsigned
+        let h = this.seed + Math.imul(x, 374761393) + Math.imul(y, 668265263);
+        h = Math.imul(h ^ (h >>> 13), 1274126177);
+        return ((h ^ (h >>> 16)) >>> 0) / 4294967295;  // 0 to 1
     }
 
     // Smooth interpolation
@@ -973,8 +996,11 @@ class NoiseGenerator {
     constructor() {
         // Permutation table (256 values, repeated)
         this.p = [];
-        for (let i = 0; i < 256; i++) {
-            this.p[i] = Math.floor(Math.random() * 256);
+        for (let i = 0; i < 256; i++) this.p[i] = i;
+        // Shuffle, so every value 0-255 appears exactly once
+        for (let i = 255; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [this.p[i], this.p[j]] = [this.p[j], this.p[i]];
         }
         // Duplicate for overflow
         this.p = this.p.concat(this.p);
@@ -1048,8 +1074,11 @@ class NoiseGenerator {
 
     constructor() {
         // Permutation table (256 values, repeated)
-        for (let i = 0; i &lt; 256; i++) {
-            this.p[i] = Math.floor(Math.random() * 256);
+        for (let i = 0; i &lt; 256; i++) this.p[i] = i;
+        // Shuffle, so every value 0-255 appears exactly once
+        for (let i = 255; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [this.p[i], this.p[j]] = [this.p[j], this.p[i]];
         }
         // Duplicate for overflow
         this.p = this.p.concat(this.p);
@@ -1237,7 +1266,7 @@ class TerrainGenerator {
                 <canvas id="noiseDemo" width="800" height="500"></canvas>
             </div>
             <div class="controls">
-                <button id="btnNewSeed">New Seed</button>
+                <button id="btnNewNoiseSeed">New Seed</button>
                 <button id="btnIncreaseScale">Zoom Out</button>
                 <button id="btnDecreaseScale">Zoom In</button>
                 <button id="btnToggleHeight">Toggle Heightmap</button>
@@ -2196,16 +2225,20 @@ class AudioManager {
             }
         }
 
-        // No interpolation data available
+        // Nothing to interpolate between. If packets are late, hold the newest
+        // position we know; if we have not reached the first update yet, wait there.
         if (!previous || !target) {
-            if (this.positionBuffer.length > 0) {
-                this.renderPosition = this.positionBuffer[0].position.copy();
-            }
+            const known = previous || target;
+            if (known) this.renderPosition = known.position.copy();
             return;
         }
 
         // Interpolate between the two positions
         const timeDiff = target.timestamp - previous.timestamp;
+        if (timeDiff === 0) {  // Landed exactly on an update: avoid 0 / 0
+            this.renderPosition = target.position.copy();
+            return;
+        }
         const t = (renderTime - previous.timestamp) / timeDiff;
 
         this.renderPosition = Vector2D.lerp(
@@ -2321,16 +2354,20 @@ class NetworkEntity {
             }
         }
 
-        // No interpolation data available
+        // Nothing to interpolate between. If packets are late, hold the newest
+        // position we know; if we have not reached the first update yet, wait there.
         if (!previous || !target) {
-            if (this.positionBuffer.length > 0) {
-                this.renderPosition = this.positionBuffer[0].position.copy();
-            }
+            const known = previous || target;
+            if (known) this.renderPosition = known.position.copy();
             return;
         }
 
         // Interpolate between the two positions
         const timeDiff = target.timestamp - previous.timestamp;
+        if (timeDiff === 0) {  // Landed exactly on an update: avoid 0 / 0
+            this.renderPosition = target.position.copy();
+            return;
+        }
         const t = (renderTime - previous.timestamp) / timeDiff;
 
         this.renderPosition = Vector2D.lerp(
