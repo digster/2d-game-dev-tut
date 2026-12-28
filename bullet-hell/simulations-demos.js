@@ -316,11 +316,18 @@ function bhPatternFromSpec(spec) {
     }
     [typeEl, nEl, spdEl, arcEl, spinEl, kEl].forEach(el => el.addEventListener('input', apply));
     apply();
-    document.getElementById('bhEditorCopy').addEventListener('click', () => {
-        jsonEl.select();
-        try { navigator.clipboard && navigator.clipboard.writeText(jsonEl.value); } catch (e) { /* ignore */ }
-        try { document.execCommand('copy'); } catch (e) { /* ignore */ }
-        hud.textContent = 'copied the pattern JSON to the clipboard ✓';
+    document.getElementById('bhEditorCopy').addEventListener('click', async () => {
+        jsonEl.select();    // also lets the user copy by hand if both methods fail
+        let copied;
+        try {
+            await navigator.clipboard.writeText(jsonEl.value);
+            copied = true;
+        } catch {
+            // No permission, or opened from file:// where the Clipboard API is missing
+            copied = document.execCommand('copy');
+        }
+        hud.textContent = copied ? 'copied the pattern JSON to the clipboard ✓'
+                                 : 'copy was blocked: press Ctrl+C / Cmd+C to copy the selected text';
     });
 
     function update(dt) { em.step(dt, field); field.step(dt); }

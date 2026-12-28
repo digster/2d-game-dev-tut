@@ -622,8 +622,8 @@ function paintAt(mx, my) {
 document.getElementById('btnEdExport').addEventListener('click', () =&gt; {
     const data = { version: 1, map, buildings };
     const json = JSON.stringify(data);
-    out.innerHTML = \`&lt;code&gt;\${json.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;')}&lt;/code&gt;\`;
-    info.innerHTML = \`Exported \${json.length} bytes of JSON.\`;
+    out.innerHTML = `&lt;code&gt;${json.replace(/&amp;/g, '&amp;amp;').replace(/&lt;/g, '&amp;lt;')}&lt;/code&gt;`;
+    info.innerHTML = `Exported ${json.length} bytes of JSON.`;
 });</code></pre>
                     <pre class="code-pane" data-lang="ts"><code class="language-typescript">type Brush    = 'grass' | 'water' | 'sand' | 'stone' | 'house' | 'erase';
 type Building = { anchorX: number; anchorY: number; w: number; h: number; kind: string };

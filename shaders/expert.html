@@ -284,7 +284,7 @@ toy.setFrag(buildFrag('vec3(1.0, 0.35, 0.35)'));</code></pre>
                 does the same for true alpha sprites. <code>progress</code> is a continuous knob →
                 the <code>u_param</code> uniform; the "Auto" button instead drives it from
                 <code>fract(u_time)</code> for a looping effect.
-            </p>
+            </div>
 
             <details data-demo-id="sh_dissolveGL" data-deps="sh_compileShader,sh_createProgram,sh_fullscreenQuad,sh_makeShaderToy,sh_drawSprite,sh_glslKit">
                 <summary>📝 Click to see: noise-thresholded dissolve</summary>
@@ -374,7 +374,7 @@ function buildFrag(progressExpr) {
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">// 8 fixed taps (no loop) → GLSL ES 1.00-safe.
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">// 8 fixed taps (no loop) → GLSL ES 1.00-safe.
 float silhouette(vec2 s) {
   vec2 px = u_param / u_texResolution;      // texel step * thickness
   float m = 0.0;
@@ -389,7 +389,7 @@ float silhouette(vec2 s) {
   return m;
 }
 // ring = neighbour-is-opaque but I'm not → draw the outline colour there.</code></pre>
-                    <pre class="code-pane" data-lang="ts"><code class="language-typescript">// GLSL is identical across JS/TS; only the host code differs.
+                    <pre class="code-pane" data-lang="ts"><code class="language-glsl">// GLSL is identical across JS/TS; only the host code differs.
 float silhouette(vec2 s) {
   vec2 px = u_param / u_texResolution;
   float m = 0.0;

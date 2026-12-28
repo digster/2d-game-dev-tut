@@ -75,7 +75,7 @@
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float map(vec3 p) { return length(p) - 1.0; }   // a sphere
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float map(vec3 p) { return length(p) - 1.0; }   // a sphere
 for (int i = 0; i &lt; ${steps}; i++) {           // bound MUST be constant
   vec3 p = ro + rd * t;
   d = map(p);
@@ -110,7 +110,7 @@ for (int i = 0; i &lt; ${steps}; i++) {           // bound MUST be constant
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float smin(float a, float b, float k){
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float smin(float a, float b, float k){
   float h = clamp(0.5 + 0.5*(b-a)/k, 0.0, 1.0);
   return mix(b, a, h) - k*h*(1.0-h);
 }
@@ -173,7 +173,7 @@ sh = min(sh, 10.0 * h / st);   // h = SDF, st = distance travelled</code></pre>
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">for (int i = 0; i &lt; 5; i++) {
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">for (int i = 0; i &lt; 5; i++) {
   float h = 0.02 + 0.12 * float(i);
   o += (h - map(p + n * h)) * s;   // expected vs actual distance
   s *= 0.7;
@@ -208,7 +208,7 @@ occ = clamp(1.0 - 1.6 * o, 0.0, 1.0);</code></pre>
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">for (int i = 0; i &lt; ${iter}; i++) {            // iteration count = constant
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">for (int i = 0; i &lt; ${iter}; i++) {            // iteration count = constant
   z = vec2(z.x*z.x - z.y*z.y, 2.0*z.x*z.y) + cc;
   if (dot(z, z) &gt; 64.0) break;
   it += 1.0;
@@ -243,7 +243,7 @@ float sm = it + 1.0 - log2(0.5 * log2(dot(z,z)));  // smooth colour</code></pre>
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">dr = pow(r, P-1.0) * P * dr + 1.0;          // distance-estimator
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">dr = pow(r, P-1.0) * P * dr + 1.0;          // distance-estimator
 float zr = pow(r, P);
 theta *= P; phi *= P;
 z = zr * vec3(sin(theta)*cos(phi), sin(theta)*sin(phi), cos(theta)) + pos;
@@ -276,7 +276,7 @@ return 0.5 * log(r) * r / dr;                // the DE</code></pre>
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float map(vec3 p) {
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float map(vec3 p) {
   p.z += u_time * 1.5;            // fly forward
   vec3 q = mod(p, 2.0) - 1.0;     // ← infinite tiling
   return min(length(q) - 0.45, sdBox(q, vec3(0.18)));

@@ -105,7 +105,7 @@
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">vec2 c = uv - 0.5;
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">vec2 c = uv - 0.5;
 float r2 = dot(c, c);
 float k = sign * (0.35 + 1.4 * u_param);
 vec2 luv = 0.5 + c * (1.0 + k * r2);   // r² → corners distort most</code></pre>
@@ -148,7 +148,7 @@ vec2 luv = 0.5 + c * (1.0 + k * r2);   // r² → corners distort most</code></p
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float wedge = 6.28318 / ${seg}.0;     // ${seg} is a constant → rebuild
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float wedge = 6.28318 / ${seg}.0;     // ${seg} is a constant → rebuild
 a = mod(a, wedge);
 a = abs(a - wedge * 0.5);
 vec2 kuv = 0.5 + vec2(cos(a), sin(a)) * r;</code></pre>
@@ -212,7 +212,7 @@ col.b = dscene(uv - dir * k).b;   // dir = (uv-0.5) radial, or lateral</code></p
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float jit = (h11(band + floor(u_time*12.0)) - 0.5) * 0.03 * A;
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float jit = (h11(band + floor(u_time*12.0)) - 0.5) * 0.03 * A;
 float wob = sin(uv.y * 8.0 + u_time * 2.0) * 0.004 * A;
 vec2 suv = uv + vec2(jit + wob, 0.0);
 // + chroma bleed, scanlines, grain</code></pre>
@@ -243,7 +243,7 @@ vec2 suv = uv + vec2(jit + wob, 0.0);
                         <button class="code-tab active" data-lang="js" role="tab" aria-selected="true">JavaScript</button>
                         <button class="code-tab" data-lang="ts" role="tab" aria-selected="false">TypeScript</button>
                     </div>
-                    <pre class="code-pane active" data-lang="js"><code class="language-javascript">float seg = floor(u_time * 3.0);          // keyframes
+                    <pre class="code-pane active" data-lang="js"><code class="language-glsl">float seg = floor(u_time * 3.0);          // keyframes
 float slice = floor(uv.y * 14.0);
 float on = step(thr, fract(h2(vec2(slice, seg)) * 7.0 + u_time));
 g.x += (hs - 0.5) * 0.35 * on;            // slice tear</code></pre>

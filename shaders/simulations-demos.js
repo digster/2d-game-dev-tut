@@ -263,7 +263,8 @@ function makeSim(canvas, spec, opts) {
 
     function seed() {
         // Seed BOTH buffers so the first read is valid regardless of swap parity.
-        pass(seedProg, A.t, A.f, SW, SH);
+        // Read from the OTHER buffer: sampling the texture being drawn to is a GL error.
+        pass(seedProg, B.t, A.f, SW, SH);
         pass(seedProg, A.t, B.f, SW, SH);
         frameN = 0;
     }
